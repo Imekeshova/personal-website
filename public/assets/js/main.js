@@ -153,10 +153,14 @@
       box.textContent = invalid ? form.getAttribute('data-err-' + name) : '';
     }
 
+    // Errors appear only after the first submit attempt. Showing them on blur moved the
+    // submit button while it was being clicked, so the click was lost (defect D-01).
+    var attempted = false;
+
     Object.keys(rules).forEach(function (name) {
       var input = form.elements[name];
       input.addEventListener('blur', function () {
-        if (input.value !== '') setError(name, !rules[name](input.value));
+        if (attempted) setError(name, !rules[name](input.value));
       });
       input.addEventListener('input', function () {
         if (input.getAttribute('aria-invalid') === 'true' && rules[name](input.value)) setError(name, false);
@@ -164,6 +168,7 @@
     });
 
     form.addEventListener('submit', function (e) {
+      attempted = true;
       var firstInvalid = null;
       Object.keys(rules).forEach(function (name) {
         var invalid = !rules[name](form.elements[name].value);
