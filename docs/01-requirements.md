@@ -67,7 +67,7 @@ In scope:
 | FR-04 | The Education section shows KBTU, the major (Information Systems), year of study and previous school. | Must |
 | FR-05 | The Courses section lists at least 4 completed courses with an accurate one-paragraph description each. | Must |
 | FR-06 | The Projects section shows each project with description, my role (where relevant), technologies and links that are safe to publish; external links open in a new tab with `rel="noopener noreferrer"`. | Must |
-| FR-07 | The Interests section groups hobbies into tabs (Football, Formula 1, Music, Films & series) that work with mouse, touch and keyboard, and fall back to plain text without JavaScript. | Must |
+| FR-07 | The Interests section shows all four interests (Football, Formula 1, Music, Films & series) at once, each with a heading and a text of comparable length; no clicking needed (changed from tabs in iteration 5 at the author's request). | Must |
 | FR-08 | The Plans section describes future study / career directions (QA and testing, cybersecurity). | Must |
 | FR-09 | The Contact section shows a professional link (GitHub) and a contact form (name, e-mail, message) that validates input on the client and on the server and stores valid messages in the database. | Must |
 | FR-10 | The form shows translated validation and status messages (success, invalid field, expired session, rate limit, service unavailable). | Must |
@@ -85,7 +85,7 @@ In scope:
 | NFR-03 | Accessibility | WCAG 2.1 AA: semantic landmarks, one `h1`, skip link, visible focus, alt text / `aria-hidden` for decoration, contrast ≥ 4.5:1 for text, correct `lang` attribute. | axe-core: 0 serious/critical violations; manual keyboard test |
 | NFR-04 | Privacy | No phone, address, ID numbers, grades or documents; no analytics, ads or third-party cookies; IP stored only as salted hash; messages deleted within 90 days. | Content review checklist; grep test for phone patterns; network test: only same-origin requests |
 | NFR-05 | Security | HTTPS only; Content-Security-Policy with nonce; output escaping; prepared SQL statements; CSRF protection; secrets outside Git; internal folders not web-accessible. | Header test, 403 test for `/app/` and `/content/`, code review |
-| NFR-06 | Performance | No frameworks or web fonts; total page weight < 150 KB; Lighthouse Performance ≥ 90 on mobile. | Transfer size measured in e2e test |
+| NFR-06 | Performance | No frameworks; at most one self-hosted variable web font; total page weight < 200 KB (changed from 150 KB in iteration 5, see design D6); only `transform`/`opacity` animated; Lighthouse Performance ≥ 90 on mobile. | Transfer size measured in e2e test |
 | NFR-07 | Maintainability | Content stored in one JSON file per language, separate from templates and CSS; all three files have identical key structure; README and AGENTS.md explain structure and commands. | Automated key-parity test |
 | NFR-08 | Compatibility / i18n | UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly; works in Chromium, Firefox and WebKit (Safari). | e2e test in three engines; deployed-site check |
 | NFR-09 | Dependability | Failure of the database never breaks the page: the form shows a friendly "temporarily unavailable" message; errors are logged, not displayed. | Test with DB disabled |
@@ -107,8 +107,8 @@ In scope:
 **US-04 — Checking projects.** As a classmate, I want to open the author's projects and repositories.
 - AC-07: **Given** the Projects section, **when** I click a project link, **then** it opens in a new tab and the link has `rel="noopener noreferrer"`; every project shows technologies. (FR-06)
 
-**US-05 — Browsing interests.** As a visitor using only the keyboard, I want to switch interest tabs.
-- AC-08: **Given** focus is on the "Football" tab, **when** I press → (ArrowRight), **then** the "Formula 1" tab becomes selected (`aria-selected="true"`) and its panel is shown while the others are hidden. (FR-07)
+**US-05 — Browsing interests.** As a visitor, I want to see all of the author's interests at a glance without clicking.
+- AC-08: **Given** the Interests section in any language, **when** it is displayed, **then** Football, Formula 1, Music and Films & series are all visible at once (no tabs) and their texts differ in length by less than 1.6×. (FR-07)
 - AC-09: **Given** JavaScript is disabled, **when** I open the Interests section, **then** all four interest texts are readable. (FR-07)
 
 **US-06 — Contacting the author.** As a visitor, I want to send a message without seeing the author's e-mail address.
@@ -151,7 +151,8 @@ In scope:
 | 1 (02.12) | Baseline: requirements, design, first working version on kk/ru/en | B-01 … B-07 | CP#01 requirements, CP#02 design, CP#03 prototype | _to be filled by the author after the teacher's feedback_ |
 | 2 (02.12) | Redesign after author feedback: continuous night sky, glowing titles, fewer boxes | B-07, B-09 | Author review of the preview | Darker sky, no borders, poster-like lettering, butterflies (see design §6) |
 | 3 (02.12) | Second author feedback: navigation off the top, black edges, haze, mouse parallax | B-07, B-09 | Author review of the preview | Side rail / floating menu, haze + vignette, parallax, butterflies only in gutters (design §7) |
-| 4 (03–06.12) | Quality and launch: manual test, review, deployment | B-11 … B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
+| 5 (02.12) | Third author feedback: intro animation, smaller smooth blobs, text reveal, Manrope font, interests without tabs, theme bug | B-07, B-09 | Author review of the preview | See design §9; defect D-06 fixed |
+| 6 (03–06.12) | Quality and launch: manual test, review, deployment | B-11 … B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact

@@ -183,6 +183,7 @@ generator.**
 | Playwright (tests only, not deployed) | `tests/` | Apache 2.0 |
 | axe-core (tests only, not deployed) | `tests/` | MPL 2.0 |
 | html-validate (tests only, not deployed) | `tests/` | MIT |
+| Manrope variable font (latin, cyrillic, cyrillic-ext subsets; via @fontsource-variable/manrope 5.1.1) | `public/assets/fonts/` | SIL Open Font License 1.1 (`OFL-Manrope.txt` shipped next to the files) |
 
 No third-party code, fonts, icons or images are deployed. Project code: MIT (see `LICENSE`).
 Site texts: © Malika Imekeshova, all rights reserved.
@@ -246,3 +247,24 @@ screen resolution (soft, ~60 fps, pauses in hidden tabs, static frame with reduc
 wisps remain as the no-JS fallback). Readability check: the brightest background behind the hero
 paragraph over 30 s was measured at 75/255 → text contrast ≥ 5.1:1 (muted text raised to `#D0CBE2`,
 plus a soft dark text shadow).
+
+## 9. Iteration 5 — opening animation, typography, smoother sky
+
+Feedback: "blobs too big, make them smaller and smoother; add an opening animation; remove the 'MI'
+mark; theme resets to dark after changing the language; text appearance is too simple; FPS drops;
+interests must not be tabs; Formula 1 text is too short; nicer font".
+
+| Change | Implementation |
+|---|---|
+| Opening animation | Home page, once per visit (sessionStorage), never with reduced motion: black screen → star scales and spins in with a glow → two orbit rings draw themselves (`stroke-dashoffset`) → star zooms out while the screen fades (≈ 2.5 s). Pure CSS, so it ends by itself even if JS fails; `pointer-events: none`, `aria-hidden`. Hero content starts revealing as the screen opens. |
+| Text appearance | Titles: each line slides up out of a mask (1.3 s, expo-out). Paragraphs and items: fade + rise + un-blur (1.1 s). Items inside a section are staggered by 90 ms (`--d` set by JS). |
+| Background | Canvas removed. Five smaller CSS blobs (20–34 vmax). Each blob moves on X and its child on Y with different periods (15–31 s, `alternate ease-in-out`), which gives smooth never-stopping Lissajous paths. Softer falloff (3-stop radial gradient). |
+| Performance | Only `transform`/`opacity` animate. Removed per-frame canvas redraw and all animated SVG `feGaussianBlur` filters (orbit dots, star glow, butterflies, sparkles); the orbit is now two layers (rings rotate, core pulses). Parallax writes `transform` to 2 elements instead of updating CSS variables on `<html>` (which restyled the whole page every frame). Headless measurement: frame time p95 16.8 ms, same as an empty page. |
+| Typography | Manrope (variable, 200–800), self-hosted, supports all Kazakh letters; hero name 800 weight, titles 700. |
+| Header | "MI" mark removed; only languages and theme toggle remain. |
+| Interests | Four items in a 2×2 grid, no tabs; Formula 1 text extended with the author's own words ("my favourite sport"), texts now 167–259 characters. |
+
+**D6. Self-hosted web font instead of the system font stack.** The author asked for a typeface closer
+to the reference sites. Trade-off: +41 KB (3 woff2 subsets) and a possible font swap on first load
+(`font-display: swap`, two subsets preloaded). NFR-06 budget raised from 150 KB to 200 KB; still no
+third-party requests (privacy, CSP `font-src 'self'`).

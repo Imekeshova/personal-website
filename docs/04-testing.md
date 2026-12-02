@@ -33,7 +33,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | AC-05 | FR-04 | T-07 KBTU + 2024 in each language | PASS |
 | AC-06 | FR-05 | T-07 ≥ 4 courses in each language | PASS |
 | AC-07 | FR-06 | T-08 new tab + `rel="noopener noreferrer"` + https + technologies | PASS |
-| AC-08 | FR-07 | T-10 ArrowRight / End / Home / click on tabs | PASS |
+| AC-08 | FR-07 | T-10 all four interests visible, length ratio < 1.6 | PASS |
 | AC-09 | FR-07 | T-11 JS disabled: 4 panels + nav visible | PASS |
 | AC-10 | FR-09, FR-10 | T-12 client errors (kk), focus first invalid; T-13 server errors without JS | PASS (after D-01) |
 | AC-11 | FR-09, FR-10 | T-14 valid message stored, success shown; unit: stored row, CSRF rotation | PASS |
@@ -65,7 +65,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | T-07 | Content | Education + ≥ 4 courses ×3 languages | PASS | |
 | T-08 | Links | External links safe | PASS | 5 links |
 | T-09 | Links / assets | All internal URLs 200 | PASS | 9 URLs |
-| T-10 | Accessibility | Keyboard tabs | PASS | |
+| T-10 | Content / layout | Interests: 4 items visible at once in kk/ru/en, balanced text length, no tabs | PASS | |
 | T-11 | Error handling | Works without JavaScript | PASS | 390 px |
 | T-12 | Forms | Client validation (kk) | PASS | `tests/artifacts/T-12-validation-kk.png` |
 | T-13 | Forms | Server validation without JS | PASS | |
@@ -82,7 +82,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | T-24 | Security | Headers + cookie flags | PASS | |
 | T-25 | Security | Internal files blocked | PASS | 403 |
 | T-26 | Security | XSS in form | PASS | |
-| T-27 | Performance / privacy | Weight, third parties | PASS | 62 KB |
+| T-27 | Performance / privacy | Weight < 200 KB incl. font, no third parties | PASS | |
 | T-28 | Browser compatibility | iPhone 13, Pixel 7 emulation | PASS | screenshots |
 | D-01…D-03 | Regression | Re-run after each fix | PASS | |
 | M-01…M-06 | Manual | See §5 | _to fill_ | |
@@ -131,7 +131,9 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-03 | html-validate | `aria-label` used on `<ul class="lang-switch">` (invalid ARIA). | Label on a non-landmark element. | Language switcher wrapped in `<nav aria-label="…">`. | `c6154df` | validator 0 errors, T-22 PASS |
 | D-04 | T-17 (automated, after redesign) | On 320 px screens the privacy page scrolled sideways by 111 px. | The new 40 px glowing title "Конфиденциальность" is one long word wider than the screen. | Titles may break long words (`overflow-wrap: break-word; hyphens: auto; max-width: 100%`). | see git log | T-17 PASS |
 | D-05 | T-18 (automated, iteration 3) | On phones the full-screen menu flashed open for ~0.5 s on page load. | The `js` class was added by the deferred script, so the overlay first rendered in its no-JS state and then faded out. | `js` class set in the `<head>` inline script before first paint; reveal animations use a separate `js-ready` class set by `main.js`, so text is never hidden if the script fails. | see git log | T-18, T-11 PASS |
-| D-06 | Manual test | _to fill_ | | | | |
+| D-06 | Author (preview) + T-19 | After switching to the light theme and then changing the language, the page came back dark. | The theme was kept only in `localStorage`, which is blocked in sandboxed previews (and in some private modes). | Internal links carry `?theme=light`; the head script reads the URL first, then storage. T-19 now blocks `localStorage` and switches language. | see git log | T-19 PASS |
+| D-07 | html-validate (iteration 5) | `aria-label` on the new `<ul class="interest-grid">` (same mistake as D-03). | Copied the label from the old tab list. | Removed; the section heading names the list. | see git log | validator 0 errors |
+| D-08 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with
