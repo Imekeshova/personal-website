@@ -221,3 +221,17 @@ Typography: system stack `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 (supports Kazakh Cyrillic). Name in the hero `clamp(54px, 9vw, 128px)`/600/-0.05em; section titles
 34–60 px; body 17 px / 1.6. Performance rule: only `transform` and `opacity` are animated
 (no animated blur filters), so the moving sky stays smooth on phones.
+
+## 7. Iteration 3 — after the author's second feedback
+
+Feedback: "remove the menu bar at the top, put navigation somewhere else, blended into the background;
+the background must be really black with black edges, slowly shifting violet haze, no small star dots;
+butterflies must never fly over the text; something should react to the mouse; everything very smooth".
+
+| Change | How | Why / trade-off |
+|---|---|---|
+| Navigation moved out of the header | Desktop ≥ 1240 px: fixed rail of 7 dots on the right edge, labels slide in on hover (active label always shown only ≥ 1500 px so it never touches text). Smaller screens: floating round glass button bottom-right → full-screen overlay menu with staggered fade. | Page reads as one surface; trade-off: labels are hidden until hover on mid-size laptops (dots + `aria-label` on the nav keep it accessible, links keep their text for screen readers). |
+| Header | Only the star mark, languages (text with glow on the current one) and the theme icon; no bar, not sticky. | Nothing sits between the sky and the content. |
+| Background | Base `#020104`, four large violet/lilac radial wisps that drift, rotate and fade in and out over 40–64 s; radial vignette that always ends in pure black at the edges; star dots removed. | Only `transform`/`opacity` are animated → smooth on phones. |
+| Mouse | The haze field and the hero orbit follow the pointer with eased parallax (factor 0.045 per frame, 3D tilt up to 8°); soft light under the cursor; sparkle trail. Off for touch and reduced motion. | — |
+| Butterflies | 3 butterflies fly only in the empty side gutters (centre of the gutter), the right one only below the navigation rail; hidden below 1400 px where the gutters are too narrow. | Measured: 0 overlaps with the content column or the rail in 240 samples at 1440 and 1920 px. |

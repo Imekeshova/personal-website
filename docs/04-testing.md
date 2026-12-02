@@ -73,7 +73,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | T-15 | Error handling | Database down | PASS | |
 | T-16 | Security | CSRF | PASS | |
 | T-17 | Responsive | 320/360/768/1280/1920 px | PASS | |
-| T-18 | Responsive | Mobile menu | PASS | `tests/artifacts/T-18-mobile-ru.png` |
+| T-18 | Responsive | Floating menu button + overlay (fades out in 0.5 s) | PASS | `tests/artifacts/T-18-mobile-ru.png` |
 | T-19 | Usability | Theme persistence | PASS | |
 | T-20 | Accessibility | Reduced motion (normal mode: sparkle trail capped at 14) | PASS | |
 | T-21 | Error handling | 404 page | PASS | |
@@ -130,7 +130,8 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-02 | T-03 (automated) | Menu links stopped 148 px below the header, leaving an empty gap. | `scroll-padding-top: 84px` on `html` **and** `scroll-margin-top: 64px` on sections were added together. | One offset equal to the header height (64 px). | `da36b09` | T-03 PASS |
 | D-03 | html-validate | `aria-label` used on `<ul class="lang-switch">` (invalid ARIA). | Label on a non-landmark element. | Language switcher wrapped in `<nav aria-label="…">`. | `c6154df` | validator 0 errors, T-22 PASS |
 | D-04 | T-17 (automated, after redesign) | On 320 px screens the privacy page scrolled sideways by 111 px. | The new 40 px glowing title "Конфиденциальность" is one long word wider than the screen. | Titles may break long words (`overflow-wrap: break-word; hyphens: auto; max-width: 100%`). | see git log | T-17 PASS |
-| D-05 | Manual test | _to fill_ | | | | |
+| D-05 | T-18 (automated, iteration 3) | On phones the full-screen menu flashed open for ~0.5 s on page load. | The `js` class was added by the deferred script, so the overlay first rendered in its no-JS state and then faded out. | `js` class set in the `<head>` inline script before first paint; reveal animations use a separate `js-ready` class set by `main.js`, so text is never hidden if the script fails. | see git log | T-18, T-11 PASS |
+| D-06 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with

@@ -74,7 +74,7 @@ In scope:
 | FR-11 | A privacy page explains what data the site stores, why, for how long, and states that texts were prepared with an AI assistant and reviewed by the author. | Must |
 | FR-12 | A visitor can switch between dark (default) and light themes; the choice is remembered in the browser. | Should |
 | FR-13 | Unknown URLs show a translated 404 page with links back to the home page in all languages. | Should |
-| FR-14 | Decorative animations (sparkle cursor trail, slow orbit, reveal on scroll) enhance the page and are disabled when the user prefers reduced motion. | Could |
+| FR-14 | Decorative animations (slowly shifting violet haze, mouse parallax, sparkle cursor trail, butterflies in the side margins, reveal on scroll) enhance the page, never cover the text and are disabled when the user prefers reduced motion. | Could |
 
 ## 8. Non-functional requirements
 
@@ -149,7 +149,9 @@ In scope:
 | Iteration | Goal | Backlog | Checkpoint | What changed after the checkpoint |
 |---|---|---|---|---|
 | 1 (02.12) | Baseline: requirements, design, first working version on kk/ru/en | B-01 … B-07 | CP#01 requirements, CP#02 design, CP#03 prototype | _to be filled by the author after the teacher's feedback_ |
-| 2 (03–06.12) | Quality and launch: accessibility, tests, review, deployment | B-08 … B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
+| 2 (02.12) | Redesign after author feedback: continuous night sky, glowing titles, fewer boxes | B-07, B-09 | Author review of the preview | Darker sky, no borders, poster-like lettering, butterflies (see design §6) |
+| 3 (02.12) | Second author feedback: navigation off the top, black edges, haze, mouse parallax | B-07, B-09 | Author review of the preview | Side rail / floating menu, haze + vignette, parallax, butterflies only in gutters (design §7) |
+| 4 (03–06.12) | Quality and launch: manual test, review, deployment | B-11 … B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact
