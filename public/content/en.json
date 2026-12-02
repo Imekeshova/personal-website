@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "title": "Malika Imekeshova — Information Systems, KBTU",
+    "description": "Personal website of Malika Imekeshova, a third-year Information Systems student at KBTU: education, courses, projects, interests and plans.",
+    "locale": "en_US"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "nav_label": "Main navigation",
+    "menu": "Menu",
+    "lang_label": "Site language",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme",
+    "back_to_top": "Back to top",
+    "new_tab": "(opens in a new tab)"
+  },
+  "nav": [
+    { "id": "about", "label": "About" },
+    { "id": "education", "label": "Education" },
+    { "id": "subjects", "label": "Courses" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "interests", "label": "Interests" },
+    { "id": "plans", "label": "Plans" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "hero": {
+    "greeting": "Hi, I'm",
+    "first_name": "Malika",
+    "last_name": "Imekeshova",
+    "role": "Information Systems · KBTU",
+    "lead": "I'm from Kokshetau and I'm a third-year student at KBTU. What interests me most in development is the backend: where an application keeps its data, how it checks what a user does, and what happens when something doesn't go to plan.",
+    "more": [
+      "I like working through these questions with concrete examples. Can the same transfer be sent twice? Will two people see the same episode if one of them pauses the video? For me, a working program is made of details like these.",
+      "Outside of studying, I watch football and Formula 1, listen to music and like to put on a series in the evening."
+    ],
+    "cta_primary": "See projects",
+    "cta_secondary": "Write to me"
+  },
+  "education": {
+    "title": "Education",
+    "items": [
+      {
+        "period": "2024 — now",
+        "title": "Kazakh-British Technical University (KBTU)",
+        "subtitle": "Information Systems · 3rd year"
+      },
+      {
+        "period": "School",
+        "title": "School-gymnasium, Kokshetau",
+        "subtitle": "General secondary education"
+      }
+    ],
+    "favourite": {
+      "label": "Favourite course",
+      "title": "Software Engineering",
+      "text": "I especially enjoy the moment when a general idea has to become a clear requirement. Take the sentence “a user can schedule a transfer”: it still needs to be pinned down — when should the transfer run, what status will it have, and how do we check the result? These are exactly the questions I worked on in our internet banking project."
+    }
+  },
+  "subjects": {
+    "title": "Courses",
+    "intro": "A few courses that shaped the way I think about software the most.",
+    "items": [
+      {
+        "title": "Software Engineering",
+        "text": "I learned to describe a system's behaviour so that it can be checked. In the internet banking project I worked on requirements for transfers and on acceptance criteria."
+      },
+      {
+        "title": "Object-Oriented Programming",
+        "text": "Using a university system written in Java, I worked out how to represent students, teachers, courses and grades as separate classes and how to connect them to each other."
+      },
+      {
+        "title": "Cybersecurity Fundamentals",
+        "text": "What interests me most is accounts and access rights: how an application recognises a user, and why, even after signing in, the user can reach only certain data and actions."
+      },
+      {
+        "title": "Web Development",
+        "text": "Through PawMatch I got to know the Angular and Django pairing: the interface shows animal cards, while the server stores data about pets, shelters and the user's choices."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "tech_label": "Technologies",
+    "items": [
+      {
+        "name": "Lunokadr",
+        "subtitle": "Watching anime and dramas together",
+        "paragraphs": [
+          "Lunokadr is a project for evenings when you want to watch a series together while being in different places. One person creates a room and invites the other. In the room you can choose a series, season and episode, then watch together, pause and continue from the same moment.",
+          "The most interesting detail for me is choosing the episode together. Showing both people the same cover isn't enough: the series, season and episode have to match for both participants. The choice is stored in PostgreSQL, and the catalogue and search use TMDB."
+        ],
+        "role": "",
+        "tech": "PostgreSQL · TMDB API",
+        "links": [
+          { "label": "Open Lunokadr", "url": "https://lunokadr.online/" }
+        ]
+      },
+      {
+        "name": "Internet Banking",
+        "subtitle": "Study internet bank · team project",
+        "paragraphs": [
+          "In our team project, a client can register, sign in, make an internal transfer or schedule it for later. Each operation has a status, details and a receipt. All operations are for study purposes only."
+        ],
+        "role": "My role — systems analysis and requirements. I described transfer limits and scheduling, how a request ID is linked to the status of an operation, and the acceptance criteria. I also worked on requirements for the interface in Kazakh, Russian and English and for weekly and monthly transfer statistics.",
+        "tech": "Python · SQLite · HTML · JavaScript",
+        "links": [
+          { "label": "Internet Banking repository", "url": "https://github.com/Imekeshova/Internet_Banking" }
+        ]
+      },
+      {
+        "name": "PawMatch",
+        "subtitle": "A service for meeting pets",
+        "paragraphs": [
+          "In PawMatch you can browse cards of animals from shelters and mark the ones you like. The project also covers the other side of caring for a pet: its profile, health records and reminders.",
+          "This project shows well how the two parts of a web application are connected. The user interacts with a card in the Angular interface, while Django stores information about the animal, the shelter and the choice that was made."
+        ],
+        "role": "",
+        "tech": "Angular · Django",
+        "links": [
+          { "label": "Open PawMatch demo", "url": "https://demo-pawmatch.vercel.app/" },
+          { "label": "PawMatch repository", "url": "https://github.com/Imekeshova/demo-pawmatch" }
+        ]
+      }
+    ]
+  },
+  "interests": {
+    "title": "Interests",
+    "tabs_label": "My interests",
+    "items": [
+      {
+        "id": "football",
+        "label": "Football",
+        "text": "My favourite club is FC Barcelona, and my favourite player is Pau Cubarsí. When I watch a match, I like following him even before he gets the ball: where he looked, how he chose his position and who he finally passed to."
+      },
+      {
+        "id": "f1",
+        "label": "Formula 1",
+        "text": "I support Scuderia Ferrari. My favourite driver is Lewis Hamilton, and the car I like most is the red-and-white 2006 Ferrari 248 F1."
+      },
+      {
+        "id": "music",
+        "label": "Music",
+        "text": "I often listen to Don Toliver, CORTIS and Coldplay. I recognise Don Toliver's voice right away, I love watching CORTIS's live performances, and I put on Coldplay when I want to sing along."
+      },
+      {
+        "id": "films",
+        "label": "Films & series",
+        "text": "Harry Potter is a film series I always enjoy coming back to. My favourite series is “Snegopad”, and my favourite cartoon is Cars — so racing shows up in two of my tabs at once."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Plans",
+    "items": [
+      {
+        "title": "QA and testing",
+        "text": "I want to learn to find bugs and describe them so that another person can reproduce the problem. I'd like to start with a scenario I already know: what happens if you press the transfer button twice or refresh the page during an operation? I want to practise writing test cases and bug reports on examples like these."
+      },
+      {
+        "title": "Cybersecurity",
+        "text": "I want to understand account and personal data protection more deeply. Access rights interest me most: for example, how to make sure that a bank client can open the receipt of their own transfer while other people's operations stay closed. This direction is connected to what I already enjoy about backend development."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "You can find my coursework and the source code of my projects on GitHub. If you'd like to talk about a project or studies, write through the form — my e-mail address is not published.",
+    "github_label": "GitHub — Imekeshova",
+    "form_title": "Send a message",
+    "form": {
+      "name": "Name",
+      "email": "E-mail for the reply",
+      "message": "Message",
+      "submit": "Send",
+      "required_hint": "All fields are required.",
+      "honeypot": "Leave this field empty",
+      "consent_before": "By sending the form you agree to the processing of your data under the",
+      "consent_link": "privacy policy",
+      "consent_after": "."
+    },
+    "status": {
+      "sent": "Thank you! Your message has been sent. I'll reply to the e-mail you provided.",
+      "invalid": "Please check the form — some fields are filled in incorrectly.",
+      "csrf": "Your session has expired. Refresh the page and try again.",
+      "rate": "Please wait a minute before sending another message.",
+      "unavailable": "The form is temporarily unavailable. Please try again later or reach me via GitHub."
+    },
+    "errors": {
+      "name": "Enter a name between 2 and 80 characters long.",
+      "email": "Enter a valid e-mail, for example name@example.com.",
+      "message": "The message must be between 10 and 2000 characters long."
+    }
+  },
+  "privacy": {
+    "meta_title": "Privacy — Malika Imekeshova",
+    "meta_description": "What data Malika Imekeshova's personal website stores, why and for how long.",
+    "title": "Privacy",
+    "updated": "Updated: 2 December 2026",
+    "paragraphs": [
+      "On this website I publish only the information about myself that I chose: my name, city, studies, projects and interests. There is no phone number, address, grades or documents here.",
+      "The site uses no analytics, no ads and no third-party cookies. It uses one technical session cookie: it protects the contact form and is deleted when you close the browser. Your theme choice (dark or light) is stored only in your browser.",
+      "If you send a message through the form, your name, e-mail, message text, language and sending time are stored. The IP address is not stored in clear text — only its hash, for spam protection. Only the site author can see this data; it is used only to reply and is deleted within 90 days.",
+      "To have your message deleted earlier, ask for it through the same form.",
+      "The site is hosted on the free InfinityFree hosting; the hosting provider may keep its own technical server logs.",
+      "The texts and code of this site were prepared with the help of an AI assistant and reviewed by me."
+    ],
+    "back": "Back to home"
+  },
+  "notfound": {
+    "meta_title": "Page not found — Malika Imekeshova",
+    "title": "Page not found",
+    "text": "This page doesn't exist — the link may be outdated. Go back to the home page or choose a language.",
+    "back": "Back to home"
+  },
+  "footer": {
+    "made": "Made for TSIS #01 · Software Engineering, KBTU",
+    "ai_note": "Texts and code were prepared with an AI assistant and reviewed by the author.",
+    "privacy": "Privacy"
+  }
+}
