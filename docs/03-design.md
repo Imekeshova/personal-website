@@ -187,29 +187,37 @@ generator.**
 No third-party code, fonts, icons or images are deployed. Project code: MIT (see `LICENSE`).
 Site texts: © Malika Imekeshova, all rights reserved.
 
-## 6. Visual design system
+## 6. Visual design system (iteration 2 — after the author's feedback)
 
-Mood: night sky, lavender light, white glints (inspired by a music poster and space/butterfly mood
-board; nothing copied). Minimal layout: lots of dark space, one bright glow at the top right, one
-weaker cold glow at the bottom left.
+Author's feedback on the first version: "looks like AI slop — too many boxes, borders between parts,
+cursor sparkles hardly visible; make it darker, one continuous page, glowing lettering like the poster,
+colours that slowly shift, small flying butterflies, smooth transitions".
 
-| Token | Dark (default) | Light |
+Changes:
+- **One continuous sky** behind the whole page (`.sky`, fixed): near-black ground, three large colour
+  glows (violet, cold blue, lilac — sampled from the poster, nebula and orb images) that slowly drift
+  and cross-fade; two twinkling star fields; four small glass butterflies flying across with flapping wings.
+- **No section borders**, transparent header (frosted only after scrolling), footer on the same sky.
+- **Glowing titles** like the poster lettering: white → lavender gradient fill + soft violet bloom.
+- **Fewer boxes**: courses as a numbered two-column list, projects as name + text columns, plans and
+  interests as plain text; the contact form is the only glass panel.
+- **Cursor**: trail of up to 14 white stars and round glints with violet halo + a soft light that
+  follows the mouse; one burst per click / tap.
+- **Transitions**: sections fade and rise in (1.1 s ease-out, staggered), tab panels fade in,
+  buttons glow on hover. Everything above is switched off with `prefers-reduced-motion`.
+
+| Token | Dark (default) | Light ("lilac dawn") |
 |---|---|---|
-| `--bg` page | `#0C0C10` | `#F8F7FC` |
-| `--surface` header/sections | `#13131D` | `#F0EEF8` |
-| `--card` | `#1C1C2A` | `#FFFFFF` |
-| `--card-hover` | `#252538` | `#F3F0FF` |
-| `--text` | `#F7F6FF` | `#1B1926` |
-| `--muted` | `#C1BED2` | `#615D72` |
-| `--line` | `#38374C` | `#DCD8E9` |
-| `--input-line` | `#77748D` | `#89829C` |
-| `--link` | `#BCB5FF` | `#6047A8` |
-| `--btn` / `--btn-text` | `#B8AFFF` / `#171426` | `#624AA8` / `#FFFFFF` |
-| `--btn-hover` | `#CDC6FF` | `#503992` |
-| `--focus` | `#D8D3FF` | `#7054C2` |
-| `--glow` | `#A49BFF` | `#C5BAFF` |
-| `--sparkle` / halo | `#FFFFFF` / `#B8AFFF66` | `#FFFFFF` / `#8068C280` |
+| `--bg` page | `#050409` night black | `#F3F0FB` |
+| `--bg-2` sky top | `#0B0918` indigo night | `#E9E3FA` |
+| `--text` | `#F4F1FF` | `#17132A` |
+| `--muted` | `#B6B0CC` | `#4F4968` |
+| `--link` | `#C9B8FF` | `#5536B0` |
+| `--btn` / text | `#B9A8FF` / `#12091F` | `#5B3FC4` / `#FFFFFF` |
+| glow colours | violet `#7B5CFF`, blue `#5C78FF`, lilac `#C996FF` | softer versions |
+| title fill | `#FFFFFF → #E6DDFF → #A996FF` + violet bloom | `#2A1A66 → #7457D6` |
 
 Typography: system stack `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
-(supports Kazakh Cyrillic). H1 `clamp(40px, 6vw, 80px)`/600/-0.04em; section titles 28–40 px;
-body 16–18 px / 1.55; cards: radius 20 px, 1 px border.
+(supports Kazakh Cyrillic). Name in the hero `clamp(54px, 9vw, 128px)`/600/-0.05em; section titles
+34–60 px; body 17 px / 1.6. Performance rule: only `transform` and `opacity` are animated
+(no animated blur filters), so the moving sky stays smooth on phones.

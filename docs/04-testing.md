@@ -75,7 +75,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | T-17 | Responsive | 320/360/768/1280/1920 px | PASS | |
 | T-18 | Responsive | Mobile menu | PASS | `tests/artifacts/T-18-mobile-ru.png` |
 | T-19 | Usability | Theme persistence | PASS | |
-| T-20 | Accessibility | Reduced motion | PASS | |
+| T-20 | Accessibility | Reduced motion (normal mode: sparkle trail capped at 14) | PASS | |
 | T-21 | Error handling | 404 page | PASS | |
 | T-22 | Accessibility | axe-core, 10 combinations | PASS | 0 violations |
 | T-23 | Accessibility | Skip link | PASS | |
@@ -129,7 +129,8 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-01 | T-12 (automated) | Pressing "Send" right after typing an invalid e-mail did nothing: the click was lost. | Validation on `blur` inserted the error text, moving the submit button down between mouse-down and mouse-up. | Field errors on blur only after the first submit attempt; submit always validates all fields. | `40b6c51` | T-12, T-13 PASS |
 | D-02 | T-03 (automated) | Menu links stopped 148 px below the header, leaving an empty gap. | `scroll-padding-top: 84px` on `html` **and** `scroll-margin-top: 64px` on sections were added together. | One offset equal to the header height (64 px). | `da36b09` | T-03 PASS |
 | D-03 | html-validate | `aria-label` used on `<ul class="lang-switch">` (invalid ARIA). | Label on a non-landmark element. | Language switcher wrapped in `<nav aria-label="…">`. | `c6154df` | validator 0 errors, T-22 PASS |
-| D-04 | Manual test | _to fill_ | | | | |
+| D-04 | T-17 (automated, after redesign) | On 320 px screens the privacy page scrolled sideways by 111 px. | The new 40 px glowing title "Конфиденциальность" is one long word wider than the screen. | Titles may break long words (`overflow-wrap: break-word; hyphens: auto; max-width: 100%`). | see git log | T-17 PASS |
+| D-05 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with
