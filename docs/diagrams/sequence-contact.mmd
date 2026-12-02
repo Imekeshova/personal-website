@@ -1,0 +1,39 @@
+sequenceDiagram
+  autonumber
+  actor U as Visitor
+  participant B as Browser (main.js)
+  participant A as Apache (.htaccess)
+  participant I as index.php + router
+  participant C as contact.php
+  participant S as security.php (session, CSRF)
+  participant D as MySQL
+  U->>B: fill name, e-mail, message, press Send
+  B->>B: client validation (same rules as server)
+  alt invalid on client
+    B-->>U: translated errors, focus first invalid field
+  else valid
+    B->>A: POST /ru/contact (csrf, honeypot, fields)
+    A->>I: front controller (HTTPS enforced)
+    I->>C: handle_contact_post("ru")
+    C->>S: csrf_valid(token)?
+    alt token invalid
+      C->>S: flash "csrf"
+    else honeypot filled or sent < 3 s after render
+      C->>S: flash "sent" (bot silently dropped)
+    else last message < 60 s ago
+      C->>S: flash "rate"
+    else fields invalid
+      C->>S: flash field errors + old values
+    else valid
+      C->>D: INSERT (prepared statement)
+      alt DB unavailable
+        C->>S: flash "unavailable" (error_log only)
+      else stored
+        C->>S: flash "sent", rotate CSRF token
+      end
+    end
+    I-->>B: 303 See Other → /ru/#contact
+    B->>I: GET /ru/
+    I-->>B: page with translated status (role=status/alert)
+    B-->>U: success or error message
+  end

@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph Device["Visitor device"]
+    BR["Browser"]
+    JS["main.js<br/>theme · menu · reveal · parallax · sparkles · validation"]
+    CSS["style.css<br/>tokens dark/light · CSS sky · orb"]
+    LS[("localStorage / ?theme=")]
+  end
+  subgraph Host["InfinityFree (HTTPS)"]
+    subgraph Web["Apache + PHP 8 — htdocs"]
+      HT[".htaccess<br/>HTTPS · deny /app /content · front controller"]
+      IDX["index.php"]
+      R["router.php"]
+      I18N["i18n.php"]
+      V["view.php"]
+      SEC["security.php"]
+      CON["contact.php"]
+      T["templates/<br/>layout · home · privacy · notfound"]
+      CFG["config.php<br/>(git-ignored secrets)"]
+      subgraph Content["content/"]
+        KK["kk.json"]
+        RU["ru.json"]
+        EN["en.json"]
+      end
+    end
+    DB[("MySQL<br/>contact_messages")]
+  end
+  BR -->|HTTPS GET/POST| HT --> IDX
+  IDX --> R
+  IDX --> V --> T
+  V --> I18N --> KK & RU & EN
+  IDX --> SEC
+  IDX -->|POST /lang/contact| CON --> CFG
+  CON -->|PDO prepared| DB
+  BR -.-> JS & CSS
+  JS --> LS

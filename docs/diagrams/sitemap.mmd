@@ -1,0 +1,6 @@
+flowchart TB
+  ROOT["/  → 302 by Accept-Language"] --> KK["/kk/"] & RU["/ru/"] & EN["/en/"]
+  RU --> H1["#about"] & H2["#education"] & H3["#subjects"] & H4["#projects"] & H5["#interests"] & H6["#plans"] & H7["#contact"]
+  RU --> P["/ru/privacy/"]
+  H7 -->|POST /ru/contact → 303| RU
+  X["any other URL"] --> NF["404 page (language from prefix)"]

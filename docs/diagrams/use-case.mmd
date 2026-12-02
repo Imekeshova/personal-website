@@ -1,0 +1,23 @@
+%% Use-case view (Mermaid flowchart equivalent of use-case.puml)
+flowchart LR
+  V(["👤 Visitor<br/>teacher · classmate · mentor"])
+  A(["👤 Author<br/>Malika"])
+  DB[("MySQL<br/>contact_messages")]
+  subgraph S["Personal website  /kk/ /ru/ /en/"]
+    UC1(["UC-01 Read introduction"])
+    UC2(["UC-02 Switch language"])
+    UC3(["UC-03 Browse education & courses"])
+    UC4(["UC-04 Open project links"])
+    UC5(["UC-05 Read interests"])
+    UC6(["UC-06 Switch dark / light theme"])
+    UC7(["UC-07 Send contact message"])
+    INC1(["Validate input<br/>client + server"])
+    INC2(["Check CSRF, honeypot,<br/>time trap, rate limit"])
+    UC8(["UC-08 Read privacy statement"])
+    UC9(["UC-09 Read messages in phpMyAdmin"])
+  end
+  V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8
+  UC7 -. include .-> INC1
+  UC7 -. include .-> INC2
+  UC7 --> DB
+  A --- UC9 --> DB
