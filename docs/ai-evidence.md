@@ -27,6 +27,7 @@ Commit hashes refer to the `personal-website` repository.
 | 11 | Repository hygiene | Move the site out of the Internet Banking folder; do not touch GitHub |
 | 12 | Design draft (rejected) | Entry portal, outlined name, light trail, interests list |
 | 13 | Rollback + new sphere | Return to the sphere version; sphere and butterflies from my pictures |
+| 14 | Content + polish | Languages confirmed, soft skills, butterflies closer to the photo, light-theme titles, school No. 17 |
 
 ---
 
@@ -256,6 +257,24 @@ the pointer, a light trail with butterflies, interests as a list, "Future"; appl
 **Response:** Returned to the sphere version (main branch), kept only non-visual work (interests list,
 "Future", review fixes), built a new atom-like sphere and four glassy, barely visible butterflies.
 50 unit + 29 e2e tests green.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 14 — Content and polish
+
+**Prompt (exact):**
+> [glassy butterfly photo] да языки казахский русский английский не знаю придумай ответственносьть коммуникабилность  интуазиазим и тд продуктвность бабочки у тебя упоротые что сделать чтобы они были как на фотке еще и еще на светлой теме не нравится заголовки градиент или окрас странный можно поменять а то не сочаетается в белой теме
+>
+> школа 17
+
+**Response:** Languages marked as confirmed; soft skills written from my words (responsibility,
+communication, enthusiasm, productivity) in three languages; butterflies redrawn in a 3/4 view with
+deep-blue far wings, pale glassy near wings, a blurred hind wing and highlights, slower gentler
+flapping (explained that the photo itself cannot be used — unknown author/licence); light-theme titles
+changed to calm ink-violet without the smudgy glow; school number published. Tests caught an SVG
+quote slip (D-12) before commit.
 
 **My evaluation:** _fill in._
 

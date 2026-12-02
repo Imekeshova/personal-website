@@ -46,7 +46,7 @@ interests; no images of them are used).
 | Full name (Malika Imekeshova) | Public | Needed to identify the author |
 | Home city (Kokshetau) | Public | General, not an address |
 | University, major, year of study, year of admission | Public | Required by the brief |
-| Previous school | Public in generalized form ("school-gymnasium, Kokshetau") | Required by the brief; school number omitted at the author's request (to confirm at CP#01) |
+| Previous school | Public: "School-Gymnasium No. 17, Kokshetau" | Required by the brief; the author decided to publish the number (02.12.2026) |
 | School graduation year | Omitted | Not confirmed, not needed |
 | GitHub profile | Public | Professional link |
 | Project links (Lunokadr, PawMatch demo, repositories) | Public | Author's own public work |

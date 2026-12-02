@@ -138,7 +138,8 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-09 | T-03 (automated) | With "reduce motion" on, the page still scrolled smoothly. | `html.smooth` (added after load) had higher specificity than the reduced-motion rule. | Reduced-motion rule now targets `html, html.smooth`. | see git log | T-03 PASS |
 | D-10 | Agentic review R-1 | A quick resubmit after a server error was silently dropped while "Thank you!" was shown. | Time trap restarted on every re-render. | See review R-1. | see git log | unit test PASS |
 | D-11 | Agentic review R-2 | Language links had no accessible name on phones. | Full name hidden with `display:none`. | See review R-2. | see git log | T-22 @390 px PASS |
-| D-12 | Manual test | _to fill_ | | | | |
+| D-12 | T-02 + html-validate (iteration 7) | Browser console error and invalid HTML after redrawing the butterflies. | A closing quote was lost in an SVG `d` attribute during the edit. | Quote restored. | see git log | T-02, validator PASS |
+| D-13 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with
