@@ -7,6 +7,7 @@
     "validate": "html-validate tests/artifacts/html/*.html"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "^5.1.1",
     "axe-core": "4.10.2",
     "html-validate": "8.24.1"
   }

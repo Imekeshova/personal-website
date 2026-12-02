@@ -194,32 +194,30 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return checked.size + ' unique internal URLs → 200';
   });
 
-  await test('T-10', 'Interest tabs work with keyboard (ArrowRight, End, Home)', 'AC-08, FR-07', async () => {
-    const { ctx, page } = await newPage();
-    await page.goto(BASE + '/en/#interests');
-    await page.focus('#tab-football');
-    await page.keyboard.press('ArrowRight');
-    assert(await page.getAttribute('#tab-f1', 'aria-selected') === 'true', 'f1 not selected');
-    assert(await page.isVisible('#panel-f1') && await page.isHidden('#panel-football'), 'panel visibility');
-    assert(await page.evaluate(() => document.activeElement.id) === 'tab-f1', 'focus not moved');
-    await page.keyboard.press('End');
-    assert(await page.getAttribute('#tab-films', 'aria-selected') === 'true', 'End');
-    await page.keyboard.press('Home');
-    assert(await page.getAttribute('#tab-football', 'aria-selected') === 'true', 'Home');
-    await page.click('#tab-music');
-    assert(await page.isVisible('#panel-music'), 'click');
-    await ctx.close();
-    return 'ArrowRight/End/Home/click OK, aria-selected updated';
+  await test('T-10', 'Interests: all four shown at once with comparable text length (no tabs)', 'AC-08, FR-07', async () => {
+    const out = [];
+    for (const l of ['kk', 'ru', 'en']) {
+      const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
+      await page.goto(`${BASE}/${l}/#interests`);
+      const items = await page.$$eval('#interests .interest', (els) => els.map((e) => ({ vis: e.getBoundingClientRect().height > 0, len: e.querySelector('p').textContent.length })));
+      assert(items.length === 4 && items.every((i) => i.vis), l + ' items ' + items.length);
+      const lens = items.map((i) => i.len);
+      assert(Math.max(...lens) / Math.min(...lens) < 1.6, l + ' unbalanced lengths ' + lens.join('/'));
+      assert(await page.$$eval('[role="tab"]', (t) => t.length) === 0, 'tabs still present');
+      out.push(`${l}: ${lens.join('/')}`);
+      await ctx.close();
+    }
+    return 'text lengths ' + out.join('; ');
   });
 
   await test('T-11', 'Without JavaScript all interest texts and the nav are visible', 'AC-09, FR-07', async () => {
     const { ctx, page } = await newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     await page.goto(BASE + '/ru/');
-    for (const id of ['football', 'f1', 'music', 'films']) assert(await page.isVisible('#panel-' + id), id + ' hidden');
+    for (const id of ['football', 'f1', 'music', 'films']) assert(await page.isVisible('#interest-' + id), id + ' hidden');
     assert(await page.isVisible('.site-nav a[href$="#contact"]'), 'nav hidden without JS');
     assert(await page.isVisible('#subjects .course'), 'content hidden without JS');
     await ctx.close();
-    return '4/4 panels + nav visible with JS disabled (390 px)';
+    return '4/4 interests + nav visible with JS disabled (390 px)';
   });
 
   await test('T-12', 'Form client validation: 3 translated errors, focus on first invalid, not sent', 'AC-10, FR-10', async () => {
@@ -333,7 +331,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return 'menu toggles, closes after navigation';
   });
 
-  await test('T-19', 'Theme toggle switches to light and persists after reload', 'AC-15, FR-12', async () => {
+  await test('T-19', 'Theme toggle switches to light, persists after reload and across language switch', 'AC-15, FR-12', async () => {
     const { ctx, page } = await newPage();
     await page.goto(BASE + '/en/');
     assert(await page.getAttribute('html', 'data-theme') === 'dark', 'default not dark');
@@ -344,7 +342,16 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     const bgLight = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     assert(await page.getAttribute('.theme-toggle', 'aria-label') === 'Switch to dark theme', 'label');
     await ctx.close();
-    return `${bgDark} → ${bgLight}, label updated`;
+    // D-06: storage blocked (like inside a sandboxed preview) → theme must survive a language switch
+    const { ctx: c2, page: p2 } = await newPage();
+    await c2.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+    await p2.goto(BASE + '/en/');
+    await p2.click('.theme-toggle');
+    await p2.click('.lang-switch a[lang="kk"]');
+    await p2.waitForURL('**/kk/**');
+    assert(await p2.getAttribute('html', 'data-theme') === 'light', 'theme lost on language switch');
+    await c2.close();
+    return `${bgDark} → ${bgLight}, label updated; stays light after language switch with storage blocked`;
   });
 
   await test('T-20', 'Reduced motion: no sparkles, no running animations', 'AC-16, FR-14', async () => {
@@ -353,6 +360,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     await page.mouse.move(100, 100); await page.mouse.move(400, 300, { steps: 10 }); await page.mouse.down(); await page.mouse.up();
     assert(await page.$$eval('.sparkle', (s) => s.length) === 0, 'sparkles created');
     const dur = await page.$eval('.orbit-rings', (el) => getComputedStyle(el).animationDuration);
+    assert(await page.$eval('.intro-screen', (el) => getComputedStyle(el).display) === 'none', 'intro shown with reduced motion');
     assert(parseFloat(dur) < 0.01, 'orbit still animating: ' + dur);
     const { ctx: ctx2, page: p2 } = await newPage();
     await p2.goto(BASE + '/en/');
@@ -447,7 +455,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return 'payload rendered as text inside value attribute';
   });
 
-  await test('T-27', 'Performance: page weight < 150 KB, only same-origin requests', 'NFR-06, NFR-04', async () => {
+  await test('T-27', 'Performance: page weight < 200 KB (incl. self-hosted font), only same-origin requests', 'NFR-06, NFR-04', async () => {
     const { ctx, page } = await newPage();
     const responses = []; const hosts = new Set();
     page.on('response', (res) => { hosts.add(new URL(res.url()).host); responses.push(res); });
@@ -455,7 +463,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     let bytes = 0;
     for (const res of responses) bytes += (await res.body()).length;
     const timing = await page.evaluate(() => Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd));
-    assert(bytes < 150 * 1024, 'weight ' + bytes);
+    assert(bytes < 200 * 1024, 'weight ' + bytes); // NFR-06 v2 (design decision D6)
     assert(hosts.size === 1, 'third-party hosts: ' + [...hosts].join(', '));
     await ctx.close();
     return `${(bytes / 1024).toFixed(1)} KB total in ${responses.length} requests, 1 origin, DOMContentLoaded ${timing} ms (local)`;
