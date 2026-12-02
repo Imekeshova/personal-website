@@ -15,13 +15,34 @@
     "new_tab": "(opens in a new tab)"
   },
   "nav": [
-    { "id": "about", "label": "About" },
-    { "id": "education", "label": "Education" },
-    { "id": "subjects", "label": "Courses" },
-    { "id": "projects", "label": "Projects" },
-    { "id": "interests", "label": "Interests" },
-    { "id": "plans", "label": "Plans" },
-    { "id": "contact", "label": "Contact" }
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "subjects",
+      "label": "Courses"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "interests",
+      "label": "Interests"
+    },
+    {
+      "id": "plans",
+      "label": "Future"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
   ],
   "hero": {
     "greeting": "Hi, I'm",
@@ -106,7 +127,10 @@
         "role": "",
         "tech": "PostgreSQL · TMDB API",
         "links": [
-          { "label": "Open Lunokadr", "url": "https://lunokadr.online/" }
+          {
+            "label": "Open Lunokadr",
+            "url": "https://lunokadr.online/"
+          }
         ]
       },
       {
@@ -118,7 +142,10 @@
         "role": "My role — systems analysis and requirements. I described transfer limits and scheduling, how a request ID is linked to the status of an operation, and the acceptance criteria. I also worked on requirements for the interface in Kazakh, Russian and English and for weekly and monthly transfer statistics.",
         "tech": "Python · SQLite · HTML · JavaScript",
         "links": [
-          { "label": "Internet Banking repository", "url": "https://github.com/Imekeshova/Internet_Banking" }
+          {
+            "label": "Internet Banking repository",
+            "url": "https://github.com/Imekeshova/Internet_Banking"
+          }
         ]
       },
       {
@@ -131,40 +158,65 @@
         "role": "",
         "tech": "Angular · Django",
         "links": [
-          { "label": "Open PawMatch demo", "url": "https://demo-pawmatch.vercel.app/" },
-          { "label": "PawMatch repository", "url": "https://github.com/Imekeshova/demo-pawmatch" }
+          {
+            "label": "Open PawMatch demo",
+            "url": "https://demo-pawmatch.vercel.app/"
+          },
+          {
+            "label": "PawMatch repository",
+            "url": "https://github.com/Imekeshova/demo-pawmatch"
+          }
         ]
       }
     ]
   },
   "interests": {
     "title": "Interests",
-    "tabs_label": "My interests",
     "items": [
+      {
+        "id": "languages",
+        "label": "Languages",
+        "text": "I speak Kazakh, Russian and English."
+      },
+      {
+        "id": "soft-skills",
+        "label": "Soft skills",
+        "text": "Teamwork and analysis: in our Internet Banking team project I was responsible for requirements and acceptance criteria."
+      },
+      {
+        "id": "walks",
+        "label": "Walks",
+        "text": "I love long walks and racking up steps."
+      },
+      {
+        "id": "films",
+        "label": "Films",
+        "text": "I love going to film premieres; my favourites are Harry Potter, the series “Snegopad” and the cartoon Cars."
+      },
+      {
+        "id": "restaurants",
+        "label": "Restaurants",
+        "text": "I love going out to restaurants."
+      },
       {
         "id": "football",
         "label": "Football",
-        "text": "My favourite club is FC Barcelona, and my favourite player is Pau Cubarsí. When I watch a match, I like following him even before he gets the ball: where he looked, how he chose his position and who he finally passed to."
+        "text": "I support FC Barcelona; my favourite player is Pau Cubarsí."
       },
       {
         "id": "f1",
         "label": "Formula 1",
-        "text": "Formula 1 is my favourite sport. I support Scuderia Ferrari, and my favourite driver is Lewis Hamilton. The car I like most is the red-and-white 2006 Ferrari 248 F1: for me it is one of the most beautiful cars in racing history."
+        "text": "My favourite sport: I support Scuderia Ferrari and Lewis Hamilton, and my favourite car is the 2006 Ferrari 248 F1."
       },
       {
         "id": "music",
         "label": "Music",
-        "text": "I often listen to Don Toliver, CORTIS and Coldplay. I recognise Don Toliver's voice right away, I love watching CORTIS's live performances, and I put on Coldplay when I want to sing along."
-      },
-      {
-        "id": "films",
-        "label": "Films & series",
-        "text": "Harry Potter is a film series I always enjoy coming back to. My favourite series is “Snegopad”, and my favourite cartoon is Cars — so racing shows up twice for me — in sport and in film."
+        "text": "I often listen to Don Toliver, CORTIS and Coldplay."
       }
     ]
   },
   "plans": {
-    "title": "Plans",
+    "title": "Future",
     "items": [
       {
         "title": "QA and testing",
@@ -203,7 +255,13 @@
       "name": "Enter a name between 2 and 80 characters long.",
       "email": "Enter a valid e-mail, for example name@example.com.",
       "message": "The message must be between 10 and 2000 characters long."
-    }
+    },
+    "links": [
+      {
+        "label": "GitHub — Imekeshova",
+        "url": "https://github.com/Imekeshova"
+      }
+    ]
   },
   "privacy": {
     "meta_title": "Privacy — Malika Imekeshova",

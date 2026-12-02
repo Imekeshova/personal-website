@@ -11,8 +11,9 @@ function csp_nonce(): string
 function send_security_headers(): void
 {
     $nonce = csp_nonce();
+    header_remove('X-Powered-By'); // R-11: do not advertise the PHP version
     header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$nonce'; "
-        . "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+        . "style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
         . "form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');

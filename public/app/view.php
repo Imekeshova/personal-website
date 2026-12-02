@@ -35,7 +35,7 @@ function render_page(string $page, string $lang, int $status = 200): void
     if ($page === 'home') {
         $vars['flash'] = take_contact_flash();
         $vars['csrf']  = csrf_token();
-        $_SESSION['form_rendered_at'] = time();
+        $_SESSION['form_rendered_at'] ??= time(); // R-1: a re-rendered form must not restart the 3 s trap
     }
 
     [$title, $description] = match ($page) {

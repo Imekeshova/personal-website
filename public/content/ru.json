@@ -15,13 +15,34 @@
     "new_tab": "(откроется в новой вкладке)"
   },
   "nav": [
-    { "id": "about", "label": "Обо мне" },
-    { "id": "education", "label": "Образование" },
-    { "id": "subjects", "label": "Предметы" },
-    { "id": "projects", "label": "Проекты" },
-    { "id": "interests", "label": "Интересы" },
-    { "id": "plans", "label": "Планы" },
-    { "id": "contact", "label": "Контакты" }
+    {
+      "id": "about",
+      "label": "Обо мне"
+    },
+    {
+      "id": "education",
+      "label": "Образование"
+    },
+    {
+      "id": "subjects",
+      "label": "Предметы"
+    },
+    {
+      "id": "projects",
+      "label": "Проекты"
+    },
+    {
+      "id": "interests",
+      "label": "Интересы"
+    },
+    {
+      "id": "plans",
+      "label": "В будущем"
+    },
+    {
+      "id": "contact",
+      "label": "Контакты"
+    }
   ],
   "hero": {
     "greeting": "Привет, я",
@@ -106,7 +127,10 @@
         "role": "",
         "tech": "PostgreSQL · TMDB API",
         "links": [
-          { "label": "Открыть «Лунокадр»", "url": "https://lunokadr.online/" }
+          {
+            "label": "Открыть «Лунокадр»",
+            "url": "https://lunokadr.online/"
+          }
         ]
       },
       {
@@ -118,7 +142,10 @@
         "role": "Моя роль — системный анализ и требования. Я описывала лимиты и расписание переводов, связь идентификатора запроса со статусом операции и критерии приёмки. Также работала с требованиями к интерфейсу на казахском, русском и английском и к статистике переводов за неделю и месяц.",
         "tech": "Python · SQLite · HTML · JavaScript",
         "links": [
-          { "label": "Репозиторий Internet Banking", "url": "https://github.com/Imekeshova/Internet_Banking" }
+          {
+            "label": "Репозиторий Internet Banking",
+            "url": "https://github.com/Imekeshova/Internet_Banking"
+          }
         ]
       },
       {
@@ -131,40 +158,65 @@
         "role": "",
         "tech": "Angular · Django",
         "links": [
-          { "label": "Открыть демо PawMatch", "url": "https://demo-pawmatch.vercel.app/" },
-          { "label": "Репозиторий PawMatch", "url": "https://github.com/Imekeshova/demo-pawmatch" }
+          {
+            "label": "Открыть демо PawMatch",
+            "url": "https://demo-pawmatch.vercel.app/"
+          },
+          {
+            "label": "Репозиторий PawMatch",
+            "url": "https://github.com/Imekeshova/demo-pawmatch"
+          }
         ]
       }
     ]
   },
   "interests": {
     "title": "Интересы",
-    "tabs_label": "Мои интересы",
     "items": [
+      {
+        "id": "languages",
+        "label": "Языки",
+        "text": "Говорю на казахском, русском и английском."
+      },
+      {
+        "id": "soft-skills",
+        "label": "Софт-скиллы",
+        "text": "Работа в команде и аналитика: в командном проекте Internet Banking я отвечала за требования и критерии приёмки."
+      },
+      {
+        "id": "walks",
+        "label": "Прогулки",
+        "text": "Люблю долго гулять и наматывать шаги."
+      },
+      {
+        "id": "films",
+        "label": "Кино",
+        "text": "Обожаю ходить на премьеры фильмов; люблю «Гарри Поттера», сериал «Снегопад» и мультфильм «Тачки»."
+      },
+      {
+        "id": "restaurants",
+        "label": "Рестораны",
+        "text": "Обожаю ходить в рестораны."
+      },
       {
         "id": "football",
         "label": "Футбол",
-        "text": "Мой любимый клуб — FC Barcelona, а любимый игрок — Пау Кубарси. Когда смотрю матч, мне интересно следить за ним ещё до получения мяча: куда он посмотрел, как выбрал позицию и кому в итоге отдал пас."
+        "text": "Болею за FC Barcelona, мой любимый игрок — Пау Кубарси."
       },
       {
         "id": "f1",
         "label": "Формула-1",
-        "text": "Формула-1 — мой любимый вид спорта. Я болею за Scuderia Ferrari, а мой любимый гонщик — Льюис Хэмилтон. Из машин мне особенно нравится красно-белая Ferrari 248 F1 2006 года: для меня это одна из самых красивых машин в истории гонок."
+        "text": "Мой любимый вид спорта: болею за Scuderia Ferrari и Льюиса Хэмилтона, а любимая машина — Ferrari 248 F1 2006 года."
       },
       {
         "id": "music",
         "label": "Музыка",
-        "text": "Я часто слушаю Don Toliver, CORTIS и Coldplay. У Don Toliver сразу узнаю голос, у CORTIS люблю смотреть живые выступления, а Coldplay включаю, когда хочется подпевать."
-      },
-      {
-        "id": "films",
-        "label": "Фильмы и сериалы",
-        "text": "«Гарри Поттер» — серия фильмов, к которой мне приятно возвращаться. Мой любимый сериал — «Снегопад», а любимый мультфильм — «Тачки». Получается, гонки встречаются у меня дважды — и в спорте, и в кино."
+        "text": "Часто слушаю Don Toliver, CORTIS и Coldplay."
       }
     ]
   },
   "plans": {
-    "title": "Планы",
+    "title": "В будущем",
     "items": [
       {
         "title": "QA и тестирование",
@@ -203,7 +255,13 @@
       "name": "Введите имя длиной от 2 до 80 символов.",
       "email": "Введите корректный email, например name@example.com.",
       "message": "Сообщение должно содержать от 10 до 2000 символов."
-    }
+    },
+    "links": [
+      {
+        "label": "GitHub — Imekeshova",
+        "url": "https://github.com/Imekeshova"
+      }
+    ]
   },
   "privacy": {
     "meta_title": "Конфиденциальность — Малика Имекешова",

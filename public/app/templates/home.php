@@ -36,41 +36,88 @@ $newTab = $c['ui']['new_tab'];
 
         <div class="hero-visual">
           <div class="hero-art" aria-hidden="true">
-            <svg class="orbit-rings" viewBox="0 0 400 400" focusable="false">
+            <svg class="atom" viewBox="0 0 400 400" focusable="false">
               <defs>
-                <linearGradient id="orbit-ring" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
-                  <stop offset="50%" stop-color="#B9A8FF" stop-opacity=".6"/>
-                  <stop offset="100%" stop-color="#7B5CFF" stop-opacity=".1"/>
-                </linearGradient>
-                <radialGradient id="orbit-node">
+                <radialGradient id="atom-core">
                   <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="30%" stop-color="#E6DDFF" stop-opacity=".8"/>
-                  <stop offset="100%" stop-color="#B9A8FF" stop-opacity="0"/>
+                  <stop offset="12%" stop-color="#F4EEFF" stop-opacity=".95"/>
+                  <stop offset="32%" stop-color="#C9B6FF" stop-opacity=".55"/>
+                  <stop offset="62%" stop-color="#7B5CFF" stop-opacity=".18"/>
+                  <stop offset="100%" stop-color="#5C3CE0" stop-opacity="0"/>
                 </radialGradient>
+                <radialGradient id="atom-disk" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#9C86FF" stop-opacity=".45"/>
+                  <stop offset="55%" stop-color="#5B42C8" stop-opacity=".2"/>
+                  <stop offset="100%" stop-color="#2A1A66" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="atom-ring" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#B9A8FF" stop-opacity=".15"/>
+                  <stop offset="35%" stop-color="#E6DDFF" stop-opacity=".9"/>
+                  <stop offset="60%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#9B86FF" stop-opacity=".25"/>
+                </linearGradient>
+                <linearGradient id="atom-chroma" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FF8FB1" stop-opacity="0"/>
+                  <stop offset="30%" stop-color="#FFB38A" stop-opacity=".45"/>
+                  <stop offset="50%" stop-color="#9BF0C8" stop-opacity=".4"/>
+                  <stop offset="70%" stop-color="#8FB8FF" stop-opacity=".45"/>
+                  <stop offset="100%" stop-color="#B98FFF" stop-opacity="0"/>
+                </linearGradient>
               </defs>
-              <g fill="none" stroke="url(#orbit-ring)" stroke-width="1.4">
-                <ellipse cx="200" cy="200" rx="176" ry="150" transform="rotate(-18 200 200)"/>
-                <ellipse cx="200" cy="200" rx="184" ry="122" transform="rotate(34 200 200)" stroke-opacity=".7"/>
+
+              <!-- swirling disk -->
+              <ellipse cx="200" cy="208" rx="196" ry="62" fill="url(#atom-disk)"/>
+              <g class="atom-disk" fill="none" stroke="#C9B6FF" stroke-linecap="round">
+                <ellipse class="flow-slow" cx="200" cy="206" rx="190" ry="54" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="90 160"/>
+                <ellipse class="flow-slow rev" cx="200" cy="210" rx="168" ry="44" stroke-opacity=".18" stroke-width="1" stroke-dasharray="60 120"/>
+                <ellipse class="flow-slow" cx="200" cy="204" rx="140" ry="36" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="40 110"/>
+                <ellipse class="flow-slow rev" cx="200" cy="212" rx="198" ry="66" stroke-opacity=".1" stroke-width="5" stroke-dasharray="120 200"/>
               </g>
-              <circle cx="352" cy="118" r="11" fill="url(#orbit-node)"/>
-              <circle cx="62" cy="300" r="9" fill="url(#orbit-node)"/>
+
+              <!-- two crossing rings of light -->
+<?php foreach ([-28, 28] as $rot): ?>
+              <g transform="rotate(<?= $rot ?> 200 200)" fill="none" stroke-linecap="round">
+                <ellipse cx="200" cy="200" rx="150" ry="52" stroke="#9B86FF" stroke-opacity=".10" stroke-width="26"/>
+                <ellipse cx="200" cy="200" rx="150" ry="52" stroke="#C9B6FF" stroke-opacity=".16" stroke-width="10"/>
+                <ellipse cx="200" cy="200" rx="146" ry="48" stroke="url(#atom-ring)" stroke-opacity=".55" stroke-width="1.6"/>
+                <ellipse cx="200" cy="200" rx="152" ry="54" stroke="url(#atom-ring)" stroke-opacity=".8" stroke-width="1.1"/>
+                <ellipse cx="200" cy="200" rx="156" ry="57" stroke="url(#atom-ring)" stroke-opacity=".35" stroke-width=".8"/>
+                <ellipse class="orbit-rings flow" cx="200" cy="200" rx="150" ry="52" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3.4" stroke-dasharray="70 360"/>
+                <ellipse class="flow-slow" cx="200" cy="200" rx="150" ry="52" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-dasharray="30 400"/>
+              </g>
+<?php endforeach; ?>
+              <ellipse cx="200" cy="200" rx="150" ry="52" transform="rotate(-28 200 200)" fill="none" stroke="url(#atom-chroma)" stroke-width="5" stroke-dasharray="150 800" stroke-dashoffset="-470" opacity=".5"/>
+
+              <!-- bright core with rays and small crackles -->
+              <g class="atom-core">
+                <circle cx="200" cy="200" r="128" fill="url(#atom-core)" opacity=".85"/>
+                <circle cx="200" cy="200" r="64" fill="url(#atom-core)"/>
+                <path class="atom-rays" d="M200 136 L202.5 197 L264 200 L202.5 203 L200 264 L197.5 203 L136 200 L197.5 197 Z" fill="#FFFFFF" opacity=".55"/>
+                <path class="atom-rays ray-2" d="M200 200 L248 152 M200 200 L152 152 M200 200 L250 246 M200 200 L150 248" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+                <path class="crackle" d="M200 200 l14 -9 l7 5 l12 -11 M200 200 l-12 10 l-9 -3 l-10 12 M200 200 l6 15 l-5 9 l8 12 M200 200 l-7 -14 l6 -8 l-4 -14" fill="none" stroke="#E6DDFF" stroke-opacity=".55" stroke-width=".9"/>
+                <circle cx="200" cy="200" r="22" fill="#FFFFFF" opacity=".55"/>
+                <circle cx="200" cy="200" r="11" fill="#FFFFFF"/>
+              </g>
+
+              <!-- debris and specks -->
+              <g class="atom-debris" fill="#3A3352">
+                <path d="M122 262 l4 -2 l3 3 l-3 4 l-4 -1 z"/>
+                <path d="M290 246 l3 -2 l4 2 l-1 4 l-4 1 z"/>
+                <path d="M172 292 l5 -1 l2 4 l-4 3 l-3 -2 z"/>
+              </g>
+              <g fill="#E6DDFF">
+                <circle class="speck" cx="96" cy="184" r="1.4"/><circle class="speck s2" cx="312" cy="170" r="1.2"/>
+                <circle class="speck s3" cx="250" cy="282" r="1.6"/><circle class="speck" cx="140" cy="236" r="1"/>
+                <circle class="speck s2" cx="276" cy="128" r="1.2"/>
+              </g>
             </svg>
-            <div class="orb">
-              <span class="orb-swirl orb-swirl-1"></span>
-              <span class="orb-swirl orb-swirl-2"></span>
-              <span class="orb-swirl orb-swirl-3"></span>
-              <span class="orb-glint"></span>
-              <span class="orb-dust"></span>
-            </div>
             <span class="spark spark-1"></span>
             <span class="spark spark-2"></span>
-            <span class="spark spark-3"></span>
           </div>
           <svg class="note-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polyline class="reveal-draw" points="18,3.6 40,3.6 47,22" pathLength="1"/>
-            <polyline class="reveal-draw" points="28,86.6 33,86.6 36,74" pathLength="1"/>
-            <polyline class="reveal-draw" points="62,89.5 62,84 70,73" pathLength="1"/>
+            <polyline class="reveal-draw" points="17,3.6 22,3.6 24.4,29" pathLength="1"/>
+            <polyline class="reveal-draw" points="28,86.6 31,86.6 24.4,71" pathLength="1"/>
+            <polyline class="reveal-draw" points="62,89.5 62,84 75.6,71" pathLength="1"/>
           </svg>
           <span class="note-node note-node-1" aria-hidden="true"></span>
           <span class="note-node note-node-2" aria-hidden="true"></span>
@@ -109,10 +156,10 @@ $newTab = $c['ui']['new_tab'];
             </li>
 <?php endforeach; ?>
           </ol>
-          <blockquote class="favourite reveal">
+          <div class="favourite reveal">
             <p class="fav-label"><?= e($c['education']['favourite']['label']) ?> · <strong><?= e($c['education']['favourite']['title']) ?></strong></p>
             <p><?= e($c['education']['favourite']['text']) ?></p>
-          </blockquote>
+          </div>
         </div>
       </div>
     </section>
@@ -171,10 +218,9 @@ $newTab = $c['ui']['new_tab'];
     <section class="section" id="interests" aria-labelledby="interests-title">
       <div class="container">
         <h2 class="section-title glow reveal-title" id="interests-title"><span class="line"><span class="line-inner"><?= e($c['interests']['title']) ?></span></span></h2>
-        <ul class="interest-grid">
+        <ul class="interest-list">
 <?php foreach ($c['interests']['items'] as $item): ?>
           <li class="interest reveal" id="interest-<?= e($item['id']) ?>">
-            <span class="interest-star" aria-hidden="true"></span>
             <h3><?= e($item['label']) ?></h3>
             <p><?= e($item['text']) ?></p>
           </li>
@@ -226,22 +272,26 @@ $newTab = $c['ui']['new_tab'];
         <div>
           <h2 class="section-title glow reveal-title" id="contact-title"><span class="line"><span class="line-inner"><?= e($c['contact']['title']) ?></span></span></h2>
           <p class="contact-lead reveal"><?= e($c['contact']['lead']) ?></p>
-          <p><a class="btn btn-secondary btn-github" href="https://github.com/Imekeshova" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z"/></svg>
-            <?= e($c['contact']['github_label']) ?><span class="visually-hidden"> <?= e($newTab) ?></span>
-          </a></p>
+          <ul class="contact-links reveal">
+<?php foreach ($c['contact']['links'] as $link): ?>
+            <li><a class="btn btn-secondary" href="<?= e($link['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($link['label']) ?><span class="visually-hidden"> <?= e($newTab) ?></span> <span aria-hidden="true">↗</span></a></li>
+<?php endforeach; ?>
+          </ul>
         </div>
 
         <form class="glass contact-form reveal" method="post" action="/<?= e($lang) ?>/contact" novalidate
               data-err-name="<?= e($c['contact']['errors']['name']) ?>"
               data-err-email="<?= e($c['contact']['errors']['email']) ?>"
               data-err-message="<?= e($c['contact']['errors']['message']) ?>"
-              data-err-summary="<?= e($c['contact']['status']['invalid']) ?>">
+              data-err-summary="<?= e($c['contact']['status']['invalid']) ?>"
+              data-name-min="<?= CONTACT_NAME_MIN ?>" data-name-max="<?= CONTACT_NAME_MAX ?>"
+              data-email-max="<?= CONTACT_EMAIL_MAX ?>"
+              data-message-min="<?= CONTACT_MESSAGE_MIN ?>" data-message-max="<?= CONTACT_MESSAGE_MAX ?>">
           <h3><?= e($c['contact']['form_title']) ?></h3>
           <p class="muted small"><?= e($f['required_hint']) ?></p>
 
           <div class="form-status <?= $status === 'sent' ? 'is-success' : ($status ? 'is-error' : '') ?>"
-               role="<?= $status && $status !== 'sent' ? 'alert' : 'status' ?>" aria-live="polite" data-form-status><?= $status ? e($c['contact']['status'][$status]) : '' ?></div>
+               role="<?= $status && $status !== 'sent' ? 'alert' : 'status' ?>" tabindex="-1" data-form-status<?= $status ? ' data-server-status' : '' ?>><?= $status ? e($c['contact']['status'][$status]) : '' ?></div>
 
           <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
           <div class="hp" aria-hidden="true">
@@ -251,8 +301,8 @@ $newTab = $c['ui']['new_tab'];
 
 <?php
 $fields = [
-    ['name', 'text', 'name', 80],
-    ['email', 'email', 'email', 254],
+    ['name', 'text', 'name', CONTACT_NAME_MAX],
+    ['email', 'email', 'email', CONTACT_EMAIL_MAX],
 ];
 foreach ($fields as [$field, $type, $autocomplete, $max]):
     $hasError = isset($errors[$field]);
@@ -260,7 +310,7 @@ foreach ($fields as [$field, $type, $autocomplete, $max]):
           <div class="field<?= $hasError ? ' has-error' : '' ?>">
             <label for="f-<?= $field ?>"><?= e($f[$field]) ?></label>
             <input id="f-<?= $field ?>" name="<?= $field ?>" type="<?= $type ?>" autocomplete="<?= $autocomplete ?>"
-                   required maxlength="<?= $max ?>" <?= $field === 'name' ? 'minlength="2"' : '' ?>
+                   required maxlength="<?= $max ?>" <?= $field === 'name' ? 'minlength="' . CONTACT_NAME_MIN . '"' : '' ?>
                    value="<?= e($old[$field] ?? '') ?>"
                    aria-describedby="err-<?= $field ?>"<?= $hasError ? ' aria-invalid="true"' : '' ?>>
             <p class="field-error" id="err-<?= $field ?>"><?= $hasError ? e($c['contact']['errors'][$field]) : '' ?></p>
@@ -269,7 +319,7 @@ foreach ($fields as [$field, $type, $autocomplete, $max]):
 <?php $hasError = isset($errors['message']); ?>
           <div class="field<?= $hasError ? ' has-error' : '' ?>">
             <label for="f-message"><?= e($f['message']) ?></label>
-            <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="2000"
+            <textarea id="f-message" name="message" rows="5" required minlength="<?= CONTACT_MESSAGE_MIN ?>" maxlength="<?= CONTACT_MESSAGE_MAX ?>"
                       aria-describedby="err-message"<?= $hasError ? ' aria-invalid="true"' : '' ?>><?= e($old['message'] ?? '') ?></textarea>
             <p class="field-error" id="err-message"><?= $hasError ? e($c['contact']['errors']['message']) : '' ?></p>
           </div>

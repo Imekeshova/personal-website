@@ -46,6 +46,8 @@ $homePath = page_path($lang, 'home');
       try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
       if (!seen && !calm) { d.classList.add('intro'); }
 <?php endif; ?>
+      // R-10: if main.js never runs, drop the .js styles so the navigation stays reachable.
+      setTimeout(function () { if (!d.classList.contains('js-ready')) { d.classList.remove('js'); } }, 3000);
     })();
   </script>
   <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
@@ -73,28 +75,40 @@ $homePath = page_path($lang, 'home');
 <?php endfor; ?>
     </div>
     <div class="vignette"></div>
-<?php for ($i = 1; $i <= 3; $i++): ?>
-    <div class="fly fly-<?= $i ?>">
-      <svg class="bf" viewBox="0 0 120 100" focusable="false">
-        <g class="wing wing-l">
-          <path d="M58 46 C48 18 22 4 10 14 C0 24 10 44 30 50 C40 53 50 51 58 48 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.2"/>
-          <path d="M58 52 C42 54 24 62 22 76 C21 88 36 90 46 78 C52 70 56 62 58 54 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1.2"/>
+<?php for ($i = 1; $i <= 4; $i++): ?>
+    <div class="fly fly-<?= $i ?>"><div class="fly-bob">
+      <svg class="bf" viewBox="0 0 140 120" focusable="false">
+        <circle cx="66" cy="62" r="46" fill="url(#bf-glow)"/>
+        <g class="wing-far">
+          <path d="M62 60 C52 42 40 32 30 34 C22 38 30 50 46 57 Z" fill="url(#bf-wing-far)"/>
         </g>
-        <g class="wing wing-r">
-          <path d="M62 46 C72 18 98 4 110 14 C120 24 110 44 90 50 C80 53 70 51 62 48 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.2"/>
-          <path d="M62 52 C78 54 96 62 98 76 C99 88 84 90 74 78 C68 70 64 62 62 54 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1.2"/>
+        <g class="wing-near">
+          <path d="M64 60 C66 34 84 12 108 16 C122 20 118 44 98 56 C86 63 74 63 64 61 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".8"/>
+          <path d="M62 63 C78 66 98 74 98 88 C96 100 76 98 66 86 C61 79 60 70 62 63 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".3" stroke-width=".8"/>
+          <path d="M66 59 C78 44 90 30 104 22 M67 60 C82 54 98 46 110 34 M65 64 C76 72 86 80 92 90" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".6"/>
         </g>
-        <ellipse cx="60" cy="52" rx="2.4" ry="13" fill="#FFFFFF"/>
+        <circle cx="62" cy="62" r="9" fill="url(#bf-glow)"/>
+        <path d="M53 68 C57 65 61 62 68 57" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M68 56 C72 46 76 40 84 36 M69 57 C76 50 82 48 90 46" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>
       </svg>
-    </div>
+    </div></div>
 <?php endfor; ?>
     <svg class="defs" width="0" height="0" focusable="false">
       <defs>
-        <linearGradient id="bf-wing" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
-          <stop offset="45%" stop-color="#C9B8FF" stop-opacity=".8"/>
-          <stop offset="100%" stop-color="#7B5CFF" stop-opacity=".5"/>
+        <linearGradient id="bf-wing" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".9"/>
+          <stop offset="35%" stop-color="#E6DDFF" stop-opacity=".6"/>
+          <stop offset="100%" stop-color="#8E7CFF" stop-opacity=".35"/>
         </linearGradient>
+        <linearGradient id="bf-wing-far" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#B9A8FF" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#5C4CE0" stop-opacity=".2"/>
+        </linearGradient>
+        <radialGradient id="bf-glow">
+          <stop offset="0%" stop-color="#C9B6FF" stop-opacity=".45"/>
+          <stop offset="45%" stop-color="#8E74FF" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#8E74FF" stop-opacity="0"/>
+        </radialGradient>
       </defs>
     </svg>
   </div>

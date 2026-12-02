@@ -65,11 +65,23 @@
     var nav = document.getElementById('site-nav');
     if (!toggle || !nav) return;
 
+    var behind = document.querySelectorAll('main, .site-header, .site-footer');
     function setOpen(open) {
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.classList.toggle('menu-open', open);
+      behind.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); // R-5
+      if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
     }
+    // R-5: keep Tab inside the open menu (links + the toggle button)
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      var items = Array.prototype.slice.call(nav.querySelectorAll('a')).concat(toggle);
+      var i = items.indexOf(document.activeElement);
+      var next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[next].focus();
+    });
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
@@ -112,10 +124,13 @@
     var status = form.querySelector('[data-form-status]');
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    // R-6: limits come from the PHP constants via data-*; Array.from counts code points like mb_strlen.
+    var lim = function (k) { return parseInt(form.getAttribute('data-' + k), 10); };
+    var len = function (v) { return Array.from(v).length; };
     var rules = {
-      name: function (v) { v = v.trim().replace(/\s+/g, ' '); return v.length >= 2 && v.length <= 80; },
-      email: function (v) { v = v.trim(); return v.length <= 254 && emailRe.test(v); },
-      message: function (v) { v = v.trim(); return v.length >= 10 && v.length <= 2000; }
+      name: function (v) { v = v.trim().replace(/\s+/g, ' '); return len(v) >= lim('name-min') && len(v) <= lim('name-max'); },
+      email: function (v) { v = v.trim(); return len(v) <= lim('email-max') && emailRe.test(v); }, // server stays authoritative
+      message: function (v) { v = v.trim(); return len(v) >= lim('message-min') && len(v) <= lim('message-max'); }
     };
 
     function setError(name, invalid) {
@@ -139,6 +154,13 @@
         if (input.getAttribute('aria-invalid') === 'true' && rules[name](input.value)) setError(name, false);
       });
     });
+
+    // R-9: after a server round-trip, move focus to the first invalid field or the status message
+    if (status.hasAttribute('data-server-status')) {
+      var bad = form.querySelector('[aria-invalid="true"]');
+      attempted = true;
+      setTimeout(function () { (bad || status).focus(); }, 400);
+    }
 
     form.addEventListener('submit', function (e) {
       attempted = true;
