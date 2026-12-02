@@ -66,8 +66,8 @@
   --focus: #5B3FC4;
   --lilac: #6B55C9;
   --glow-a: rgba(160, 135, 255, .45);
-  --title-fill: linear-gradient(180deg, #2A1A66 15%, #4B31A8 55%, #7457D6 100%);
-  --title-glow: drop-shadow(0 0 20px rgba(140, 110, 255, .35));
+  --title-fill: linear-gradient(180deg, #1E1740 0%, #2E2266 70%, #3D2C86 100%);
+  --title-glow: none;
   --star: #FFFFFF;
   --sparkle-halo: rgba(91, 63, 196, .8);
   --blob-1: rgba(150, 120, 255, .42);
@@ -178,19 +178,19 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 }
 
 /* A few glassy butterflies drifting across the whole page, barely visible, behind the content */
-.fly { position: absolute; left: 0; top: 0; width: 74px; opacity: 0; will-change: transform, opacity; }
+.fly { position: absolute; left: 0; top: 0; width: 92px; opacity: 0; will-change: transform, opacity; }
 .fly-bob { animation: bob 5s ease-in-out infinite; will-change: transform; }
 .fly .bf { width: 100%; height: auto; overflow: visible; }
 .fly-1 { animation: fly-a 70s linear infinite; }
-.fly-2 { width: 58px; animation: fly-b 84s linear infinite; animation-delay: -30s; }
-.fly-3 { width: 66px; animation: fly-c 78s linear infinite; animation-delay: -52s; }
-.fly-4 { width: 50px; animation: fly-d 92s linear infinite; animation-delay: -14s; }
+.fly-2 { width: 72px; animation: fly-b 84s linear infinite; animation-delay: -30s; }
+.fly-3 { width: 82px; animation: fly-c 78s linear infinite; animation-delay: -52s; }
+.fly-4 { width: 64px; animation: fly-d 92s linear infinite; animation-delay: -14s; }
 .fly-2 .fly-bob { animation-duration: 6.2s; } .fly-3 .fly-bob { animation-duration: 5.6s; }
-.wing-near { transform-box: view-box; transform-origin: 64px 61px; animation: flap-near 1.5s ease-in-out infinite; }
-.wing-far { transform-box: view-box; transform-origin: 62px 60px; animation: flap-far 1.5s ease-in-out infinite; }
+.wing-near { transform-box: view-box; transform-origin: 80px 72px; animation: flap-near 2.2s ease-in-out infinite; }
+.wing-far { transform-box: view-box; transform-origin: 78px 72px; animation: flap-far 2.2s ease-in-out infinite; }
 .fly-2 .wing-near, .fly-2 .wing-far { animation-duration: 1.8s; }
 .fly-4 .wing-near, .fly-4 .wing-far { animation-duration: 1.3s; }
-[data-theme="light"] .bf path[stroke="#FFFFFF"] { stroke: #6B55C9; }
+[data-theme="light"] .fly { filter: drop-shadow(0 0 1px rgba(60, 40, 160, .35)); }
 .defs { position: absolute; }
 
 .cursor-glow {
@@ -667,8 +667,8 @@ g + g .flow { animation-duration: 7s; animation-direction: reverse; }
 @keyframes blob-x { from { transform: translate3d(-14vw, 0, 0); } to { transform: translate3d(14vw, 0, 0); } }
 @keyframes blob-y { from { transform: translate3d(0, -11vh, 0) scale(.88); } to { transform: translate3d(0, 11vh, 0) scale(1.12); } }
 @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.6); } }
-@keyframes flap-near { 0%, 100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(.38) skewX(-8deg); } }
-@keyframes flap-far { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+@keyframes flap-near { 0%, 100% { transform: scaleX(1) rotate(0deg); } 50% { transform: scaleX(.72) rotate(-4deg); } }
+@keyframes flap-far { 0%, 100% { transform: scaleX(1) rotate(0deg); } 50% { transform: scaleX(.8) rotate(3deg); } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(5deg); } }
 @keyframes fly-a {
   0%   { opacity: 0;   transform: translate3d(-8vw, 70vh, 0); }

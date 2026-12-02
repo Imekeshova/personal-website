@@ -77,38 +77,47 @@ $homePath = page_path($lang, 'home');
     <div class="vignette"></div>
 <?php for ($i = 1; $i <= 4; $i++): ?>
     <div class="fly fly-<?= $i ?>"><div class="fly-bob">
-      <svg class="bf" viewBox="0 0 140 120" focusable="false">
-        <circle cx="66" cy="62" r="46" fill="url(#bf-glow)"/>
+      <svg class="bf" viewBox="0 0 160 140" focusable="false">
+        <circle cx="82" cy="70" r="62" fill="url(#bf-glow)"/>
         <g class="wing-far">
-          <path d="M62 60 C52 42 40 32 30 34 C22 38 30 50 46 57 Z" fill="url(#bf-wing-far)"/>
+          <path d="M77 70 C67 50 51 31 34 28 C21 27 20 43 32 54 C45 65 62 73 77 74 Z" fill="url(#bf-far)" stroke="#C9B8FF" stroke-opacity=".7" stroke-width=".9"/>
+          <path d="M77 76 C62 80 49 92 53 105 C59 114 72 106 79 85 Z" fill="url(#bf-far)" opacity=".85"/>
+          <path d="M70 64 C58 52 46 42 36 36" stroke="#E6F0FF" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" fill="none"/>
         </g>
         <g class="wing-near">
-          <path d="M64 60 C66 34 84 12 108 16 C122 20 118 44 98 56 C86 63 74 63 64 61 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".8"/>
-          <path d="M62 63 C78 66 98 74 98 88 C96 100 76 98 66 86 C61 79 60 70 62 63 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".3" stroke-width=".8"/>
-          <path d="M66 59 C78 44 90 30 104 22 M67 60 C82 54 98 46 110 34 M65 64 C76 72 86 80 92 90" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".6"/>
+          <path d="M81 74 C99 72 119 80 121 95 C121 111 101 113 89 101 C82 93 79 83 81 74 Z" fill="url(#bf-near)" opacity=".75" filter="url(#bf-soft)"/>
+          <path d="M81 70 C83 49 94 28 114 24 C133 21 137 43 122 57 C111 68 95 72 81 72 Z" fill="url(#bf-near)"/>
+          <path d="M86 66 C93 50 103 38 116 31" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M88 69 C100 63 112 56 124 44" stroke="#FFFFFF" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>
         </g>
-        <circle cx="62" cy="62" r="9" fill="url(#bf-glow)"/>
-        <path d="M53 68 C57 65 61 62 68 57" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M68 56 C72 46 76 40 84 36 M69 57 C76 50 82 48 90 46" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>
+        <ellipse cx="79" cy="73" rx="2.6" ry="11" transform="rotate(38 79 73)" fill="#EAF0FF"/>
+        <circle cx="79" cy="72" r="6" fill="url(#bf-glow-core)"/>
+        <path d="M82 66 C84 58 86 54 90 50" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round" fill="none"/>
       </svg>
     </div></div>
 <?php endfor; ?>
     <svg class="defs" width="0" height="0" focusable="false">
       <defs>
-        <linearGradient id="bf-wing" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".9"/>
-          <stop offset="35%" stop-color="#E6DDFF" stop-opacity=".6"/>
-          <stop offset="100%" stop-color="#8E7CFF" stop-opacity=".35"/>
+        <linearGradient id="bf-near" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
+          <stop offset="40%" stop-color="#F1E8FF" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#B9A8FF" stop-opacity=".55"/>
         </linearGradient>
-        <linearGradient id="bf-wing-far" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#B9A8FF" stop-opacity=".45"/>
-          <stop offset="100%" stop-color="#5C4CE0" stop-opacity=".2"/>
+        <linearGradient id="bf-far" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#9AA8FF" stop-opacity=".85"/>
+          <stop offset="45%" stop-color="#5A5CF0" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#3B2FB8" stop-opacity=".55"/>
         </linearGradient>
         <radialGradient id="bf-glow">
-          <stop offset="0%" stop-color="#C9B6FF" stop-opacity=".45"/>
-          <stop offset="45%" stop-color="#8E74FF" stop-opacity=".14"/>
-          <stop offset="100%" stop-color="#8E74FF" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#B8B0FF" stop-opacity=".5"/>
+          <stop offset="40%" stop-color="#7B6CFF" stop-opacity=".16"/>
+          <stop offset="100%" stop-color="#5A4CE0" stop-opacity="0"/>
         </radialGradient>
+        <radialGradient id="bf-glow-core">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#C9D4FF" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="bf-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>
       </defs>
     </svg>
   </div>
