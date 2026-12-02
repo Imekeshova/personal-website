@@ -1,0 +1,13 @@
+{
+  "name": "personal-website",
+  "private": true,
+  "description": "Dev tooling only (tests). Nothing from node_modules is deployed.",
+  "scripts": {
+    "test": "node tests/e2e.js",
+    "validate": "html-validate tests/artifacts/html/*.html"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "html-validate": "8.24.1"
+  }
+}
