@@ -1,0 +1,38 @@
+@startuml use-case
+title Personal website — use-case diagram
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Visitor\n(teacher, classmate,\nmentor)" as Visitor
+actor "Author\n(Malika)" as Author
+actor "MySQL database\n(InfinityFree)" as DB <<system>>
+
+rectangle "Personal website  /kk/ /ru/ /en/" {
+  usecase "UC-01 Read introduction" as UC1
+  usecase "UC-02 Switch language\n(kk / ru / en)" as UC2
+  usecase "UC-03 Browse education\nand courses" as UC3
+  usecase "UC-04 Open project links" as UC4
+  usecase "UC-05 Switch interest tabs" as UC5
+  usecase "UC-06 Switch dark / light theme" as UC6
+  usecase "UC-07 Send contact message" as UC7
+  usecase "Validate input\n(client + server)" as V
+  usecase "Check CSRF, honeypot,\nrate limit" as P
+  usecase "UC-08 Read privacy statement" as UC8
+  usecase "UC-09 Read messages\n(phpMyAdmin)" as UC9
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+UC7 ..> V : <<include>>
+UC7 ..> P : <<include>>
+UC7 --> DB
+Author --> UC9
+UC9 --> DB
+@enduml

@@ -1,0 +1,41 @@
+@startuml sequence-contact
+title Sequence — sending the contact form (UC-07)
+actor Visitor
+participant "Browser\n(main.js)" as B
+participant "Apache\n.htaccess" as A
+participant "index.php\n+ router" as I
+participant "contact.php" as C
+participant "security.php\n(session, CSRF)" as S
+database "MySQL\ncontact_messages" as DB
+
+Visitor -> B : fill name, e-mail, message; press Send
+B -> B : client validation (same rules as server)
+alt invalid on client
+  B --> Visitor : translated errors next to fields,\nfocus first invalid field
+else valid
+  B -> A : POST /ru/contact (csrf, website[honeypot], fields)
+  A -> I : front controller (HTTPS enforced)
+  I -> C : handle_contact_post("ru")
+  C -> S : csrf_valid(token)?
+  alt token invalid
+    C -> S : flash error "csrf"
+  else honeypot filled or sent < 3 s after render
+    C -> S : flash "sent" (silently drop bot)
+  else last message < 60 s ago
+    C -> S : flash error "rate"
+  else fields invalid
+    C -> S : flash field errors + old values
+  else valid
+    C -> DB : INSERT (prepared statement)
+    alt DB unavailable / exception
+      C -> S : flash error "unavailable", keep old values\n(error_log, no details to visitor)
+    else stored
+      C -> S : flash "sent"; rotate CSRF token
+    end
+  end
+  I --> B : 303 See Other → /ru/#contact
+  B -> I : GET /ru/
+  I --> B : page with translated status message (role=status / alert)
+  B --> Visitor : success or error message
+end
+@enduml

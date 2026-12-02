@@ -1,0 +1,14 @@
+# Secrets
+public/app/config.php
+.env
+.env.*
+
+# Local data / build
+*.sqlite
+*.sqlite3
+*.db
+dist/
+node_modules/
+test-results/
+tests/artifacts/
+.DS_Store

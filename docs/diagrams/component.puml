@@ -1,0 +1,50 @@
+@startuml component
+title Component diagram — personal website
+skinparam componentStyle rectangle
+
+node "Visitor device" {
+  [Browser] as Browser
+  [main.js\n(theme, menu, tabs,\nform validation, sparkles)] as JS
+  [style.css\n(design tokens\ndark / light)] as CSS
+  database "localStorage\n(theme)" as LS
+}
+
+cloud "InfinityFree hosting (HTTPS)" {
+  node "Apache + PHP 8  (htdocs)" {
+    [.htaccess\n(force HTTPS, deny\n/app /content,\nfront controller)] as HT
+    [index.php\n(front controller)] as IDX
+    package "app/" {
+      [router.php] as R
+      [i18n.php] as I18N
+      [view.php] as V
+      [security.php] as SEC
+      [contact.php] as CON
+      [templates/\nlayout, home,\nprivacy, notfound] as T
+      [config.php\n(git-ignored secrets)] as CFG
+    }
+    folder "content/" {
+      [kk.json] as KK
+      [ru.json] as RU
+      [en.json] as EN
+    }
+  }
+  database "MySQL\ncontact_messages" as DB
+}
+
+Browser --> HT : HTTPS GET/POST
+HT --> IDX
+IDX --> R : resolve_route()
+IDX --> V : render()
+V --> T
+V --> I18N
+I18N --> KK
+I18N --> RU
+I18N --> EN
+IDX --> SEC : headers, CSP nonce,\nsession, CSRF
+IDX --> CON : POST /{lang}/contact
+CON --> CFG
+CON --> DB : PDO prepared\nstatements
+Browser ..> JS
+Browser ..> CSS
+JS --> LS
+@enduml
