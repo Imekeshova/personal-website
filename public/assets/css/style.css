@@ -10,7 +10,7 @@
   --bg: #020104;            /* almost pure black */
   --bg-2: #05030B;
   --text: #F4F1FF;
-  --muted: #B6B0CC;
+  --muted: #D0CBE2;
   --faint: #8C86A6;
   --line: rgba(185, 168, 255, .16);
   --glass: rgba(20, 16, 40, .52);
@@ -164,6 +164,16 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .haze-2 { width: 44vmax; height: 44vmax; margin: -22vmax 0 0 -22vmax; background: radial-gradient(closest-side, var(--haze-2), transparent 70%); animation: haze-b 58s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: -18s; }
 .haze-3 { width: 70vmax; height: 24vmax; margin: -12vmax 0 0 -35vmax; background: radial-gradient(closest-side, var(--haze-3), transparent 72%); animation: haze-c 64s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: -30s; }
 .haze-4 { width: 30vmax; height: 30vmax; margin: -15vmax 0 0 -15vmax; background: radial-gradient(closest-side, var(--haze-4), transparent 70%); animation: haze-d 40s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: -8s; }
+
+/* Flowing gradient drawn by main.js (canvas, low resolution → naturally soft) */
+.flow {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.has-flow .flow { opacity: 1; }
+.has-flow .haze-field { display: none; }
 
 /* Edges always fade to black */
 .vignette {
@@ -698,3 +708,8 @@ html:not(.js) .nav-label { opacity: 1; transform: none; }
 }
 
 body.menu-open { overflow: hidden; }
+
+/* Keep body text readable while the gradient flows behind it */
+[data-theme="dark"] main p, [data-theme="dark"] main li, [data-theme="dark"] .timeline-period {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .45);
+}

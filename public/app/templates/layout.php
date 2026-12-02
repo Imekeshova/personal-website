@@ -43,6 +43,7 @@ $homePath = page_path($lang, 'home');
 
   <!-- One continuous black sky behind the whole page: slow violet haze, black edges, butterflies in the side gutters -->
   <div class="sky" aria-hidden="true">
+    <canvas class="flow" width="1" height="1"></canvas>
     <div class="haze-field">
       <div class="haze haze-1"></div>
       <div class="haze haze-2"></div>

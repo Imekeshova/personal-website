@@ -11,6 +11,7 @@
   root.classList.add('js');
   root.classList.add('js-ready'); // reveal animations only once this script really runs
 
+  var pointer = { x: 0, y: 0 }; // smoothed mouse position, -1..1 (updated by initParallax)
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function storageGet(key) {
@@ -215,6 +216,7 @@
     function step() {
       cur.x += (goal.x - cur.x) * 0.045;   // small factor = slow, soft follow
       cur.y += (goal.y - cur.y) * 0.045;
+      pointer.x = cur.x; pointer.y = cur.y;
       root.style.setProperty('--mx', cur.x.toFixed(4));
       root.style.setProperty('--my', cur.y.toFixed(4));
       if (Math.abs(goal.x - cur.x) > 0.0005 || Math.abs(goal.y - cur.y) > 0.0005) {
@@ -233,6 +235,81 @@
       goal.x = 0; goal.y = 0;
       if (!running) { running = true; requestAnimationFrame(step); }
     });
+  }
+
+  /* ---------- Flowing gradient background ----------
+   * Five soft colour blobs travel along slow looping paths and blend additively on black,
+   * like glowing liquid. Drawn on a canvas at 1/6 of the screen size and scaled up by CSS,
+   * which keeps it soft and cheap. Pauses when the tab is hidden; static with reduced motion.
+   */
+  function initFlow() {
+    var canvas = document.querySelector('.flow');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var SCALE = 6;
+    var W = 0, H = 0, running = false, start = performance.now();
+
+    // colour, size (share of the larger side), path radii (x, y), speeds, phases
+    var BLOBS = [
+      { c: [123, 92, 255],  r: .46, ax: .26, ay: .18, fx: .060, fy: .047, px: 0.0, py: 1.2 },
+      { c: [150, 115, 245], r: .34, ax: .30, ay: .22, fx: .043, fy: .071, px: 2.1, py: 0.4 },
+      { c: [75, 59, 214],   r: .52, ax: .22, ay: .26, fx: .052, fy: .038, px: 4.0, py: 2.6 },
+      { c: [170, 105, 235], r: .28, ax: .34, ay: .16, fx: .078, fy: .055, px: 1.3, py: 3.9 },
+      { c: [92, 120, 255],  r: .38, ax: .20, ay: .28, fx: .036, fy: .064, px: 5.2, py: 5.0 }
+    ];
+
+    function resize() {
+      W = Math.max(2, Math.round(window.innerWidth / SCALE));
+      H = Math.max(2, Math.round(window.innerHeight / SCALE));
+      canvas.width = W; canvas.height = H;
+      if (!running) draw((performance.now() - start) / 1000);
+    }
+
+    function draw(t) {
+      var light = root.getAttribute('data-theme') === 'light';
+      var big = Math.max(W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = light ? 'source-over' : 'screen'; // screen never burns out to white behind text
+      for (var i = 0; i < BLOBS.length; i++) {
+        var b = BLOBS[i];
+        var breathe = 1 + 0.12 * Math.sin(t * 0.21 + i * 1.7);
+        var x = W * (0.5 + b.ax * Math.sin(t * b.fx * 6.283 + b.px)) + pointer.x * W * 0.06 * (i % 2 ? 1 : -0.6);
+        var y = H * (0.48 + b.ay * Math.cos(t * b.fy * 6.283 + b.py)) + pointer.y * H * 0.06 * (i % 2 ? -0.6 : 1);
+        var rad = big * b.r * breathe;
+        var a = light ? 0.3 : 0.3;
+        var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        var col = b.c.join(',');
+        g.addColorStop(0, 'rgba(' + col + ',' + a + ')');
+        g.addColorStop(0.45, 'rgba(' + col + ',' + (a * 0.45).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + col + ',0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function frame(now) {
+      if (!running) return;
+      draw((now - start) / 1000);
+      requestAnimationFrame(frame);
+    }
+    function play() {
+      if (running || reduceMotion || document.hidden) return;
+      running = true;
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    root.classList.add('has-flow');
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) running = false; else play();
+    });
+    // redraw immediately when the theme changes while paused (reduced motion)
+    new MutationObserver(function () { if (!running) draw((performance.now() - start) / 1000); })
+      .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    play();
   }
 
   /* ---------- Sparkle cursor + soft glow that follows the mouse ---------- */
@@ -298,6 +375,7 @@
   function init() {
     initTheme();
     initParallax();
+    initFlow();
     initMenu();
     initLangLinks();
     initActiveNav();

@@ -235,3 +235,14 @@ butterflies must never fly over the text; something should react to the mouse; e
 | Background | Base `#020104`, four large violet/lilac radial wisps that drift, rotate and fade in and out over 40–64 s; radial vignette that always ends in pure black at the edges; star dots removed. | Only `transform`/`opacity` are animated → smooth on phones. |
 | Mouse | The haze field and the hero orbit follow the pointer with eased parallax (factor 0.045 per frame, 3D tilt up to 8°); soft light under the cursor; sparkle trail. Off for touch and reduced motion. | — |
 | Butterflies | 3 butterflies fly only in the empty side gutters (centre of the gutter), the right one only below the navigation rail; hidden below 1400 px where the gutters are too narrow. | Measured: 0 overlaps with the content column or the rail in 240 samples at 1440 and 1920 px. |
+
+## 8. Iteration 4 — flowing gradient
+
+Feedback: "the gradient background should float beautifully". The CSS wisps faded in and out too
+slowly and at times nothing moved. Replaced by a canvas "liquid" gradient (`initFlow` in `main.js`):
+five colour blobs (violet, lilac, indigo, orchid, blue) travel along looping sine paths (periods
+≈ 13–28 s), breathe in size, blend with `screen` and follow the mouse slightly; drawn at 1/6 of the
+screen resolution (soft, ~60 fps, pauses in hidden tabs, static frame with reduced motion; the CSS
+wisps remain as the no-JS fallback). Readability check: the brightest background behind the hero
+paragraph over 30 s was measured at 75/255 → text contrast ≥ 5.1:1 (muted text raised to `#D0CBE2`,
+plus a soft dark text shadow).
