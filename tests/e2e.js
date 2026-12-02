@@ -326,7 +326,8 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     assert(await page.getAttribute('.nav-toggle', 'aria-expanded') === 'true', 'aria-expanded');
     assert(await page.isVisible('.site-nav a[href$="#plans"]'), 'nav not opened');
     await page.tap('.site-nav a[href$="#plans"]');
-    assert(await page.isHidden('.site-nav'), 'nav not closed after choosing');
+    // the overlay fades out over 0.5 s by design
+    await page.waitForSelector('.site-nav', { state: 'hidden', timeout: 2000 }).catch(() => { throw new Error('nav not closed after choosing'); });
     await page.screenshot({ path: path.join(ART, 'T-18-mobile-ru.png') });
     await ctx.close();
     return 'menu toggles, closes after navigation';

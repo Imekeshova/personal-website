@@ -9,6 +9,7 @@
 
   var root = document.documentElement;
   root.classList.add('js');
+  root.classList.add('js-ready'); // reveal animations only once this script really runs
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -48,6 +49,7 @@
     function setOpen(open) {
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu-open', open);
     }
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
@@ -205,13 +207,32 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---------- Header: transparent at the top, frosted after scrolling ---------- */
-  function initHeader() {
-    var header = document.querySelector('.site-header');
-    if (!header) return;
-    function update() { header.classList.toggle('is-scrolled', window.scrollY > 24); }
-    update();
-    window.addEventListener('scroll', update, { passive: true });
+  /* ---------- Mouse parallax: the sky and the hero art follow the pointer, smoothed ---------- */
+  function initParallax() {
+    if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    var cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, running = false;
+
+    function step() {
+      cur.x += (goal.x - cur.x) * 0.045;   // small factor = slow, soft follow
+      cur.y += (goal.y - cur.y) * 0.045;
+      root.style.setProperty('--mx', cur.x.toFixed(4));
+      root.style.setProperty('--my', cur.y.toFixed(4));
+      if (Math.abs(goal.x - cur.x) > 0.0005 || Math.abs(goal.y - cur.y) > 0.0005) {
+        requestAnimationFrame(step);
+      } else {
+        running = false;
+      }
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      goal.x = (e.clientX / window.innerWidth) * 2 - 1;
+      goal.y = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () {
+      goal.x = 0; goal.y = 0;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
   }
 
   /* ---------- Sparkle cursor + soft glow that follows the mouse ---------- */
@@ -276,7 +297,7 @@
 
   function init() {
     initTheme();
-    initHeader();
+    initParallax();
     initMenu();
     initLangLinks();
     initActiveNav();

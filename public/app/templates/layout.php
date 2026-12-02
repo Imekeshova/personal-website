@@ -31,6 +31,7 @@ $homePath = page_path($lang, 'home');
   <script nonce="<?= e(csp_nonce()) ?>">
     (function () {
       var d = document.documentElement, t = null;
+      d.classList.add('js'); // set before first paint so the mobile menu never flashes open (D-05)
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t === 'light' || t === 'dark') { d.setAttribute('data-theme', t); }
     })();
@@ -40,14 +41,16 @@ $homePath = page_path($lang, 'home');
 <body class="page-<?= e($page) ?>">
   <a class="skip-link" href="#main"><?= e($c['ui']['skip']) ?></a>
 
-  <!-- One continuous night sky behind the whole page: drifting colour glows, stars, butterflies -->
+  <!-- One continuous black sky behind the whole page: slow violet haze, black edges, butterflies in the side gutters -->
   <div class="sky" aria-hidden="true">
-    <div class="glow glow-violet"></div>
-    <div class="glow glow-blue"></div>
-    <div class="glow glow-lilac"></div>
-    <div class="stars"></div>
-    <div class="stars stars-far"></div>
-<?php for ($i = 1; $i <= 4; $i++): ?>
+    <div class="haze-field">
+      <div class="haze haze-1"></div>
+      <div class="haze haze-2"></div>
+      <div class="haze haze-3"></div>
+      <div class="haze haze-4"></div>
+    </div>
+    <div class="vignette"></div>
+<?php for ($i = 1; $i <= 3; $i++): ?>
     <div class="fly fly-<?= $i ?>">
       <svg class="bf" viewBox="0 0 120 100" focusable="false">
         <g class="wing wing-l">
@@ -81,14 +84,6 @@ $homePath = page_path($lang, 'home');
         <span class="brand-text">MI<span class="visually-hidden"> — <?= e($c['hero']['first_name'] . ' ' . $c['hero']['last_name']) ?></span></span>
       </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="<?= e($c['ui']['nav_label']) ?>">
-        <ul>
-<?php foreach ($c['nav'] as $item): ?>
-          <li><a href="<?= e($homePath . '#' . $item['id']) ?>" data-section="<?= e($item['id']) ?>"><?= e($item['label']) ?></a></li>
-<?php endforeach; ?>
-        </ul>
-      </nav>
-
       <div class="header-tools">
         <nav class="lang-nav" aria-label="<?= e($c['ui']['lang_label']) ?>">
         <ul class="lang-switch">
@@ -111,14 +106,22 @@ $homePath = page_path($lang, 'home');
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor"/></svg>
         </button>
-
-        <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-          <span class="visually-hidden"><?= e($c['ui']['menu']) ?></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
       </div>
     </div>
   </header>
+
+  <!-- Section navigation: a quiet rail of dots on the right (desktop) / a floating button + overlay (phones) -->
+  <nav class="site-nav" id="site-nav" aria-label="<?= e($c['ui']['nav_label']) ?>">
+    <ul>
+<?php foreach ($c['nav'] as $item): ?>
+      <li><a href="<?= e($homePath . '#' . $item['id']) ?>" data-section="<?= e($item['id']) ?>"><span class="nav-label"><?= e($item['label']) ?></span><span class="nav-dot" aria-hidden="true"></span></a></li>
+<?php endforeach; ?>
+    </ul>
+  </nav>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+    <span class="visually-hidden"><?= e($c['ui']['menu']) ?></span>
+    <span class="burger" aria-hidden="true"><span></span><span></span></span>
+  </button>
 
   <main id="main" tabindex="-1">
 <?= $body ?>
