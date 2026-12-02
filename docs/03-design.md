@@ -268,3 +268,25 @@ interests must not be tabs; Formula 1 text is too short; nicer font".
 to the reference sites. Trade-off: +41 KB (3 woff2 subsets) and a possible font swap on first load
 (`font-display: swap`, two subsets preloaded). NFR-06 budget raised from 150 KB to 200 KB; still no
 third-party requests (privacy, CSP `font-src 'self'`).
+
+## 10. Iteration 6 — inspired by reference prompts, not copied
+
+The author shared three prompt texts from an animated-site library (a fintech hero with a blueprint
+grid and annotated nodes, a space-travel landing with word-by-word blur text and liquid glass, and a
+CTA card with moving smoke) plus screen recordings and a new mood board (plasma sphere, galaxy swirl,
+prismatic burst). Their brands, copy, videos and layouts were **not** reused; only techniques were
+adapted to this site's own content. A classmate's site with a sticky left sidebar was also reviewed —
+its layout was deliberately **not** adopted, because the brief fails both authors of very similar sites.
+
+| Idea taken | How it is used here |
+|---|---|
+| Blueprint grid with plus marks | Faint 3×2 grid on the first screen that wipes in on load |
+| Bracketed annotations + elbow connectors to square nodes | Three notes around the orb — `[ BACKEND ]`, `[ QA ]`, `[ SECURITY ]` (translated) — each a one-line summary of the author's own interests; lines draw themselves; desktop only |
+| Glowing object as the hero (mood board) | CSS plasma orb: dark violet sphere, two fine "vein" layers turning in opposite directions, breathing core, glint and dust, inside the orbit rings |
+| Word-by-word blur text | The hero lead paragraph reveals word by word (30 ms stagger) |
+| Numbered navigation, ✦ CTA glyph | `01–07` in the rail, ✦ in primary buttons |
+| Framed CTA with moving smoke | Contact section in a card with a gradient border and a slowly moving violet nebula inside |
+
+Language switcher: now a small fixed capsule in the top-right corner (no bar), transparent at the top
+and glass after scrolling. Before, it sat only at the top of the page, so switching language from a
+section was impossible (and an old `#hash` sent the visitor to the wrong place — D-08).

@@ -17,7 +17,7 @@ Firefox and Safari engines were not available in the automated environment → c
 ## 2. Automated results summary
 
 - Unit tests: **46 / 46 passed**
-- End-to-end tests: **28 / 28 passed** (raw output: `tests/artifacts/e2e-results.json`)
+- End-to-end tests: **29 / 29 passed** (iteration 6) (raw output: `tests/artifacts/e2e-results.json`)
 - axe-core: **0 violations** of any impact on 10 page/theme combinations
 - html-validate: **0 errors** after fix D-03
 - Page weight `/ru/`: **62 KB** in 3 requests (HTML + CSS + JS), 1 origin, no third-party requests
@@ -60,6 +60,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | T-02 | Content | Home shows name, role, intro, buttons | PASS | 0 console errors |
 | T-03 | Navigation | 7 menu links scroll to their sections | PASS | after D-02 |
 | T-04 | Language switching | Section kept on switch | PASS | `/kk/#projects`, `lang=kk` |
+| T-04b | Language switching | Section on screen kept, stale `#hash` ignored (D-08) | PASS | `/en/#projects` |
 | T-05 | Language switching | 3 versions: lang, charset, hreflang, translated UI | PASS | Kazakh letters present |
 | T-06 | Language / links | Privacy page ru → en | PASS | |
 | T-07 | Content | Education + ≥ 4 courses ×3 languages | PASS | |
@@ -133,7 +134,9 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-05 | T-18 (automated, iteration 3) | On phones the full-screen menu flashed open for ~0.5 s on page load. | The `js` class was added by the deferred script, so the overlay first rendered in its no-JS state and then faded out. | `js` class set in the `<head>` inline script before first paint; reveal animations use a separate `js-ready` class set by `main.js`, so text is never hidden if the script fails. | see git log | T-18, T-11 PASS |
 | D-06 | Author (preview) + T-19 | After switching to the light theme and then changing the language, the page came back dark. | The theme was kept only in `localStorage`, which is blocked in sandboxed previews (and in some private modes). | Internal links carry `?theme=light`; the head script reads the URL first, then storage. T-19 now blocks `localStorage` and switches language. | see git log | T-19 PASS |
 | D-07 | html-validate (iteration 5) | `aria-label` on the new `<ul class="interest-grid">` (same mistake as D-03). | Copied the label from the old tab list. | Removed; the section heading names the list. | see git log | validator 0 errors |
-| D-08 | Manual test | _to fill_ | | | | |
+| D-08 | Author (preview) + new test T-04b | Switching the language sent the visitor to the end of the page. | The language link reused the URL `#hash` from an earlier menu click (e.g. `#contact`) even after scrolling elsewhere; the switcher also sat only at the top of the page. | Link uses the section currently on screen (tracked by IntersectionObserver); switcher is a fixed corner capsule; smooth scrolling starts only after load. | see git log | T-04, T-04b PASS |
+| D-09 | T-03 (automated) | With "reduce motion" on, the page still scrolled smoothly. | `html.smooth` (added after load) had higher specificity than the reduced-motion rule. | Reduced-motion rule now targets `html, html.smooth`. | see git log | T-03 PASS |
+| D-10 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with
