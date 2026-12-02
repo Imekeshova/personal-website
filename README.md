@@ -10,7 +10,8 @@ sparkles and hand-drawn SVG decoration; light theme available.
 - **AI tool:** Claude Code (model claude-opus-5-5) — see `docs/ai-log.md`
 
 ## Features
-- Sections: About → Education → Courses → Projects → Interests → Plans → Contact; privacy page; 404 page
+- Sections: About → Education → Courses → Projects → Interests → Future → Contact; privacy page; 404 page
+- Hero: atom-like plasma sphere with bracketed notes; a few glassy butterflies drifting across the page
 - Language in the URL (`/kk/`, `/ru/`, `/en/`), switcher on every page keeps the current section,
   correct `lang`, titles, descriptions and `hreflang`
 - Contact form with client + server validation, CSRF, honeypot, rate limit, storage in MySQL
@@ -36,8 +37,8 @@ AGENTS.md               instructions for AI coding agents (scope, commands, conv
 Requirements: PHP ≥ 8.1 with `pdo_sqlite`; for tests also Node ≥ 18 and Playwright's Chromium.
 ```
 scripts/dev.sh            # http://localhost:8080 with a local SQLite database
-php tests/unit.php        # 46 unit tests
-npm install && npm test   # 28 end-to-end / accessibility / security tests
+php tests/unit.php        # 50 unit tests
+npm install && npm test   # 29 end-to-end / accessibility / security tests
 npm run validate          # HTML validation of pages saved by the e2e run
 scripts/release.sh v1.0   # dist/htdocs-v1.0.zip for upload
 ```
