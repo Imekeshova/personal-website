@@ -290,3 +290,23 @@ its layout was deliberately **not** adopted, because the brief fails both author
 Language switcher: now a small fixed capsule in the top-right corner (no bar), transparent at the top
 and glass after scrolling. Before, it sat only at the top of the page, so switching language from a
 section was impossible (and an old `#hash` sent the visitor to the wrong place — D-08).
+
+## 11. Iteration 7 — a rejected draft and the final hero
+
+**Draft (rejected by the author).** Following her request, an entry page with a language choice and a
+"fly through the portal" transition, an outlined interactive name instead of the sphere and a light
+trail with butterflies were built. On seeing it the author rejected it ("not at all what I imagined")
+and asked to return to the version with the sphere. The draft is kept on the local branch
+`draft-iteration-7`, so the decision is traceable and reversible; nothing from it was kept except
+non-visual work (content list, review fixes).
+
+**Final changes in this iteration:**
+
+| Change | Implementation |
+|---|---|
+| Atom-like plasma sphere (from the author's new picture) | One SVG: bright core with a soft bloom, gentle four-point rays and faint crackles; two crossing rings made of a bundle of soft strands with energy flowing along them (`stroke-dashoffset`); a swirling disk of dashed ellipses; a faint chromatic tint on one ring; small debris and specks. The three bracketed notes now point to points computed on the rings. |
+| Glassy butterflies | Side-view butterfly (near wings with veins, a darker far wing, glowing thin body, antennae, soft radial glow); only four on the page, 30–42 % opacity, very slow paths (70–92 s) with a gentle bob; two on phones; none with reduced motion. |
+| Interests | Simple two-column list "title + one line", eight items from the author's words. |
+| Future | Section and navigation renamed (ru *В будущем*, kk *Болашақта*, en *Future*). |
+| Links | Contact links come from `content/*.json` (`contact.links`); LinkedIn waits for the author's profile URL (`linkedin.com/feed/` is a feed, not a profile). |
+| Review fixes | R-1 … R-14 as decided in `05-agentic-review.md`. |

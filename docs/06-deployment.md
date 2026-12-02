@@ -24,7 +24,7 @@ Nothing is bought: free InfinityFree hosting + free subdomain + free SSL.
    - `base_url` → `https://YOUR-SUBDOMAIN.freedev.app`
    - `dsn` → `mysql:host=<MySQL Host Name>;dbname=<Database Name>;charset=utf8mb4`
    - `user`, `pass` → from the control panel
-   - `ip_salt` → any long random string
+   - `ip_salt` → a random string of at least 16 characters (the form refuses to store messages while it is a placeholder — review R-8)
    This file exists **only on the server**; it is never committed or submitted.
 
 ## 4. HTTPS

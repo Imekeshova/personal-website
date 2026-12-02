@@ -24,6 +24,9 @@ Commit hashes refer to the `personal-website` repository.
 | 8 | Debugging + refactoring | Smaller blobs, intro, FPS, theme bug, interests (iteration 5, D-06, D-07) |
 | 9 | Refactoring + debugging | Reference prompts as inspiration, language-switch bug (iteration 6, D-08, D-09) |
 | 10 | Review + launch preparation | "Finish it" → agentic code review, report, submission package |
+| 11 | Repository hygiene | Move the site out of the Internet Banking folder; do not touch GitHub |
+| 12 | Design draft (rejected) | Entry portal, outlined name, light trail, interests list |
+| 13 | Rollback + new sphere | Return to the sphere version; sphere and butterflies from my pictures |
 
 ---
 
@@ -210,6 +213,49 @@ new test T-04b) and **D-09** (smooth scrolling ignored reduced motion). 29/29 + 
 **Response:** Ran an independent review agent against requirements, security, accessibility and
 maintainability (findings and my decisions: `docs/05-agentic-review.md`), applied accepted fixes,
 rendered the diagrams, built `01_Report.pdf`, this evidence file, `04_Demo.txt` and the release zip.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 11 — Repository hygiene
+
+**Prompt (exact):**
+> БЛЯ ВООБЩЕ УБЕРИ ЕГО БЛЯ С ПАПКИ ЭТОЙ НУЖНО ОТЛЬНАЯ ПАПКА НА РЧБОМЕ СТОЛЕ ТУДА ПЕРЕКИНЬ И НИЧЕГО НЕ ТРОГАЙ СВЗЯАННОЕ С ГИТХАБОМ БРО ПЖ УБЕРИ ЭТО НЕЛЬЗЯ ТРОГАТЬ ИНТРЕНЕТ АЬКИНГ ЭТО ДВА РАЗНЫЕ ПРОЕКТА
+
+**Response:** Committed the site's pending files to its own local repository (no remote), moved the
+folder out of the Internet Banking project, removed the only trace there (a local `.git/info/exclude`
+line, never published), verified Internet Banking has no changes, and sent a zip with the full history.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 12 — Design draft (rejected)
+
+**Prompt (exact, beginning):**
+> [light trail with butterflies; violet nebula; screen recording of a site flying through a portal] хочу чтобы такое же Interests … языки софт скиллы добавь еще гулять … ходить на примеьеры филтмов обожаю посещаь рестики Plans … напиши в будущем  еще линкедн добавим https://www.linkedin.com/feed/   вместо этой сферы хочу мое имя посередине обводку с которой можно взимадйетсвоать и чтобы везде бабочки летали … перед водом на сайт такая анимация была …
+
+**Response:** Built an entry page with language choice and a portal transition, an outlined name lit by
+the pointer, a light trail with butterflies, interests as a list, "Future"; applied the agentic review.
+
+**Follow-up prompt (exact):**
+> Блять я вижу что ты делаешь этоужасно и совсем не так как я представляла
+
+**Response:** Stopped, saved the draft on a separate branch, asked six concrete questions.
+
+**My evaluation:** _fill in (why it was not what I wanted)._
+
+---
+
+## Exchange 13 — Rollback and new sphere
+
+**Prompt (exact):**
+> [atom-like plasma picture; two glassy butterflies] верни как было со сферой но сферу сделай вот такую и по всем старнице почти псозарнчеы вот такие бабочки прям такие же воздушные и ели заметные и но крсивые и не много и не много
+
+**Response:** Returned to the sphere version (main branch), kept only non-visual work (interests list,
+"Future", review fixes), built a new atom-like sphere and four glassy, barely visible butterflies.
+50 unit + 29 e2e tests green.
 
 **My evaluation:** _fill in._
 
