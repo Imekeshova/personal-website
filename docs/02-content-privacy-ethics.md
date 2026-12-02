@@ -15,7 +15,7 @@ All three files have the same key structure (checked by an automated test).
 | Projects | Lunokadr, Internet Banking, PawMatch: description, role, technologies, links | ✔ | ✔ | ✔ | Author; links are author's own public pages |
 | Interests | Football, Formula 1, Music, Films & series | ✔ | ✔ | ✔ | Author |
 | Plans | QA and testing, Cybersecurity | ✔ | ✔ | ✔ | Author |
-| Contact | GitHub link, form labels, hints, 7 status/validation messages | ✔ | ✔ | ✔ | Author |
+| Contact | GitHub and LinkedIn links, form labels, hints, 7 status/validation messages | ✔ | ✔ | ✔ | Author |
 | Privacy page | 6 paragraphs | ✔ | ✔ | ✔ | Author |
 | 404 page | Title, text, link | ✔ | ✔ | ✔ | Author |
 | Footer | Copyright, course note, AI note, privacy link | ✔ | ✔ | ✔ | Author |
@@ -60,7 +60,8 @@ interests; no images of them are used).
 | Photos of the author | Omitted (v1.0) | Not provided; may be added later |
 | Photos / data of other people | Omitted | No permission needed because nothing is published |
 | Teammates' names in Internet Banking | Omitted | No permission obtained; only "team project" is stated |
-| LinkedIn, messengers | Omitted | Author did not choose public profiles |
+| LinkedIn profile | Public | Professional link, URL provided by the author (iteration 8) |
+| Messengers | Omitted | Author did not choose them |
 | Visitor messages (name, e-mail, text) | Private (database only) | Used only to reply, deleted within 90 days |
 | Visitor IP address | Not stored; only HMAC-SHA256 hash | Spam protection without storing personal data |
 
@@ -79,6 +80,6 @@ interests; no images of them are used).
 ## 4. Contact method
 
 The site does not publish an e-mail address or phone number. Visitors can:
-1. open the author's GitHub profile (professional link);
+1. open the author's GitHub or LinkedIn profile (professional links);
 2. send a message through the contact form; messages are stored in MySQL on the hosting and are
    read by the author in phpMyAdmin. The visitor's e-mail is used only for a reply.

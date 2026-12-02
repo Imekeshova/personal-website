@@ -308,5 +308,27 @@ non-visual work (content list, review fixes).
 | Glassy butterflies | Side-view butterfly (near wings with veins, a darker far wing, glowing thin body, antennae, soft radial glow); only four on the page, 30–42 % opacity, very slow paths (70–92 s) with a gentle bob; two on phones; none with reduced motion. |
 | Interests | Simple two-column list "title + one line", eight items from the author's words. |
 | Future | Section and navigation renamed (ru *В будущем*, kk *Болашақта*, en *Future*). |
-| Links | Contact links come from `content/*.json` (`contact.links`); LinkedIn waits for the author's profile URL (`linkedin.com/feed/` is a feed, not a profile). |
+| Links | Contact links come from `content/*.json` (`contact.links`); LinkedIn added in iteration 8 once the author sent her profile URL. |
 | Review fixes | R-1 … R-14 as decided in `05-agentic-review.md`. |
+
+## 12. Iteration 8 — sharp butterflies, smaller name, richer sections
+
+The author's feedback: butterflies must have **sharp** wings ("I hate round ones"), the hero name was a
+little too big, the LinkedIn profile URL was provided, and "only the first screen is beautiful — the
+other sections look plain". Goal: carry the visual language of the hero (glow, orbits, stars, comet)
+into sections 2–7 without adding cards or clutter.
+
+| Section | Before | After (iteration 8) |
+|---|---|---|
+| All butterflies | Rounded wing lobes | Pointed, swept wings (forewing ends in a sharp tip, hindwing in a tail); same glassy gradients, veins and slow flap |
+| Hero | Name `clamp(52px, 8vw, 112px)` | `clamp(44px, 7vw, 98px)` |
+| Every section 02–07 | Title only | Giant outlined number behind the title (`.sec-num`, decorative, `aria-hidden`); a thin glowing divider with a pulsing four-point star between sections |
+| Education | Timeline + quote line | Timeline nodes pulse; favourite course in a glass panel with a slowly rotating orbit |
+| Subjects | Plain numbers | Numbers in small glowing "orbit" badges (tilt on hover); a constellation drawn in the empty corner when the section appears |
+| Projects | Text columns | Each project has its own small planet with a ring (three hues); a dashed orbit line joins them |
+| Interests | Plain list | Twinkling star bullets and fading gradient separators |
+| Future | Two text blocks | Star markers joined by a comet trail that draws itself between the two plans |
+
+Constraints kept: decorations are pure CSS/inline SVG (no images, page still < 200 KB); continuous
+animations use only transform/opacity; all of them stop with `prefers-reduced-motion`; decorative
+elements are `aria-hidden`; the comet and the constellation are hidden on phones to keep the layout calm.

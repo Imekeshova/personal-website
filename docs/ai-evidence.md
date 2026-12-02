@@ -280,6 +280,35 @@ quote slip (D-12) before commit.
 
 ---
 
+## Exchange 15 — Sharp butterflies, smaller name, LinkedIn
+
+**Prompt (exact):**
+> блять бабочки ОСТРЫМИ сдеелай заебал НЕНИАВЖУ КРГЛЫЕ БЛЯ и Малика Имекешова слишком боььшой шрифт чуть уменьши  https://www.linkedin.com/in/%D0%BC%D0%B0%D0%BB%D0%B8%D0%BA%D0%B0-%D0%B8%D0%BC%D0%B5%D0%BA%D0%B5%D1%88%D0%BE%D0%B2%D0%B0-28b261296/
+
+**Response:** Butterfly wings redrawn with pointed tips and tails (all four butterflies share one
+SVG); hero name reduced to `clamp(44px, 7vw, 98px)`; LinkedIn added to `contact.links` in all three
+languages and listed as public data in the privacy inventory.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 16 — Richer sections
+
+**Prompt (exact):**
+> мне кажется у нас только первая страница типо  about краисвая а остальные простые какие то
+
+**Response:** Carried the hero's language into sections 2–7 without adding cards: giant outlined
+section numbers, glowing dividers with a star, a glass panel with an orbit for the favourite course,
+orbit badges and a constellation for subjects, a planet per project with an orbit line, twinkling
+star bullets for interests, a self-drawing comet between the two future plans. Checked on desktop,
+390 px and the light theme; the first comet crossed the text, so it was moved between the two star
+markers. All tests re-run: 50 unit, 29 e2e, html-validate and axe green.
+
+**My evaluation:** _fill in._
+
+---
+
 ## Overall evaluation (to write in my own words)
 
 - What AI did well: _…_

@@ -80,15 +80,16 @@ $homePath = page_path($lang, 'home');
       <svg class="bf" viewBox="0 0 160 140" focusable="false">
         <circle cx="82" cy="70" r="62" fill="url(#bf-glow)"/>
         <g class="wing-far">
-          <path d="M77 70 C67 50 51 31 34 28 C21 27 20 43 32 54 C45 65 62 73 77 74 Z" fill="url(#bf-far)" stroke="#C9B8FF" stroke-opacity=".7" stroke-width=".9"/>
-          <path d="M77 76 C62 80 49 92 53 105 C59 114 72 106 79 85 Z" fill="url(#bf-far)" opacity=".85"/>
-          <path d="M70 64 C58 52 46 42 36 36" stroke="#E6F0FF" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M77 71 C69 55 53 36 24 18 L33 45 C41 58 57 68 77 74 Z" fill="url(#bf-far)" stroke="#C9B8FF" stroke-opacity=".7" stroke-width=".9" stroke-linejoin="miter"/>
+          <path d="M77 76 C65 80 54 89 50 99 L61 118 L66 99 C70 91 74 84 79 80 Z" fill="url(#bf-far)" opacity=".85" stroke-linejoin="miter"/>
+          <path d="M72 66 L32 26" stroke="#E6F0FF" stroke-opacity=".55" stroke-width="1" stroke-linecap="round" fill="none"/>
         </g>
         <g class="wing-near">
-          <path d="M81 74 C99 72 119 80 121 95 C121 111 101 113 89 101 C82 93 79 83 81 74 Z" fill="url(#bf-near)" opacity=".75" filter="url(#bf-soft)"/>
-          <path d="M81 70 C83 49 94 28 114 24 C133 21 137 43 122 57 C111 68 95 72 81 72 Z" fill="url(#bf-near)"/>
-          <path d="M86 66 C93 50 103 38 116 31" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          <path d="M88 69 C100 63 112 56 124 44" stroke="#FFFFFF" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>
+          <path d="M81 75 C96 76 112 81 119 91 L105 120 L97 101 C90 93 84 85 81 75 Z" fill="url(#bf-near)" opacity=".75" filter="url(#bf-soft)"/>
+          <path d="M81 71 C88 52 105 30 137 14 L127 41 C120 55 104 66 81 73 Z" fill="url(#bf-near)" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".8" stroke-linejoin="miter"/>
+          <path d="M86 66 L132 20" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <path d="M88 69 L124 40" stroke="#FFFFFF" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>
+          <path d="M86 80 L104 112" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".7" stroke-linecap="round" fill="none"/>
         </g>
         <ellipse cx="79" cy="73" rx="2.6" ry="11" transform="rotate(38 79 73)" fill="#EAF0FF"/>
         <circle cx="79" cy="72" r="6" fill="url(#bf-glow-core)"/>

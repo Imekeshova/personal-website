@@ -145,6 +145,7 @@ $newTab = $c['ui']['new_tab'];
     <!-- Education -->
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
+        <span class="sec-num" aria-hidden="true">02</span>
         <h2 class="section-title glow reveal-title" id="education-title"><span class="line"><span class="line-inner"><?= e($c['education']['title']) ?></span></span></h2>
         <div class="edu-grid">
           <ol class="timeline reveal">
@@ -156,7 +157,8 @@ $newTab = $c['ui']['new_tab'];
             </li>
 <?php endforeach; ?>
           </ol>
-          <div class="favourite reveal">
+          <div class="favourite glass reveal">
+            <svg class="fav-orbit" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><ellipse cx="60" cy="60" rx="54" ry="20" transform="rotate(-24 60 60)"/><ellipse cx="60" cy="60" rx="54" ry="20" transform="rotate(30 60 60)"/><circle cx="60" cy="60" r="5"/></svg>
             <p class="fav-label"><?= e($c['education']['favourite']['label']) ?> · <strong><?= e($c['education']['favourite']['title']) ?></strong></p>
             <p><?= e($c['education']['favourite']['text']) ?></p>
           </div>
@@ -167,6 +169,12 @@ $newTab = $c['ui']['new_tab'];
     <!-- Courses -->
     <section class="section" id="subjects" aria-labelledby="subjects-title">
       <div class="container">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <svg class="constellation" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+          <polyline class="reveal-draw" pathLength="1" points="14,96 78,58 142,74 206,28 268,46 306,104" fill="none"/>
+          <circle cx="14" cy="96" r="2.2"/><circle cx="78" cy="58" r="3"/><circle cx="142" cy="74" r="2.2"/>
+          <circle class="c-bright" cx="206" cy="28" r="4"/><circle cx="268" cy="46" r="2.6"/><circle cx="306" cy="104" r="2.2"/>
+        </svg>
         <h2 class="section-title glow reveal-title" id="subjects-title"><span class="line"><span class="line-inner"><?= e($c['subjects']['title']) ?></span></span></h2>
         <p class="section-intro muted reveal"><?= e($c['subjects']['intro']) ?></p>
         <ol class="course-list">
@@ -186,11 +194,13 @@ $newTab = $c['ui']['new_tab'];
     <!-- Projects -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
+        <span class="sec-num" aria-hidden="true">04</span>
         <h2 class="section-title glow reveal-title" id="projects-title"><span class="line"><span class="line-inner"><?= e($c['projects']['title']) ?></span></span></h2>
         <div class="projects">
-<?php foreach ($c['projects']['items'] as $project): ?>
+<?php foreach ($c['projects']['items'] as $pi => $project): ?>
           <article class="project reveal">
             <header class="project-head">
+              <span class="planet planet-<?= $pi + 1 ?>" aria-hidden="true"><span></span></span>
               <h3 class="project-name"><?= e($project['name']) ?></h3>
               <p class="project-sub"><?= e($project['subtitle']) ?></p>
             </header>
@@ -217,10 +227,12 @@ $newTab = $c['ui']['new_tab'];
     <!-- Interests -->
     <section class="section" id="interests" aria-labelledby="interests-title">
       <div class="container">
+        <span class="sec-num" aria-hidden="true">05</span>
         <h2 class="section-title glow reveal-title" id="interests-title"><span class="line"><span class="line-inner"><?= e($c['interests']['title']) ?></span></span></h2>
         <ul class="interest-list">
 <?php foreach ($c['interests']['items'] as $item): ?>
           <li class="interest reveal" id="interest-<?= e($item['id']) ?>">
+            <span class="int-star" aria-hidden="true"></span>
             <h3><?= e($item['label']) ?></h3>
             <p><?= e($item['text']) ?></p>
           </li>
@@ -232,7 +244,19 @@ $newTab = $c['ui']['new_tab'];
     <!-- Plans -->
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="container">
+        <span class="sec-num" aria-hidden="true">06</span>
         <h2 class="section-title glow reveal-title" id="plans-title"><span class="line"><span class="line-inner"><?= e($c['plans']['title']) ?></span></span></h2>
+        <div class="plan-wrap">
+        <svg class="plan-comet" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="plan-tail" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B9A8FF" stop-opacity="0"/>
+              <stop offset="80%" stop-color="#C9B8FF" stop-opacity=".6"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".95"/>
+            </linearGradient>
+          </defs>
+          <path class="reveal-draw" pathLength="1" d="M 26 30 Q 276 46 528 30" fill="none" stroke="url(#plan-tail)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
         <ul class="plan-grid">
 <?php foreach ($c['plans']['items'] as $item): ?>
           <li class="plan reveal">
@@ -242,6 +266,7 @@ $newTab = $c['ui']['new_tab'];
           </li>
 <?php endforeach; ?>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -270,7 +295,8 @@ $newTab = $c['ui']['new_tab'];
       <div class="contact-nebula" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="contact-grid">
         <div>
-          <h2 class="section-title glow reveal-title" id="contact-title"><span class="line"><span class="line-inner"><?= e($c['contact']['title']) ?></span></span></h2>
+          <span class="sec-num" aria-hidden="true">07</span>
+        <h2 class="section-title glow reveal-title" id="contact-title"><span class="line"><span class="line-inner"><?= e($c['contact']['title']) ?></span></span></h2>
           <p class="contact-lead reveal"><?= e($c['contact']['lead']) ?></p>
           <ul class="contact-links reveal">
 <?php foreach ($c['contact']['links'] as $link): ?>
