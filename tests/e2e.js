@@ -114,6 +114,23 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return 'URL /kk/#projects, lang=kk, title="' + title + '"';
   });
 
+  await test('T-04b', 'Language switch keeps the section on screen, not a stale #hash (D-08)', 'AC-03, FR-03', async () => {
+    const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
+    await page.goto(BASE + '/ru/');
+    await page.click('.site-nav a[data-section="contact"]');           // leaves #contact in the URL
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.getElementById('projects').scrollIntoView());
+    await page.waitForTimeout(400);
+    await page.click('.lang-switch a[lang="en"]');
+    await page.waitForURL('**/en/**');
+    await page.waitForTimeout(500);
+    const top = await page.$eval('#projects', (el) => Math.round(el.getBoundingClientRect().top));
+    assert(page.url().endsWith('/en/#projects'), 'url ' + page.url());
+    assert(Math.abs(top) < 80, 'projects not at top: ' + top);
+    await ctx.close();
+    return 'landed on /en/#projects (top ' + top + 'px) instead of the old #contact';
+  });
+
   await test('T-05', 'All three languages: lang attr, title, description, hreflang, no foreign UI words', 'FR-02, NFR-08', async () => {
     const expect = { kk: ['Мен туралы', 'Жіберу'], ru: ['Обо мне', 'Отправить'], en: ['About', 'Send'] };
     const out = [];

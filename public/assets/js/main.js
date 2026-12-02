@@ -13,6 +13,7 @@
   root.classList.add('js-ready'); // reveal animations only once this script really runs
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var currentSection = null; // id of the section on screen right now (D-08)
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   function storageSet(key, value) {
@@ -48,8 +49,9 @@
       var url;
       try { url = new URL(href, window.location.href); } catch (err) { return; }
       if (url.origin !== window.location.origin) return;
-      if (a.hasAttribute('data-lang-link') && !url.hash && /^#[a-z-]+$/.test(window.location.hash)) {
-        url.hash = window.location.hash;
+      // D-08: keep the section that is on screen now — not a stale #hash from an earlier click
+      if (a.hasAttribute('data-lang-link') && !url.hash) {
+        url.hash = currentSection && currentSection !== 'about' ? '#' + currentSection : '';
       }
       if (root.getAttribute('data-theme') === 'light') url.searchParams.set('theme', 'light');
       else if (url.searchParams.get('theme') === 'light') url.searchParams.set('theme', 'dark');
@@ -92,6 +94,7 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        currentSection = entry.target.id;
         var link = map[entry.target.id];
         if (link) { link.classList.add('is-active'); link.setAttribute('aria-current', 'location'); }
       });
@@ -159,7 +162,20 @@
 
   /* ---------- Staggered reveal: titles slide out of a mask, text fades in from blur ---------- */
   function initReveal() {
-    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal, .reveal-title'));
+    // split [data-words] paragraphs into word spans (text stays readable for screen readers)
+    document.querySelectorAll('[data-words]').forEach(function (p) {
+      var words = p.textContent.trim().split(/\s+/);
+      p.textContent = '';
+      words.forEach(function (word, i) {
+        var span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = word;
+        span.style.setProperty('--wd', (0.25 + i * 0.03).toFixed(2) + 's');
+        p.appendChild(span);
+        if (i < words.length - 1) p.appendChild(document.createTextNode(' '));
+      });
+    });
+    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal, .reveal-title, .reveal-draw, [data-words]'));
     if (reduceMotion || !('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('is-visible'); });
       return;
@@ -271,7 +287,23 @@
     }, { passive: true });
   }
 
+  function initHeader() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    function update() { header.classList.toggle('is-scrolled', window.scrollY > 40); }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  function enableSmoothScroll() {
+    window.addEventListener('load', function () {
+      setTimeout(function () { root.classList.add('smooth'); }, 300);
+    });
+  }
+
   function init() {
+    enableSmoothScroll();
+    initHeader();
     initTheme();
     initLinks();
     initMenu();

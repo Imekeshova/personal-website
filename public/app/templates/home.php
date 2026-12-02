@@ -8,6 +8,17 @@ $newTab = $c['ui']['new_tab'];
 ?>
     <!-- About / hero -->
     <section class="hero section" id="about" aria-labelledby="hero-title">
+      <div class="blueprint" aria-hidden="true">
+<?php foreach (['12%', '50%', '88%'] as $i => $x): ?>
+        <span class="bp-v" data-x="<?= $i ?>"></span>
+<?php endforeach; ?>
+<?php foreach (['30%', '74%'] as $i => $y): ?>
+        <span class="bp-h" data-y="<?= $i ?>"></span>
+<?php endforeach; ?>
+<?php for ($r = 0; $r < 2; $r++): for ($col = 0; $col < 3; $col++): ?>
+        <span class="bp-plus" data-x="<?= $col ?>" data-y="<?= $r ?>"></span>
+<?php endfor; endfor; ?>
+      </div>
       <div class="container hero-grid">
         <div class="hero-text">
           <p class="hero-greeting reveal"><?= e($c['hero']['greeting']) ?></p>
@@ -16,43 +27,62 @@ $newTab = $c['ui']['new_tab'];
             <span class="line"><span class="line-inner"><?= e($c['hero']['last_name']) ?></span></span>
           </h1>
           <p class="hero-role reveal"><span class="pill"><?= e($c['hero']['role']) ?></span></p>
-          <p class="hero-lead reveal"><?= e($c['hero']['lead']) ?></p>
+          <p class="hero-lead" data-words><?= e($c['hero']['lead']) ?></p>
           <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#projects"><?= e($c['hero']['cta_primary']) ?></a>
+            <a class="btn btn-primary" href="#projects"><span class="btn-star" aria-hidden="true">✦</span><?= e($c['hero']['cta_primary']) ?></a>
             <a class="btn btn-secondary" href="#contact"><?= e($c['hero']['cta_secondary']) ?></a>
           </div>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <span class="orbit-halo"></span>
-          <svg class="orbit-rings" viewBox="0 0 400 400" focusable="false">
-            <defs>
-              <linearGradient id="orbit-ring" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
-                <stop offset="50%" stop-color="#B9A8FF" stop-opacity=".6"/>
-                <stop offset="100%" stop-color="#7B5CFF" stop-opacity=".1"/>
-              </linearGradient>
-              <radialGradient id="orbit-node">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="30%" stop-color="#E6DDFF" stop-opacity=".8"/>
-                <stop offset="100%" stop-color="#B9A8FF" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <g fill="none" stroke="url(#orbit-ring)" stroke-width="1.6">
-              <ellipse cx="200" cy="200" rx="150" ry="138" transform="rotate(-18 200 200)"/>
-              <ellipse cx="200" cy="200" rx="158" ry="118" transform="rotate(34 200 200)"/>
-              <ellipse cx="200" cy="200" rx="126" ry="152" transform="rotate(-64 200 200)" stroke-opacity=".55"/>
-            </g>
-            <circle cx="333" cy="126" r="12" fill="url(#orbit-node)"/>
-            <circle cx="86" cy="296" r="10" fill="url(#orbit-node)"/>
-            <circle cx="250" cy="347" r="2" fill="#FFFFFF"/>
+        <div class="hero-visual">
+          <div class="hero-art" aria-hidden="true">
+            <svg class="orbit-rings" viewBox="0 0 400 400" focusable="false">
+              <defs>
+                <linearGradient id="orbit-ring" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
+                  <stop offset="50%" stop-color="#B9A8FF" stop-opacity=".6"/>
+                  <stop offset="100%" stop-color="#7B5CFF" stop-opacity=".1"/>
+                </linearGradient>
+                <radialGradient id="orbit-node">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="30%" stop-color="#E6DDFF" stop-opacity=".8"/>
+                  <stop offset="100%" stop-color="#B9A8FF" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="none" stroke="url(#orbit-ring)" stroke-width="1.4">
+                <ellipse cx="200" cy="200" rx="176" ry="150" transform="rotate(-18 200 200)"/>
+                <ellipse cx="200" cy="200" rx="184" ry="122" transform="rotate(34 200 200)" stroke-opacity=".7"/>
+              </g>
+              <circle cx="352" cy="118" r="11" fill="url(#orbit-node)"/>
+              <circle cx="62" cy="300" r="9" fill="url(#orbit-node)"/>
+            </svg>
+            <div class="orb">
+              <span class="orb-swirl orb-swirl-1"></span>
+              <span class="orb-swirl orb-swirl-2"></span>
+              <span class="orb-swirl orb-swirl-3"></span>
+              <span class="orb-glint"></span>
+              <span class="orb-dust"></span>
+            </div>
+            <span class="spark spark-1"></span>
+            <span class="spark spark-2"></span>
+            <span class="spark spark-3"></span>
+          </div>
+          <svg class="note-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <polyline class="reveal-draw" points="18,3.6 40,3.6 47,22" pathLength="1"/>
+            <polyline class="reveal-draw" points="28,86.6 33,86.6 36,74" pathLength="1"/>
+            <polyline class="reveal-draw" points="62,89.5 62,84 70,73" pathLength="1"/>
           </svg>
-          <svg class="orbit-core" viewBox="0 0 400 400" focusable="false">
-            <path d="M200 84 C203 184 214 197 316 200 C214 203 203 214 200 316 C197 214 186 203 84 200 C186 197 197 186 200 84 Z" fill="#FFFFFF"/>
-          </svg>
-          <span class="spark spark-1"></span>
-          <span class="spark spark-2"></span>
-          <span class="spark spark-3"></span>
+          <span class="note-node note-node-1" aria-hidden="true"></span>
+          <span class="note-node note-node-2" aria-hidden="true"></span>
+          <span class="note-node note-node-3" aria-hidden="true"></span>
+          <ul class="notes">
+<?php foreach ($c['hero']['notes'] as $i => $note): ?>
+            <li class="note note-<?= $i + 1 ?> reveal">
+              <span class="note-label"><?= e($note['label']) ?></span>
+              <span class="note-text"><?= e($note['text']) ?></span>
+            </li>
+<?php endforeach; ?>
+          </ul>
         </div>
       </div>
 
@@ -189,7 +219,10 @@ $newTab = $c['ui']['new_tab'];
         <circle cx="376" cy="29" r="20" fill="url(#comet-head)"/>
         <circle cx="376" cy="29" r="3.2" fill="#FFFFFF"/>
       </svg>
-      <div class="container contact-grid">
+      <div class="container">
+      <div class="contact-card">
+      <div class="contact-nebula" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="contact-grid">
         <div>
           <h2 class="section-title glow reveal-title" id="contact-title"><span class="line"><span class="line-inner"><?= e($c['contact']['title']) ?></span></span></h2>
           <p class="contact-lead reveal"><?= e($c['contact']['lead']) ?></p>
@@ -242,7 +275,9 @@ foreach ($fields as [$field, $type, $autocomplete, $max]):
           </div>
 
           <p class="consent small muted"><?= e($f['consent_before']) ?> <a href="<?= e(page_path($lang, 'privacy')) ?>"><?= e($f['consent_link']) ?></a><?= $f['consent_after'] === '.' ? '.' : ' ' . e($f['consent_after']) ?></p>
-          <button class="btn btn-primary" type="submit"><?= e($f['submit']) ?></button>
+          <button class="btn btn-primary" type="submit"><span class="btn-star" aria-hidden="true">✦</span><?= e($f['submit']) ?></button>
         </form>
+      </div>
+      </div>
       </div>
     </section>

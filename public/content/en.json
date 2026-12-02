@@ -33,6 +33,20 @@
       "I like working through these questions with concrete examples. Can the same transfer be sent twice? Will two people see the same episode if one of them pauses the video? For me, a working program is made of details like these.",
       "Outside of studying, I watch football and Formula 1, listen to music and like to put on a series in the evening."
     ],
+    "notes": [
+      {
+        "label": "[ BACKEND ]",
+        "text": "Where an app keeps its data and how it checks actions."
+      },
+      {
+        "label": "[ QA ]",
+        "text": "Find a bug and describe it so others can reproduce it."
+      },
+      {
+        "label": "[ SECURITY ]",
+        "text": "Access rights and account protection."
+      }
+    ],
     "cta_primary": "See projects",
     "cta_secondary": "Write to me"
   },

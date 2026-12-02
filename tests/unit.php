@@ -72,7 +72,7 @@ check('Kazakh file uses Kazakh-specific letters', preg_match('/[әғқңөұүһ
 check('no phone numbers in content', preg_match('/(\+7|8)[\s(-]*7\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}/', $all) === 0);
 check('no e-mail addresses published (except example)', preg_match_all('/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/', $all, $m) === count(array_filter($m[0], fn($x) => $x === 'name@example.com')));
 check('no IIN-like 12-digit numbers', preg_match('/\b\d{12}\b/', $all) === 0);
-check('no placeholder text (lorem/TODO)', preg_match('/lorem|ipsum|TODO|TBD|\[.*?\]/i', $all) === 0);
+check('no placeholder text (lorem/TODO/[field])', preg_match('/lorem|ipsum|TODO|TBD|\[[^\]\s][^\]]*\]/i', $all) === 0); // bracket labels like "[ QA ]" (with spaces) are intentional
 check('every external link uses https', !preg_match('#(^|\s)http://#m', $all));
 
 echo "Escaping\n";

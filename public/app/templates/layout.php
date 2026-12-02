@@ -102,6 +102,7 @@ $homePath = page_path($lang, 'home');
 
   <header class="site-header" id="top">
     <div class="container header-inner">
+      <div class="header-tools">
       <nav class="lang-nav" aria-label="<?= e($c['ui']['lang_label']) ?>">
         <ul class="lang-switch">
 <?php foreach (SUPPORTED_LANGS as $code): ?>
@@ -123,14 +124,15 @@ $homePath = page_path($lang, 'home');
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor"/></svg>
       </button>
+      </div>
     </div>
   </header>
 
   <!-- Section navigation: a quiet rail of dots on the right (desktop) / a floating button + overlay (phones) -->
   <nav class="site-nav" id="site-nav" aria-label="<?= e($c['ui']['nav_label']) ?>">
     <ul>
-<?php foreach ($c['nav'] as $item): ?>
-      <li><a href="<?= e($homePath . '#' . $item['id']) ?>" data-section="<?= e($item['id']) ?>"><span class="nav-label"><?= e($item['label']) ?></span><span class="nav-dot" aria-hidden="true"></span></a></li>
+<?php foreach ($c['nav'] as $n => $item): ?>
+      <li><a href="<?= e($homePath . '#' . $item['id']) ?>" data-section="<?= e($item['id']) ?>"><span class="nav-label"><span class="nav-num" aria-hidden="true"><?= sprintf('%02d', $n + 1) ?></span><?= e($item['label']) ?></span><span class="nav-dot" aria-hidden="true"></span></a></li>
 <?php endforeach; ?>
     </ul>
   </nav>
@@ -144,6 +146,7 @@ $homePath = page_path($lang, 'home');
   </main>
 
   <footer class="site-footer">
+    <div class="container footer-rule" aria-hidden="true"></div>
     <div class="container footer-inner">
       <div>
         <p>© 2026 <?= e($c['hero']['first_name'] . ' ' . $c['hero']['last_name']) ?> · <?= e($c['footer']['made']) ?></p>
