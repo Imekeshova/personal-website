@@ -56,7 +56,8 @@ $homePath = page_path($lang, 'home');
       </nav>
 
       <div class="header-tools">
-        <ul class="lang-switch" aria-label="<?= e($c['ui']['lang_label']) ?>">
+        <nav class="lang-nav" aria-label="<?= e($c['ui']['lang_label']) ?>">
+        <ul class="lang-switch">
 <?php foreach (SUPPORTED_LANGS as $code): ?>
           <li><a href="<?= e(page_path($code, $page === 'notfound' ? 'home' : $page)) ?>"
                  lang="<?= e($code) ?>" hreflang="<?= e($code) ?>"
@@ -67,6 +68,7 @@ $homePath = page_path($lang, 'home');
           </a></li>
 <?php endforeach; ?>
         </ul>
+        </nav>
 
         <button class="icon-btn theme-toggle" type="button"
                 data-label-light="<?= e($c['ui']['theme_to_light']) ?>"
