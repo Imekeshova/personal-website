@@ -62,19 +62,19 @@ In scope:
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-01 | The home page shows my name, programme, a short introduction and two call-to-action buttons (Projects, Contact). | Must |
-| FR-02 | The site provides complete Kazakh, Russian and English versions under `/kk/`, `/ru/`, `/en/`; the root URL `/` redirects to the best language from the browser's `Accept-Language` (default Kazakh). | Must |
+| FR-02 | The site provides complete Kazakh, Russian and English versions under `/kk/`, `/ru/`, `/en/`. The root URL `/` is an entry page where the visitor chooses the language (the browser's `Accept-Language` is suggested, default Kazakh); choosing plays a short portal transition into the site. | Must |
 | FR-03 | A language switcher (Қазақша / Русский / English) is present in the header of every page and opens the same page (and same section) in the chosen language. | Must |
 | FR-04 | The Education section shows KBTU, the major (Information Systems), year of study and previous school. | Must |
 | FR-05 | The Courses section lists at least 4 completed courses with an accurate one-paragraph description each. | Must |
 | FR-06 | The Projects section shows each project with description, my role (where relevant), technologies and links that are safe to publish; external links open in a new tab with `rel="noopener noreferrer"`. | Must |
-| FR-07 | The Interests section shows all four interests (Football, Formula 1, Music, Films & series) at once, each with a heading and a text of comparable length; no clicking needed (changed from tabs in iteration 5 at the author's request). | Must |
-| FR-08 | The Plans section describes future study / career directions (QA and testing, cybersecurity). | Must |
+| FR-07 | The Interests section shows all interests at once as a simple list (title + one line): languages, soft skills, walks, films, restaurants, football, Formula 1, music. No tabs or clicking. | Must |
+| FR-08 | The "Future" section ("В будущем" / "Болашақта") describes future study / career directions (QA and testing, cybersecurity). | Must |
 | FR-09 | The Contact section shows a professional link (GitHub) and a contact form (name, e-mail, message) that validates input on the client and on the server and stores valid messages in the database. | Must |
 | FR-10 | The form shows translated validation and status messages (success, invalid field, expired session, rate limit, service unavailable). | Must |
 | FR-11 | A privacy page explains what data the site stores, why, for how long, and states that texts were prepared with an AI assistant and reviewed by the author. | Must |
 | FR-12 | A visitor can switch between dark (default) and light themes; the choice is remembered in the browser. | Should |
 | FR-13 | Unknown URLs show a translated 404 page with links back to the home page in all languages. | Should |
-| FR-14 | Decorative animations (slowly shifting violet haze, mouse parallax, sparkle cursor trail, butterflies in the side margins, reveal on scroll) enhance the page, never cover the text and are disabled when the user prefers reduced motion. | Could |
+| FR-14 | Decorative animations (entry portal, outlined name lit by the pointer, light trail with butterflies, butterflies across the sky, drifting violet light, sparkle cursor, reveals) are disabled or frozen when the user prefers reduced motion. | Could |
 
 ## 8. Non-functional requirements
 
@@ -85,7 +85,7 @@ In scope:
 | NFR-03 | Accessibility | WCAG 2.1 AA: semantic landmarks, one `h1`, skip link, visible focus, alt text / `aria-hidden` for decoration, contrast ≥ 4.5:1 for text, correct `lang` attribute. | axe-core: 0 serious/critical violations; manual keyboard test |
 | NFR-04 | Privacy | No phone, address, ID numbers, grades or documents; no analytics, ads or third-party cookies; IP stored only as salted hash; messages deleted within 90 days. | Content review checklist; grep test for phone patterns; network test: only same-origin requests |
 | NFR-05 | Security | HTTPS only; Content-Security-Policy with nonce; output escaping; prepared SQL statements; CSRF protection; secrets outside Git; internal folders not web-accessible. | Header test, 403 test for `/app/` and `/content/`, code review |
-| NFR-06 | Performance | No frameworks; at most one self-hosted variable web font; total page weight < 200 KB (changed from 150 KB in iteration 5, see design D6); only `transform`/`opacity` animated; Lighthouse Performance ≥ 90 on mobile. | Transfer size measured in e2e test |
+| NFR-06 | Performance | No frameworks; at most one self-hosted variable web font; total page weight < 200 KB; continuous animations use only `transform`/`opacity`/SMIL motion (one-time reveals may use a short blur — review R-7); Lighthouse Performance ≥ 90 on mobile. | Transfer size measured in e2e test |
 | NFR-07 | Maintainability | Content stored in one JSON file per language, separate from templates and CSS; all three files have identical key structure; README and AGENTS.md explain structure and commands. | Automated key-parity test |
 | NFR-08 | Compatibility / i18n | UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly; works in Chromium, Firefox and WebKit (Safari). | e2e test in three engines; deployed-site check |
 | NFR-09 | Dependability | Failure of the database never breaks the page: the form shows a friendly "temporarily unavailable" message; errors are logged, not displayed. | Test with DB disabled |
@@ -94,7 +94,7 @@ In scope:
 
 **US-01 — Quick introduction.** As a teacher, I want to see who the author is on the first screen, so that I immediately understand whose site it is.
 - AC-01: **Given** I open `/ru/`, **when** the page loads, **then** I see the name "Малика Имекешова", the programme "Информационные системы · КБТУ", an introduction and buttons "Смотреть проекты" and "Написать мне". (FR-01)
-- AC-02: **Given** I open `/`, **when** my browser prefers Russian, **then** I am redirected to `/ru/`; **when** it prefers an unsupported language, **then** I am redirected to `/kk/`. (FR-02)
+- AC-02: **Given** I open `/` with a Russian browser, **then** I see the entry page with Қазақша / Русский / English and Русский suggested; with an unsupported language Қазақша is suggested; **when** I click a language, **then** the portal animation plays and that language version opens. (FR-02)
 
 **US-02 — Reading in my language.** As a Kazakh-speaking visitor, I want to switch the whole site to Kazakh from any page without losing my place.
 - AC-03: **Given** I am on `/en/#projects`, **when** I click "Қазақша", **then** `/kk/#projects` opens, `<html lang="kk">`, and the title, navigation, buttons and section texts are in Kazakh. (FR-02, FR-03)
@@ -141,7 +141,7 @@ In scope:
 | B-09 | Sparkle cursor, reveal animations, reduced motion | FR-14 | Could | 2 | Done |
 | B-10 | Automated tests + traceability table | NFR-01–NFR-09 | Must | 2 | Done |
 | B-11 | Manual user test with another person, fixes | all | Must | 2 | Pending (author) |
-| B-12 | Agentic code review, fixes | NFR-05, NFR-07 | Must | 2 | Pending |
+| B-12 | Agentic code review, fixes | NFR-05, NFR-07 | Must | 2 | Done (12 accepted, 1 corrected, 1 rejected) |
 | B-13 | Deploy to InfinityFree, deployed-site checks, tag v1.0 | DoD | Must | 2 | Pending (author) |
 
 ## 11. Iterations and supervision checkpoints
@@ -152,7 +152,8 @@ In scope:
 | 2 (02.12) | Redesign after author feedback: continuous night sky, glowing titles, fewer boxes | B-07, B-09 | Author review of the preview | Darker sky, no borders, poster-like lettering, butterflies (see design §6) |
 | 3 (02.12) | Second author feedback: navigation off the top, black edges, haze, mouse parallax | B-07, B-09 | Author review of the preview | Side rail / floating menu, haze + vignette, parallax, butterflies only in gutters (design §7) |
 | 5 (02.12) | Third author feedback: intro animation, smaller smooth blobs, text reveal, Manrope font, interests without tabs, theme bug | B-07, B-09 | Author review of the preview | See design §9; defect D-06 fixed |
-| 6 (03–06.12) | Quality and launch: manual test, review, deployment | B-11 … B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
+| 7 (02.12) | Fourth author feedback + agentic review: entry page with portal, outlined interactive name, light trail with butterflies, interests as a list, "Future" | B-07, B-09, B-12 | Author review + review R-1…R-14 | Design §11; review decisions in `05-agentic-review.md` |
+| 8 (03–06.12) | Quality and launch: manual test, deployment | B-11, B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact

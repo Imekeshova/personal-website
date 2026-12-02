@@ -14,7 +14,8 @@ try {
 
     switch ($route['type']) {
         case 'detect':
-            redirect('/' . detect_lang($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null) . '/', 302);
+            // Entry page: choose a language (the browser's language is suggested), then fly in.
+            render_page('gate', detect_lang($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null), 200);
             break;
 
         case 'redirect':

@@ -108,7 +108,7 @@ handle_contact_post('ru', $ok + ['csrf' => $token, 'website' => 'spam'], $t0 + 1
 check('honeypot → fake success, nothing stored', take_contact_flash()['status'] === 'sent' && $count() === 0);
 
 handle_contact_post('ru', $ok + ['csrf' => $token], $t0 + 1);
-check('too fast (<3 s) → fake success, nothing stored', take_contact_flash()['status'] === 'sent' && $count() === 0);
+check('too fast (<3 s) → "please wait", nothing stored (R-1)', take_contact_flash()['status'] === 'rate' && $count() === 0);
 
 handle_contact_post('ru', ['name' => '', 'email' => 'x', 'message' => 'a', 'csrf' => $token], $t0 + 10);
 $fl = take_contact_flash();
@@ -136,6 +136,40 @@ $broken = (function () {
     catch (PDOException $e) { return null; }
 })();
 check('broken DSN yields null connection (handled)', $broken === null);
+
+echo "Review fixes (R-1, R-3, R-4, R-8)\n";
+// R-1: a re-rendered form keeps its original timestamp, so a quick resubmit after an error is stored
+$_SESSION = [];
+$tok = csrf_token();
+$_SESSION['form_rendered_at'] = 2_000_000;
+$_SESSION['form_rendered_at'] ??= 2_000_000 + 9;            // what view.php does on the re-render
+handle_contact_post('ru', ['email' => 'bad'] + $ok + ['csrf' => $tok], 2_000_010);
+take_contact_flash();
+$before = $count();
+handle_contact_post('ru', $ok + ['csrf' => $tok], 2_000_011);  // 1 s after the error page
+check('R-1 resubmit 1 s after a server error is stored, not silently dropped', take_contact_flash()['status'] === 'sent' && $count() === $before + 1);
+
+// R-3: the per-IP limit holds across fresh sessions
+$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+$stored = 0; $last = null;
+for ($i = 0; $i < 5; $i++) {
+    $_SESSION = [];                                          // a new cookie session each time
+    $t = csrf_token();
+    $_SESSION['form_rendered_at'] = 3_000_000 + $i * 5;
+    $n0 = $count();
+    handle_contact_post('ru', $ok + ['csrf' => $t], 3_000_000 + $i * 5 + 4);
+    $last = take_contact_flash()['status'];
+    $stored += $count() - $n0;
+}
+check('R-3 per-IP limit: only 3 of 5 messages from one IP in 10 min are stored', $stored === CONTACT_IP_MAX && $last === 'rate');
+
+// R-4: messages older than 90 days are deleted on the next insert
+$pdo->exec("INSERT INTO contact_messages (name,email,message,lang,ip_hash,created_at) VALUES ('Old','o@example.com','old message text','ru','x','2000-01-01 00:00:00')");
+$deleted = purge_old_messages($pdo, time());
+check('R-4 retention: message older than 90 days is purged', $deleted >= 1 && (int) $pdo->query("SELECT COUNT(*) FROM contact_messages WHERE name='Old'")->fetchColumn() === 0);
+
+// R-8: placeholder salts are refused
+check('R-8 weak salts detected', ip_salt_is_weak(null) && ip_salt_is_weak('change-me') && ip_salt_is_weak('CHANGE_ME_TO_A_RANDOM_STRING') && ip_salt_is_weak('short') && !ip_salt_is_weak('test-salt-0123456789abcdef'));
 
 @unlink($dbFile);
 

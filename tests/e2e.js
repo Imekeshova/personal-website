@@ -61,12 +61,24 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
   console.log('End-to-end tests (Chromium ' + browser.version() + ')');
 
-  await test('T-01', 'Root redirects by Accept-Language (ru → /ru/, de → /kk/)', 'AC-02, FR-02', async () => {
-    const ru = await fetch(BASE + '/', { redirect: 'manual', headers: { 'Accept-Language': 'ru-RU,ru;q=0.9' } });
-    const de = await fetch(BASE + '/', { redirect: 'manual', headers: { 'Accept-Language': 'de-DE' } });
-    assert(ru.status === 302 && ru.headers.get('location') === '/ru/', 'ru redirect: ' + ru.status + ' ' + ru.headers.get('location'));
-    assert(de.headers.get('location') === '/kk/', 'fallback: ' + de.headers.get('location'));
-    return 'ru → 302 /ru/; de → 302 /kk/';
+  await test('T-01', 'Entry page "/" offers kk/ru/en and suggests the browser language; choosing flies into /ru/', 'AC-02, FR-02', async () => {
+    const ru = await fetch(BASE + '/', { headers: { 'Accept-Language': 'ru-RU,ru;q=0.9' } });
+    const html = await ru.text();
+    assert(ru.status === 200, 'status ' + ru.status);
+    assert(/<html lang="ru"/.test(html), 'gate lang');
+    for (const l of ['kk', 'ru', 'en']) assert(html.includes(`href="/${l}/"`), 'missing link ' + l);
+    assert(/class="gate-lang is-suggested"[^>]*href="\/ru\/"/.test(html), 'ru not suggested');
+    const de = await (await fetch(BASE + '/', { headers: { 'Accept-Language': 'de-DE' } })).text();
+    assert(/class="gate-lang is-suggested"[^>]*href="\/kk\/"/.test(de), 'fallback kk not suggested');
+    fs.writeFileSync(path.join(HTML_DIR, 'gate.html'), html);
+    const { ctx, page } = await newPage();
+    await page.goto(BASE + '/');
+    await page.click('.gate-lang[lang="ru"]');
+    await page.waitForURL('**/ru/');
+    await page.waitForTimeout(300);
+    assert(await page.getAttribute('html', 'lang') === 'ru', 'did not arrive in ru');
+    await ctx.close();
+    return '/ → 200 gate (ru suggested; de → kk suggested), click Русский → portal → /ru/';
   });
 
   await test('T-02', 'Home page shows name, role, intro and both buttons (ru)', 'AC-01, FR-01', async () => {
@@ -211,20 +223,18 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return checked.size + ' unique internal URLs → 200';
   });
 
-  await test('T-10', 'Interests: all four shown at once with comparable text length (no tabs)', 'AC-08, FR-07', async () => {
+  await test('T-10', 'Interests: all items visible at once as a list (no tabs) in every language', 'AC-08, FR-07', async () => {
     const out = [];
     for (const l of ['kk', 'ru', 'en']) {
       const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
       await page.goto(`${BASE}/${l}/#interests`);
-      const items = await page.$$eval('#interests .interest', (els) => els.map((e) => ({ vis: e.getBoundingClientRect().height > 0, len: e.querySelector('p').textContent.length })));
-      assert(items.length === 4 && items.every((i) => i.vis), l + ' items ' + items.length);
-      const lens = items.map((i) => i.len);
-      assert(Math.max(...lens) / Math.min(...lens) < 1.6, l + ' unbalanced lengths ' + lens.join('/'));
+      const n = await page.$$eval('#interests .interest', (els) => els.filter((e) => e.getBoundingClientRect().height > 0 && e.querySelector('h3') && e.querySelector('p')).length);
+      assert(n >= 8, l + ' items ' + n);
       assert(await page.$$eval('[role="tab"]', (t) => t.length) === 0, 'tabs still present');
-      out.push(`${l}: ${lens.join('/')}`);
+      out.push(`${l}: ${n}`);
       await ctx.close();
     }
-    return 'text lengths ' + out.join('; ');
+    return 'items ' + out.join('; ');
   });
 
   await test('T-11', 'Without JavaScript all interest texts and the nav are visible', 'AC-09, FR-07', async () => {
@@ -344,8 +354,18 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     // the overlay fades out over 0.5 s by design
     await page.waitForSelector('.site-nav', { state: 'hidden', timeout: 2000 }).catch(() => { throw new Error('nav not closed after choosing'); });
     await page.screenshot({ path: path.join(ART, 'T-18-mobile-ru.png') });
+    // R-5: keyboard — focus moves into the menu, Tab cycles inside, background is inert
+    await page.focus('.nav-toggle');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    const first = await page.evaluate(() => document.activeElement.closest('#site-nav') !== null);
+    for (let i = 0; i < 9; i++) await page.keyboard.press('Tab');
+    const inside = await page.evaluate(() => !!document.activeElement.closest('#site-nav, .nav-toggle'));
+    const inert = await page.evaluate(() => document.querySelector('main').hasAttribute('inert'));
+    assert(first && inside && inert, `focus first=${first} inside=${inside} inert=${inert}`);
+    await page.keyboard.press('Escape');
     await ctx.close();
-    return 'menu toggles, closes after navigation';
+    return 'menu toggles, closes after navigation; keyboard focus trapped inside, page behind inert (R-5)';
   });
 
   await test('T-19', 'Theme toggle switches to light, persists after reload and across language switch', 'AC-15, FR-12', async () => {
@@ -376,9 +396,10 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     await page.goto(BASE + '/en/');
     await page.mouse.move(100, 100); await page.mouse.move(400, 300, { steps: 10 }); await page.mouse.down(); await page.mouse.up();
     assert(await page.$$eval('.sparkle', (s) => s.length) === 0, 'sparkles created');
-    const dur = await page.$eval('.orbit-rings', (el) => getComputedStyle(el).animationDuration);
+    const dur = await page.$eval('.blob', (el) => getComputedStyle(el).animationDuration);
+    assert(await page.$eval('.trail-bf', (el) => getComputedStyle(el).display) === 'none', 'trail butterflies visible with reduced motion');
     assert(await page.$eval('.intro-screen', (el) => getComputedStyle(el).display) === 'none', 'intro shown with reduced motion');
-    assert(parseFloat(dur) < 0.01, 'orbit still animating: ' + dur);
+    assert(parseFloat(dur) < 0.01, 'background still animating: ' + dur);
     const { ctx: ctx2, page: p2 } = await newPage();
     await p2.goto(BASE + '/en/');
     await p2.mouse.move(100, 100); await p2.mouse.move(500, 400, { steps: 12 });
@@ -403,23 +424,23 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     return '/ru/abc → 404 (ru), /xyz → 404, home link works';
   });
 
-  await test('T-22', 'Accessibility: axe-core WCAG 2.1 AA — 0 serious/critical violations (3 langs, 2 themes)', 'NFR-03', async () => {
+  await test('T-22', 'Accessibility: axe-core WCAG 2.1 AA — 0 serious/critical violations (gate + 3 langs, 2 themes, desktop + 390 px)', 'NFR-03', async () => {
     const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const out = [];
-    for (const theme of ['dark', 'light']) {
-      for (const p of ['/kk/', '/ru/', '/en/', '/en/privacy/', '/kk/404']) {
-        const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
+    for (const [theme, vw] of [['dark', 1280], ['light', 1280], ['dark', 390]]) {
+      for (const p of ['/', '/kk/', '/ru/', '/en/', '/en/privacy/', '/kk/404']) {
+        const { ctx, page } = await newPage({ reducedMotion: 'reduce', viewport: { width: vw, height: 844 } });
         await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch (e) {} }, theme);
         await page.goto(BASE + p);
         await page.addScriptTag({ content: axeSource }).catch(async () => { await page.evaluate(axeSource); });
         const res = await page.evaluate(async () => await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }));
         const bad = res.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
-        assert(bad.length === 0, `${theme} ${p}: ` + bad.map((v) => v.id + ' (' + v.nodes.length + ')').join(', '));
-        out.push(`${theme}${p}:${res.violations.length}`);
+        assert(bad.length === 0, `${theme}@${vw} ${p}: ` + bad.map((v) => v.id + ' (' + v.nodes.length + ')').join(', '));
+        out.push(`${theme}@${vw}${p}:${res.violations.length}`);
         await ctx.close();
       }
     }
-    return '10 page/theme combos, 0 serious/critical. All violations by page: ' + out.join(' ');
+    return out.length + ' page/theme/width combos (incl. gate and 390 px), 0 serious/critical. All violations: ' + out.join(' ');
   });
 
   await test('T-23', 'Keyboard: skip link is first focusable and moves focus to main', 'NFR-03', async () => {

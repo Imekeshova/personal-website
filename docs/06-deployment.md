@@ -24,14 +24,14 @@ Nothing is bought: free InfinityFree hosting + free subdomain + free SSL.
    - `base_url` → `https://YOUR-SUBDOMAIN.freedev.app`
    - `dsn` → `mysql:host=<MySQL Host Name>;dbname=<Database Name>;charset=utf8mb4`
    - `user`, `pass` → from the control panel
-   - `ip_salt` → any long random string
+   - `ip_salt` → a random string of at least 16 characters (the form refuses to store messages while it is the placeholder — review R-8)
    This file exists **only on the server**; it is never committed or submitted.
 
 ## 4. HTTPS
 1. Control panel → **SSL Certificates** → request a free certificate for the subdomain
    (InfinityFree subdomains on `freedev.app` / similar usually get SSL automatically; if the padlock is
    already shown, nothing to do).
-2. Open `http://YOUR-SUBDOMAIN…/` → it must redirect to `https://…/kk/` (rule in `.htaccess`).
+2. Open `http://YOUR-SUBDOMAIN…/` → it must redirect to `https://…/` and show the language entry page (rule in `.htaccess`).
    New DNS/SSL may take up to a few hours to propagate.
 
 ## 5. Verify the deployed site

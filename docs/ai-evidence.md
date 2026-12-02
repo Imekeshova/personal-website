@@ -24,6 +24,8 @@ Commit hashes refer to the `personal-website` repository.
 | 8 | Debugging + refactoring | Smaller blobs, intro, FPS, theme bug, interests (iteration 5, D-06, D-07) |
 | 9 | Refactoring + debugging | Reference prompts as inspiration, language-switch bug (iteration 6, D-08, D-09) |
 | 10 | Review + launch preparation | "Finish it" → agentic code review, report, submission package |
+| 11 | Repository hygiene | Move the site out of the Internet Banking folder; do not touch GitHub |
+| 12 | Refactoring (design) + review fixes | Entry portal, outlined name, light trail, interests list (iteration 7) |
 
 ---
 
@@ -210,6 +212,38 @@ new test T-04b) and **D-09** (smooth scrolling ignored reduced motion). 29/29 + 
 **Response:** Ran an independent review agent against requirements, security, accessibility and
 maintainability (findings and my decisions: `docs/05-agentic-review.md`), applied accepted fixes,
 rendered the diagrams, built `01_Report.pdf`, this evidence file, `04_Demo.txt` and the release zip.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 11 — Repository hygiene
+
+**Prompt (exact):**
+> БЛЯ ВООБЩЕ УБЕРИ ЕГО БЛЯ С ПАПКИ ЭТОЙ НУЖНО ОТЛЬНАЯ ПАПКА НА РЧБОМЕ СТОЛЕ ТУДА ПЕРЕКИНЬ И НИЧЕГО НЕ ТРОГАЙ СВЗЯАННОЕ С ГИТХАБОМ БРО ПЖ УБЕРИ ЭТО НЕЛЬЗЯ ТРОГАТЬ ИНТРЕНЕТ АЬКИНГ ЭТО ДВА РАЗНЫЕ ПРОЕКТА
+
+**Response:** Committed the site's pending files to its own local repository (no remote), moved the
+folder out of the Internet Banking project, removed the only trace there (a local `.git/info/exclude`
+line, never published), verified Internet Banking has no changes (`git status` empty, same last
+commit), and sent a zip with the full history to download to the desktop (the computer was not
+connected to the session).
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 12 — Entry portal, outlined name, light trail (iteration 7)
+
+**Prompt (exact):**
+> [two images: violet light trail with butterflies; violet nebula with stars] [screen recording of a site that flies through a portal] хочу чтобы такое же Interests Languages … Beyond the classroom … было примерно языки софт скиллы добавь еще гулять лблб шаги наматывает ходить на примеьеры филтмов обожаю посещаь рестики Plans ну просто не ланы анпиши в будущем  еще линкедн добавим https://www.linkedin.com/feed/   вместо этой сферы хочу мое имя посередине обводку с которой можно взимадйетсвоать и чтобы везде бабочки летали пжпжпж на блендере че то сдалай и вот пеерд водом на сайт такая анимация была но  в стиле моего сайта  вот вторая фотка примерный откуда долен быть переход как на видео при выборе языка сайта но должен сохрнаится мимнимлизм запомни и делай пока не будет идеально как я хочу
+
+**Response:** Extracted frames from the recording (portal fly-through). Built: entry page at `/` with a
+nebula and language choice; portal transition on language choice; outlined name lit by the pointer
+instead of the sphere; light trail with butterflies flying along it; butterflies across the whole
+page; interests as a simple list (8 items, two to confirm: languages, soft skills); "Plans" →
+"Future". Blender is not installed, so everything is SVG/CSS. LinkedIn not added: the feed URL is not a
+profile — waiting for `linkedin.com/in/…`. Applied the agentic review (12 accepted, 1 corrected, 1
+rejected). Fixed D-10 and D-11 found on screenshots. 50 unit + 29 e2e tests green.
 
 **My evaluation:** _fill in._
 

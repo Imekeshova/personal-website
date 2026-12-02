@@ -5,6 +5,7 @@
 ```
 /                      → 302 redirect to /kk/, /ru/ or /en/ (Accept-Language, default kk)
 ├── /kk/   /ru/   /en/           Home (one page, 7 sections)
+│     ("/" is the entry page: choose a language → portal transition)
 │     ├── #about                  01 About me (hero)
 │     ├── #education              02 Education
 │     ├── #subjects               03 Courses
@@ -290,3 +291,25 @@ its layout was deliberately **not** adopted, because the brief fails both author
 Language switcher: now a small fixed capsule in the top-right corner (no bar), transparent at the top
 and glass after scrolling. Before, it sat only at the top of the page, so switching language from a
 section was impossible (and an old `#hash` sent the visitor to the wrong place — D-08).
+
+## 11. Iteration 7 — entry portal, outlined name, light trail (author feedback + review)
+
+Author feedback: "instead of the sphere — my name in the middle as an outline you can interact with;
+butterflies everywhere; before entering the site an animation like in the video (flying through into
+the world), with a nebula like the second picture, when choosing the language — but stay minimal;
+interests like a simple list; Plans → 'In the future'; add LinkedIn".
+
+| Change | Implementation |
+|---|---|
+| Entry page `/` | Replaces the automatic redirect. Nebula band with stars (from the author's picture), the outlined name, three glass buttons *Қазақша / Русский / English* with the hint in each language; the browser language is suggested. Works without JavaScript (plain links). |
+| Portal transition | On a language choice (entry page or corner switcher): a dark violet nebula opens from the centre while the page zooms forward (0.72 s), then the new page starts from the same frame and the nebula expands past the camera while the content settles (1.2 s). Pure CSS keyframes + a `sessionStorage` flag; disabled with reduced motion; undone on back/forward cache restore. |
+| Outlined interactive name | Two layers per line: outline (`-webkit-text-stroke` painted under a dark fill, `paint-order: stroke fill`, which hides the variable font's overlapping contours — defect D-10) and a gradient fill revealed by a radial mask that follows the pointer with easing; on touch screens and when idle the light wanders along the name by itself. The fill layer is `aria-hidden`, so the name is read once. |
+| Light trail + butterflies | One SVG: three crescent strands with a soft glow (drawn in on load), twinkling sparks, five butterflies flying *along* the strands with SMIL `animateMotion` (scales with the SVG, no JS). Paused with reduced motion. |
+| Butterflies everywhere | Six butterflies cross the whole sky on long paths, behind the content at low opacity (the author asked for "everywhere"; earlier gutter-only rule dropped by her decision). |
+| Interests | Simple two-column list "title + one line", eight items from the author's own words. |
+| Future | Section and navigation label renamed (ru *В будущем*, kk *Болашақта*, en *Future*). |
+| Links | Contact links come from `content/*.json` (`contact.links`). LinkedIn waits for the author's profile URL — `linkedin.com/feed/` is the viewer's own feed, not a profile. |
+
+Defects found while building this iteration: **D-10** inner contour lines visible in the outlined
+variable font; **D-11** glow of the name clipped into a rectangle (mask box too small) — both fixed and
+checked on screenshots at 1440 px and 390 px.

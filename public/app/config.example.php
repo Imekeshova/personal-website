@@ -15,6 +15,7 @@ return [
         'pass' => 'DB_PASSWORD',
     ],
 
-    // Random secret used to hash IP addresses (e.g. output of: php -r "echo bin2hex(random_bytes(16));")
+    // Random secret (≥ 16 chars) used to hash IP addresses, e.g. output of: php -r "echo bin2hex(random_bytes(16));"
+    // The form refuses to store messages while this is still the placeholder (R-8).
     'ip_salt' => 'CHANGE_ME_TO_A_RANDOM_STRING',
 ];

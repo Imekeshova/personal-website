@@ -16,7 +16,7 @@ $homePath = page_path($lang, 'home');
 <?php if (!$indexable): ?>
   <meta name="robots" content="noindex">
 <?php else: ?>
-  <link rel="canonical" href="<?= e($base . page_path($lang, $page)) ?>">
+  <link rel="canonical" href="<?= e($base . ($page === 'gate' ? '/' : page_path($lang, $page))) ?>">
 <?php foreach (SUPPORTED_LANGS as $alt): ?>
   <link rel="alternate" hreflang="<?= e($alt) ?>" href="<?= e($base . page_path($alt, $page)) ?>">
 <?php endforeach; ?>
@@ -39,18 +39,24 @@ $homePath = page_path($lang, 'home');
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (q === 'light' || q === 'dark') { t = q; try { localStorage.setItem('theme', q); } catch (e) {} }
       if (t === 'light' || t === 'dark') { d.setAttribute('data-theme', t); }
+      // Arrival through the portal (set by the gate or a language switch) replaces the opening animation.
+      var arrive = false, seen = false, calm = false;
+      try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      try { arrive = sessionStorage.getItem('arrive') === '1'; sessionStorage.removeItem('arrive'); } catch (e) {}
+      if (arrive && !calm) { d.classList.add('arrive'); }
 <?php if ($page === 'home'): ?>
       // Opening animation: once per visit, never with "reduce motion".
-      var seen = false, calm = false;
       try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
-      try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-      if (!seen && !calm) { d.classList.add('intro'); }
+      if (!seen && !calm && !arrive) { d.classList.add('intro'); }
 <?php endif; ?>
+      // R-10: if main.js never runs, drop the .js styles so the navigation stays reachable.
+      setTimeout(function () { if (!d.classList.contains('js-ready')) { d.classList.remove('js'); } }, 3000);
     })();
   </script>
   <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
 </head>
 <body class="page-<?= e($page) ?>">
+  <div class="warp" aria-hidden="true"><span class="warp-nebula"></span><span class="warp-core"></span></div>
   <a class="skip-link" href="#main"><?= e($c['ui']['skip']) ?></a>
 
 <?php if ($page === 'home'): ?>
@@ -73,7 +79,7 @@ $homePath = page_path($lang, 'home');
 <?php endfor; ?>
     </div>
     <div class="vignette"></div>
-<?php for ($i = 1; $i <= 3; $i++): ?>
+<?php for ($i = 1; $i <= 6; $i++): ?>
     <div class="fly fly-<?= $i ?>">
       <svg class="bf" viewBox="0 0 120 100" focusable="false">
         <g class="wing wing-l">
@@ -100,6 +106,7 @@ $homePath = page_path($lang, 'home');
   </div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
+<?php if ($page !== 'gate'): ?>
   <header class="site-header" id="top">
     <div class="container header-inner">
       <div class="header-tools">
@@ -140,11 +147,13 @@ $homePath = page_path($lang, 'home');
     <span class="visually-hidden"><?= e($c['ui']['menu']) ?></span>
     <span class="burger" aria-hidden="true"><span></span><span></span></span>
   </button>
+<?php endif; ?>
 
   <main id="main" tabindex="-1">
 <?= $body ?>
   </main>
 
+<?php if ($page !== 'gate'): ?>
   <footer class="site-footer">
     <div class="container footer-rule" aria-hidden="true"></div>
     <div class="container footer-inner">
@@ -158,5 +167,6 @@ $homePath = page_path($lang, 'home');
       </ul>
     </div>
   </footer>
+<?php endif; ?>
 </body>
 </html>

@@ -32,14 +32,17 @@ function render_page(string $page, string $lang, int $status = 200): void
 
     $vars = ['c' => $c, 'lang' => $lang, 'page' => $page];
 
+    if ($page === 'gate') {
+        $vars['all'] = array_combine(SUPPORTED_LANGS, array_map('load_content', SUPPORTED_LANGS));
+    }
     if ($page === 'home') {
         $vars['flash'] = take_contact_flash();
         $vars['csrf']  = csrf_token();
-        $_SESSION['form_rendered_at'] = time();
+        $_SESSION['form_rendered_at'] ??= time(); // R-1: a re-rendered form must not restart the 3 s trap
     }
 
     [$title, $description] = match ($page) {
-        'home'    => [$c['meta']['title'], $c['meta']['description']],
+        'home', 'gate' => [$c['meta']['title'], $c['meta']['description']],
         'privacy' => [$c['privacy']['meta_title'], $c['privacy']['meta_description']],
         default   => [$c['notfound']['meta_title'], $c['notfound']['text']],
     };
