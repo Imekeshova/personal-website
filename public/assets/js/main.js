@@ -205,7 +205,16 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---------- Sparkle cursor ---------- */
+  /* ---------- Header: transparent at the top, frosted after scrolling ---------- */
+  function initHeader() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    function update() { header.classList.toggle('is-scrolled', window.scrollY > 24); }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  /* ---------- Sparkle cursor + soft glow that follows the mouse ---------- */
   function initSparkles() {
     if (reduceMotion) return;
     var layer = document.createElement('div');
@@ -213,44 +222,61 @@
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
 
-    var MAX = 5;
+    var glow = document.querySelector('.cursor-glow');
+    var MAX = 14;
     var alive = 0;
-    var last = { x: 0, y: 0, t: 0 };
+    var last = { x: -100, y: -100, t: 0 };
+    var target = null, frame = 0;
 
     function spawn(x, y, big) {
       if (alive >= MAX && !big) return;
       var s = document.createElement('span');
-      var size = big ? 9 : 3 + Math.random() * 3;
+      var dot = !big && Math.random() < 0.35;          // mix of stars and tiny round glints
+      var size = big ? 12 : (dot ? 2.5 + Math.random() * 2 : 5 + Math.random() * 5);
       var angle = Math.random() * Math.PI * 2;
-      var dist = big ? 0 : 8 + Math.random() * 14;
-      s.className = 'sparkle' + (big ? ' is-big' : '');
+      var dist = big ? 0 : 10 + Math.random() * 22;
+      s.className = 'sparkle' + (big ? ' is-big' : '') + (dot ? ' is-dot' : '');
       s.style.setProperty('--size', size.toFixed(1) + 'px');
       s.style.setProperty('--x', x + 'px');
       s.style.setProperty('--y', y + 'px');
       s.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
-      s.style.setProperty('--dy', (Math.sin(angle) * dist + 6).toFixed(1) + 'px');
-      s.style.setProperty('--life', (big ? 520 : 350 + Math.random() * 150).toFixed(0) + 'ms');
+      s.style.setProperty('--dy', (Math.sin(angle) * dist + 14).toFixed(1) + 'px');
+      s.style.setProperty('--life', (big ? 650 : 600 + Math.random() * 400).toFixed(0) + 'ms');
       alive++;
       s.addEventListener('animationend', function () { s.remove(); alive--; });
       layer.appendChild(s);
     }
 
+    function moveGlow() {
+      frame = 0;
+      if (glow && target) glow.style.transform = 'translate(' + target.x + 'px,' + target.y + 'px)';
+    }
+
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
+      target = { x: e.clientX, y: e.clientY };
+      if (glow) { glow.classList.add('is-on'); if (!frame) frame = requestAnimationFrame(moveGlow); }
       var now = performance.now();
       var dx = e.clientX - last.x, dy = e.clientY - last.y;
-      if (now - last.t < 40 || dx * dx + dy * dy < 196) return; // moved at least 14px
+      if (now - last.t < 28 || dx * dx + dy * dy < 100) return; // moved at least 10px
       last = { x: e.clientX, y: e.clientY, t: now };
       spawn(e.clientX, e.clientY, false);
+      if (Math.random() < 0.4) spawn(e.clientX + (Math.random() - 0.5) * 12, e.clientY + (Math.random() - 0.5) * 12, false);
     }, { passive: true });
 
+    document.addEventListener('mouseleave', function () { if (glow) glow.classList.remove('is-on'); });
+
     window.addEventListener('pointerdown', function (e) {
-      spawn(e.clientX, e.clientY, e.pointerType === 'mouse');
+      spawn(e.clientX, e.clientY, true);
+      if (e.pointerType !== 'mouse') {
+        for (var i = 0; i < 3; i++) spawn(e.clientX, e.clientY, false);
+      }
     }, { passive: true });
   }
 
   function init() {
     initTheme();
+    initHeader();
     initMenu();
     initLangLinks();
     initActiveNav();

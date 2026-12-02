@@ -40,6 +40,40 @@ $homePath = page_path($lang, 'home');
 <body class="page-<?= e($page) ?>">
   <a class="skip-link" href="#main"><?= e($c['ui']['skip']) ?></a>
 
+  <!-- One continuous night sky behind the whole page: drifting colour glows, stars, butterflies -->
+  <div class="sky" aria-hidden="true">
+    <div class="glow glow-violet"></div>
+    <div class="glow glow-blue"></div>
+    <div class="glow glow-lilac"></div>
+    <div class="stars"></div>
+    <div class="stars stars-far"></div>
+<?php for ($i = 1; $i <= 4; $i++): ?>
+    <div class="fly fly-<?= $i ?>">
+      <svg class="bf" viewBox="0 0 120 100" focusable="false">
+        <g class="wing wing-l">
+          <path d="M58 46 C48 18 22 4 10 14 C0 24 10 44 30 50 C40 53 50 51 58 48 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1"/>
+          <path d="M58 52 C42 54 24 62 22 76 C21 88 36 90 46 78 C52 70 56 62 58 54 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>
+        </g>
+        <g class="wing wing-r">
+          <path d="M62 46 C72 18 98 4 110 14 C120 24 110 44 90 50 C80 53 70 51 62 48 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1"/>
+          <path d="M62 52 C78 54 96 62 98 76 C99 88 84 90 74 78 C68 70 64 62 62 54 Z" fill="url(#bf-wing)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>
+        </g>
+        <ellipse cx="60" cy="52" rx="2.4" ry="13" fill="#FFFFFF"/>
+      </svg>
+    </div>
+<?php endfor; ?>
+    <svg class="defs" width="0" height="0" focusable="false">
+      <defs>
+        <linearGradient id="bf-wing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
+          <stop offset="45%" stop-color="#C9B8FF" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#7B5CFF" stop-opacity=".45"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="<?= e($homePath) ?>#about">

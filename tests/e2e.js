@@ -154,7 +154,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
       await page.goto(`${BASE}/${l}/`);
       const edu = await page.textContent('#education');
       assert(edu.includes(uni) && edu.includes('2024'), l + ' education');
-      const courses = await page.$$('#subjects .card');
+      const courses = await page.$$('#subjects .course');
       assert(courses.length >= 4, l + ' courses ' + courses.length);
       out.push(`${l}: ${courses.length} courses`);
       await ctx.close();
@@ -217,7 +217,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     await page.goto(BASE + '/ru/');
     for (const id of ['football', 'f1', 'music', 'films']) assert(await page.isVisible('#panel-' + id), id + ' hidden');
     assert(await page.isVisible('.site-nav a[href$="#contact"]'), 'nav hidden without JS');
-    assert(await page.isVisible('#subjects .card'), 'content hidden without JS');
+    assert(await page.isVisible('#subjects .course'), 'content hidden without JS');
     await ctx.close();
     return '4/4 panels + nav visible with JS disabled (390 px)';
   });
@@ -357,9 +357,9 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
     await p2.goto(BASE + '/en/');
     await p2.mouse.move(100, 100); await p2.mouse.move(500, 400, { steps: 12 });
     const n = await p2.$$eval('.sparkle', (s) => s.length);
-    assert(n > 0 && n <= 5, 'sparkles with motion: ' + n);
+    assert(n > 0 && n <= 16, 'sparkles with motion: ' + n); // cap 14 trail + click bursts
     await ctx.close(); await ctx2.close();
-    return `reduce: 0 sparkles; normal: ${n} (max 5)`;
+    return `reduce: 0 sparkles; normal: ${n} (cap 14)`;
   });
 
   await test('T-21', 'Unknown URL → HTTP 404 with translated page and link home', 'AC-18, FR-13', async () => {
