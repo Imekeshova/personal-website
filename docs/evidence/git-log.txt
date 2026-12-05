@@ -1,5 +1,13 @@
 Git history of personal-website (exported 2026-12-05 from the local repository; tags: v0.1 )
 
+bd5aabc  2026-12-05 13:47  Report: describe source package contents
+
+ docs/report/01_Report.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+354aefd  2026-12-05 13:47  Export git history for the source package
+
+ docs/evidence/git-log.txt | 286 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 286 insertions(+)
 065abc9  2026-12-05 13:46  Content edits, report builder (Practice #12 format), AI evidence extraction, final screenshots
 
  docs/01-requirements.md                                         |  12 +-
