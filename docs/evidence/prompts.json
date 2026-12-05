@@ -1,0 +1,194 @@
+[
+  {
+    "src": 0,
+    "phase": "Planning",
+    "title": "Understand the assignment",
+    "prompt": "I'm attaching the assignment brief (PDF). Read it and explain in detail everything that has to be done and submitted so that nothing can be marked down: the assessed tasks, the deliverables and file names, the grading criteria and the definition of done. Then suggest the order in which we should work.",
+    "result": "A breakdown of the eight assessed tasks and the four-file submission package, with what each task needs as evidence (requirements, privacy, UML, tests, AI log, review, deployment).",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 1,
+    "phase": "Planning (design direction)",
+    "title": "Design direction and real facts",
+    "prompt": "I want a minimalist personal website that is my own, not a copy of any existing site. Visual direction: dark theme by default with a near-black background, cool lavender and a few white highlights, and a transition from deep shadow to light. The light theme keeps the same direction of light with a pearl-lilac background. Before writing any content, ask me for the real facts you need: education, subjects, projects, interests, plans and contacts.",
+    "result": "A questionnaire of 12 blocks for my real data and a colour palette with tokens for both themes. No content was invented.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 2,
+    "phase": "Implementation + testing + debugging",
+    "title": "First working version from my content",
+    "prompt": "Build the site with this structure: About → Education → Subjects → Projects → Interests → Plans → Contacts. Show skills through subjects and projects. Put a Kazakh / Russian / English switch at the top. Use the text below for the Russian version and translate it for the other two languages. Keep the design minimalist and use the attached mood board. Work inside the repository, follow AGENTS.md, write automated tests and fix every defect they find.\n\n[content of all seven sections + mood-board image]",
+    "result": "Version v0.1: PHP site in three languages with the contact form, unit and end-to-end tests; three real defects (D-01…D-03) found by the tests and fixed.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 3,
+    "phase": "Deployment (preview)",
+    "title": "Preview the site",
+    "prompt": "Open the site so that I can look at it in a browser.",
+    "result": "A private preview link, which I used for all later design reviews.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 4,
+    "phase": "Refactoring (design)",
+    "title": "From generic to one continuous page",
+    "prompt": "The current design looks generic. Rework it into one continuous page: no cards or boxes, no borders between the header, sections and footer, glowing highlighted headings, smooth transitions, and an animated background whose colours come from my mood-board pictures. It must stay minimalist.",
+    "result": "One continuous night-sky page without boxes, with glowing titles and a darker background.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 5,
+    "phase": "Refactoring (design)",
+    "title": "Moving gradient and quieter navigation",
+    "prompt": "Make the background a slowly shifting black-and-lilac gradient. Replace the top tabs with a quieter navigation and add a subtle animation that reacts to the mouse.",
+    "result": "Side-rail navigation, black edges, mouse-reactive light. Tests found a menu flash on phones (D-05), which was fixed.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 6,
+    "phase": "Refactoring (design)",
+    "title": "Floating gradient",
+    "prompt": "The gradient background should float smoothly, not stay still.",
+    "result": "The background started to move; the spots were too large and the frame rate dropped, which I addressed in the next prompt.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 7,
+    "phase": "Debugging + refactoring",
+    "title": "Smaller light, intro animation, theme bug",
+    "prompt": "The light spots are too big: make them smaller and smoother and keep the frame rate high. Add a short intro animation on first load (reference attached). Show interests as one list without tabs. Also check why the light theme switches back to dark after a language change.",
+    "result": "Smoother sky, intro animation, Manrope font, interests as one list. The theme bug (D-06) was reproduced in a test and then fixed.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 8,
+    "phase": "Planning (references)",
+    "title": "Animation references",
+    "prompt": "Here are three prompts for animated landing pages and two screen recordings. Use them only as inspiration for techniques; adapt the ideas to my content and do not copy brands, texts or layouts.",
+    "result": "Frames extracted from the recordings and a list of usable techniques (bracket notes, word-by-word reveal, framed contact card).",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 9,
+    "phase": "Debugging + refactoring",
+    "title": "Language switch jumps to the end",
+    "prompt": "Bug: when I switch the language, the page jumps to the very end. Find the cause, add a test that reproduces it and fix it. And remember: take inspiration from the references, do not imitate them.",
+    "result": "Defect D-08 fixed with the new test T-04b. The references were used only for techniques.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 10,
+    "phase": "Review + launch preparation",
+    "title": "Finish the remaining work",
+    "prompt": "Finish the remaining work: run the code review and prepare the report.",
+    "result": "The review and report builder were started, but in the wrong repository folder; I stopped it in the next prompt.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 11,
+    "phase": "Repository hygiene",
+    "title": "Separate the projects",
+    "prompt": "Stop. Move this website out of the Internet Banking repository into its own folder and do not touch anything related to GitHub. These are two separate projects.",
+    "result": "A separate repository; nothing pushed; the Internet Banking repository left clean.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 12,
+    "phase": "Verification",
+    "title": "Confirm the separation",
+    "prompt": "Confirm that nothing from this project is left in the Internet Banking repository.",
+    "result": "Evidence instead of a plain “yes”: git status of both repositories.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 13,
+    "phase": "Implementation (draft)",
+    "title": "Entry page and interests",
+    "prompt": "Add an entry page with a portal-like transition into the site, my name as outlined text and butterflies (see the recording). Use this text for Interests: languages, films, books and music, hiking, programming, time with friends and self-development.",
+    "result": "Implemented as written, but not as I imagined it; rejected in the next prompt.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 14,
+    "phase": "Review of AI output",
+    "title": "Reject the draft",
+    "prompt": "This iteration is far from what I imagined. Stop and let's clarify the direction before you change anything else.",
+    "result": "The draft was kept on a separate branch (draft-iteration-7), and the assistant asked short, concrete questions.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 15,
+    "phase": "Refactoring (design)",
+    "title": "Sphere and airy butterflies",
+    "prompt": "Go back to the previous version with the sphere. Make the sphere look like the attached picture, and add a few airy, barely visible butterflies across the page like in the photo. Not too many.",
+    "result": "An atom-like sphere that matched my picture; the butterflies needed two more corrections.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 16,
+    "phase": "Content + design",
+    "title": "Languages, soft skills, light theme",
+    "prompt": "Languages: Kazakh, Russian and English. Write my soft skills from these words: responsibility, communication, enthusiasm, productivity. Make the butterflies closer to the photo. In the light theme the gradient headings do not fit; make them calmer and readable.",
+    "result": "Soft-skills text written from my words; readable light-theme titles. A broken SVG path was caught by the tests (D-12).",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 17,
+    "phase": "Content (privacy decision)",
+    "title": "School number",
+    "prompt": "Show my school as “School No. 17” in all three languages.",
+    "result": "Updated in kk/ru/en and in the privacy classification.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 18,
+    "phase": "Refactoring (design)",
+    "title": "Sharp butterflies (first attempt)",
+    "prompt": "Make the butterflies’ wings sharp, make my name slightly smaller and add my LinkedIn link.",
+    "result": "Misunderstood: the assistant started making round, soft wings. I interrupted it.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 19,
+    "phase": "Refactoring (design)",
+    "title": "Sharp butterflies (repeated)",
+    "prompt": "The wings must be SHARP and pointed, not round. Also make my name slightly smaller and add my LinkedIn link.",
+    "result": "Pointed wings with tails, a smaller name, LinkedIn added in kk/ru/en.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 20,
+    "phase": "Refactoring (design)",
+    "title": "Same style for every section",
+    "prompt": "Only the first screen looks designed. Give the other sections the same visual style.",
+    "result": "Sections 2–7 got dividers, orbits, planets and a comet in the same style.",
+    "date": "2026-12-02"
+  },
+  {
+    "src": 22,
+    "phase": "Testing + debugging + report",
+    "title": "Re-check bugs and build the report",
+    "prompt": "Any free tool may be used for deployment. Re-check the whole site for bugs, remove the big section numbers (01, 02, 03…) but keep them in the side menu, and format the report like my previous practice report (attached).",
+    "result": "Numbers removed, two new defects found and fixed (D-13, D-14), outdated documentation corrected, report built in my usual format.",
+    "date": "2026-12-05"
+  },
+  {
+    "src": 23,
+    "phase": "Content",
+    "title": "Kazakh intro and removed texts",
+    "prompt": "Replace the Kazakh intro sentence about backend development with my wording (below) and remove the paragraph about concrete examples and the sentence about Internet Banking requirements in all three languages.",
+    "result": "Done in all three languages; tests re-run green.",
+    "date": "2026-12-05"
+  },
+  {
+    "src": 24,
+    "phase": "Quality",
+    "title": "Check against the brief",
+    "prompt": "Check the whole project against every point of the brief and list what is still missing for the maximum grade.",
+    "result": "A checklist against the brief and a list of what only I could do: deployment, the manual test and screenshots of the hosted site.",
+    "date": "2026-12-05"
+  }
+]

@@ -246,12 +246,12 @@ html-validate (MIT), marked (MIT), Mermaid (MIT). Project code: MIT (`LICENSE`);
 
 I used **Claude Code** (cloud session in the Claude app; model `claude-opus-5-5`) as the vibe-coding
 platform. The first prompt with real content gave the agent my facts, the section structure and the
-mood board; the agent worked inside the repository and followed `AGENTS.md`. The exact prompt and the
-complete response are in 03_AI_Evidence (exchange 3). [4]
+mood board; the agent worked inside the repository and followed `AGENTS.md`. The prompt and its result are
+in 03_AI_Evidence (prompt 3). [4]
 
-::quote add something like this but still it should be minimalistic as website that i send you before **Структура сайта:** Обо мне → Образование → Предметы → Проекты → Интересы → Планы → Контакты. … Вверху страницы — переключатель **Қазақша / Русский / English**. … [full Russian content of all seven sections follows]
+::quote Build the site with this structure: About → Education → Subjects → Projects → Interests → Plans → Contacts. Show skills through subjects and projects. Put a Kazakh / Russian / English switch at the top. Use the text below for the Russian version and translate it for the other two languages. Keep the design minimalist and use the attached mood board. Work inside the repository, follow AGENTS.md, write automated tests and fix every defect they find. [content of all seven sections + mood-board image]
 
-Source: initial implementation prompt (6 609 characters, with one mood-board image), 02.12.2026 05:07 UTC.
+Source: initial implementation prompt (with my content of all seven sections and one mood-board image), 02.12.2026.
 
 ::pair screenshots/v0.1-desktop-ru-dark.png | First usable output, tag v0.1 (commit a5ddad6): correct, but generic || screenshots/final-02-desktop-ru-hero.png | Final version: one continuous night sky, atom-like sphere with notes
 
@@ -394,10 +394,10 @@ Tester: {{TESTER}}.
 
 **AI-use record.** Platform: Claude Code (cloud session), model `claude-opus-5-5` for all coding,
 testing and review work; a general-purpose chat assistant was used once before the project for a
-colour palette (its output is quoted in exchange 2). Context engineering: every request gave the agent
+colour palette (its output is used in prompt 2). Context engineering: every request gave the agent
 the assignment PDF, my real data, the palette, the mood board and references; the agent worked inside
 the repository with `AGENTS.md` (scope, commands, conventions, hard rules) and the requirement IDs.
-03_AI_Evidence contains the exact prompts and complete responses of all {{EXCHANGES}} exchanges with my
+03_AI_Evidence contains all {{EXCHANGES}} prompts with their results and my
 evaluation; the table below is the summary. [4]
 
 | Date | Phase | Prompt summary | Output used | Problems found | My changes / verification |

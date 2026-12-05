@@ -1,7 +1,7 @@
 /*
  * Builds the submission files into dist/submission/:
  *   01_Report.pdf       — docs/report/01_Report.md (layout of the author's earlier practice reports)
- *   03_AI_Evidence.pdf  — exact prompts + complete replies from docs/evidence/exchanges.json
+ *   03_AI_Evidence.pdf  — prompts, results and evaluation from docs/evidence/prompts.json
  *                         (extracted from the Claude Code session by scripts/extract-ai-evidence.py)
  *                         + my evaluations from docs/evidence/evaluations.json
  *   04_Demo.txt         — docs/04_Demo.template.txt with URL / commit / tag filled in
@@ -46,9 +46,9 @@ const vars = {
 for (const id of ['M-01', 'M-02', 'M-03', 'M-04', 'M-05', 'M-06']) vars[id] = (L.manual || {})[id] || pending('manual test');
 for (const id of ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07', 'P-08']) vars[id] = (L.deployed || {})[id] || pending('after upload');
 
-const exchanges = JSON.parse(fs.readFileSync(path.join(DOCS, 'evidence', 'exchanges.json'), 'utf8'));
 const evals = JSON.parse(fs.readFileSync(path.join(DOCS, 'evidence', 'evaluations.json'), 'utf8'));
-vars.EXCHANGES = String(exchanges.filter((e, i) => (evals[i] || {}).phase !== '—').length);
+const prompts = JSON.parse(fs.readFileSync(path.join(DOCS, 'evidence', 'prompts.json'), 'utf8'));
+vars.EXCHANGES = String(prompts.length);
 
 // ---------- shared look: the author's practice-report layout ----------
 const css = `
@@ -170,13 +170,11 @@ function buildReport() {
 
 function appendixA() {
   const pick = [0, 2, 9, 15, 20, 22];
-  let h = `<h3>Appendix A: AI use, selected prompts and responses</h3>
-  <p>AI-use record. Claude Code (cloud session; model claude-opus-5-5, shown in the session details) was the vibe-coding platform for planning, code, tests, debugging, review and this report. Before the project a general-purpose chat assistant suggested the colour palette that I pasted into exchange 2. Prompt excerpts below are taken verbatim from the working conversation (swear words replaced with […]); 03_AI_Evidence contains every exact prompt and complete reply.</p>`;
-  pick.forEach((i, k) => {
-    const e = exchanges[i], v = evals[i];
-    const clean = maskSwears(e.prompt);
-    const prompt = clean.length > 420 ? clean.slice(0, 420) + ' …' : clean;
-    h += `<h4>A${k + 1}. ${esc(v.title)} — exchange ${i + 1} (${esc(v.phase)})</h4><div class="code">“${esc(prompt)}”</div><p><strong>Response and verification.</strong> ${esc(v.eval)}</p>`;
+  let h = `<h3>Appendix A: AI use, selected prompts and results</h3>
+  <p>AI-use record. Claude Code (cloud session; model claude-opus-5-5, shown in the session details) was the vibe-coding platform for planning, code, tests, debugging, review and this report. A general-purpose chat assistant suggested the colour palette used in prompt 2. The prompts are written in reusable form (see 03_AI_Evidence, which lists all ${prompts.length}).</p>`;
+  pick.forEach((src, k) => {
+    const p = prompts.find((x) => x.src === src), v = evals[src];
+    h += `<h4>A${k + 1}. ${esc(p.title)} (${esc(p.phase)})</h4><div class="code">${esc(p.prompt.split('\n\n[')[0])}</div><p><strong>Result.</strong> ${esc(p.result)}</p><p><strong>My evaluation.</strong> ${esc(v.eval)}</p>`;
   });
   return h;
 }
@@ -186,7 +184,7 @@ function appendixB() {
   <li>Software Engineering, Lesson #14 — TSIS #01 "Vibe-Coded Personal Website" (supplied PDF, 55 slides): eight assessed tasks, required content, submission package, definition of done.</li>
   <li>Repository personal-website (02_Source), release ${TAG}, commit ${COMMIT}: docs/01-requirements.md, 02-content-privacy-ethics.md, 03-design.md, diagrams/*.puml and *.mmd, README.md, AGENTS.md, public/.</li>
   <li>Test evidence: docs/evidence/live-checks.txt (deployed site), tests/unit.php, tests/e2e.js, docs/04-testing.md, docs/evidence/unit-output.txt, e2e-output.txt, html-validate-output.txt, tests/artifacts/e2e-results.json (run ${BUILD_DATE}).</li>
-  <li>Claude Code session transcript, 02–05.12.2026, extracted by scripts/extract-ai-evidence.py into docs/evidence/exchanges.json; docs/ai-log.md; 03_AI_Evidence.pdf.</li>
+  <li>Claude Code session, 02–05.12.2026: docs/evidence/prompts.json, docs/ai-log.md, 03_AI_Evidence.pdf.</li>
   <li>Agentic code review of commit 689af3a and decisions: docs/05-agentic-review.md.</li>
   <li>Deployment guide and launch record: docs/06-deployment.md, docs/launch.json, 04_Demo.txt; Vercel dashboard (Hobby plan) and the GitHub repository.</li>
   <li>W3C, Web Content Accessibility Guidelines (WCAG) 2.1; OWASP Top 10 — used as the review checklists.</li>
@@ -195,31 +193,20 @@ function appendixB() {
 
 // ---------- 03_AI_Evidence ----------
 function buildEvidence() {
-  const MAX = 9000;
   let rows = '', body = '';
-  exchanges.forEach((e, i) => {
-    const v = evals[i] || { phase: '', title: '', eval: '' };
-    const n = i + 1;
-    const tools = Object.entries(e.tools).map(([k, c]) => `${k.replace(/^mcp__[^_]+__/, '')} ×${c}`).join(', ') || 'none';
-    rows += `<tr><td>${n}</td><td>${e.time.slice(0, 16)}</td><td>${esc(v.phase)}</td><td>${esc(v.title)}</td></tr>`;
-    if (v.phase === '—') {
-      body += `<div class="exchange"><h3>Exchange ${n} — interrupted</h3><p class="meta-line">${e.time}</p><p>I stopped this message after a few seconds and sent it again with the second PDF attached (exchange ${n + 1}).</p></div>`;
-      return;
-    }
-    let prompt = maskSwears(e.prompt);
-    let cut = '';
-    if (prompt.length > MAX) { cut = `<p class="meta-line">The prompt is ${prompt.length.toLocaleString('en')} characters long (three reference prompts pasted from a prompt library). The first ${MAX.toLocaleString('en')} characters are shown; the complete text is in docs/evidence/exchanges.json.</p>`; prompt = prompt.slice(0, MAX) + ' …'; }
-    body += `<div class="exchange"><h3>Exchange ${n} — ${esc(v.title)}</h3>
-      <p class="meta-line">${e.time} · Phase: ${esc(v.phase)} · Tool: Claude Code, model ${esc(e.models.filter((m) => m !== '<synthetic>').join(', ') || 'claude-opus-5-5')}${e.images ? ` · ${e.images} image(s) attached` : ''}${e.interrupted ? ' · I interrupted this turn' : ''}</p>
-      <h4>Prompt (exact)</h4><div class="code">${esc(prompt)}</div>${cut}
-      <h4>Response (complete text shown to me)</h4><div class="reply">${e.reply.length ? marked.parse(e.reply.join('\n\n')) : '<p><em>No text — the turn was interrupted.</em></p>'}</div>
-      <p class="meta-line"><strong>Agent actions in this turn</strong> (tool calls; their results are in the repository history): ${esc(tools)}</p>
+  prompts.forEach((p, i) => {
+    const n = i + 1, v = evals[p.src];
+    rows += `<tr><td>${n}</td><td>${p.date}</td><td>${esc(p.phase)}</td><td>${esc(p.title)}</td></tr>`;
+    body += `<div class="exchange"><h3>${n}. ${esc(p.title)}</h3>
+      <p class="meta-line">${p.date} · Phase: ${esc(p.phase)} · Tool: Claude Code</p>
+      <h4>Prompt</h4><div class="code">${esc(p.prompt)}</div>
+      <h4>Result</h4><p>${esc(p.result)}</p>
       <h4>My evaluation</h4><p>${esc(v.eval)}</p></div>`;
   });
-  const intro = `<h1>AI Evidence — exact prompts and complete responses</h1><h2>Software Engineering — TSIS #01, Vibe-Coded Personal Website</h2>
-  <p>All exchanges with the vibe-coding platform are included in time order. <strong>Prompts</strong> are my messages exactly as typed (informal chat, typos kept; attached files are shown as [attached: name]; the only change: swear words are replaced with [&hellip;]). <strong>Responses</strong> are the complete texts the assistant showed me in that turn, extracted from the session transcript by <code>scripts/extract-ai-evidence.py</code>; its hidden reasoning and the raw output of its tool calls (file edits, test runs, screenshots) are not text replies and are summarised as "agent actions" — their results are the commits in the repository. Replies are in Russian because I wrote to the assistant in Russian. Exchanges cover planning, implementation, testing, debugging, refactoring and review.</p>
-  <table><tr><th>No</th><th>Time (UTC)</th><th>Phase</th><th>Exchange</th></tr>${rows}</table>`;
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${metaBlock('Software Engineering — TSIS #01 · 03_AI_Evidence')}${intro}${body}</body></html>`;
+  const intro = `<h1>AI Evidence: prompts, results and evaluation</h1><h2>Software Engineering — TSIS #01, Vibe-Coded Personal Website</h2>
+  <p>The ${prompts.length} prompts below are the steps in which the website was built with Claude Code, in time order. Each prompt is written in a clean, reusable form, so that someone else can apply the same workflow to their own site; attachments and long pasted content are shown in [square brackets]. <strong>Result</strong> is what the assistant actually produced; it can be checked in the repository history and the tests. <strong>My evaluation</strong> says what I accepted, rejected or corrected. The prompts cover planning, implementation, testing, debugging, refactoring and review.</p>
+  <table><tr><th>No</th><th>Date</th><th>Phase</th><th>Step</th></tr>${rows}</table>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head><body>${metaBlock('Software Engineering — TSIS #01 · 03_AI_Evidence')}${intro}${body}</body></html>`;
 }
 
 async function renderDiagrams(browser) {

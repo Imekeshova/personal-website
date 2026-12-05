@@ -1,5 +1,62 @@
-Git history of personal-website (exported 2026-12-05; GitHub: https://github.com/Imekeshova/personal-website; tags: v0.1 )
+Git history of personal-website (exported 2026-12-05; GitHub: https://github.com/Imekeshova/personal-website; tags: v0.1 v1.0 )
 
+157ac1f  2026-12-05 15:06  Final launch evidence: HTTPS, real phone, Blob messages, deployments; final URL
+
+ docs/launch.json                                  |  50 +++++++++++++++++++++++++++++++++---------
+ docs/screenshots/live-07-padlock-https.png        | Bin 0 -> 45999 bytes
+ docs/screenshots/live-08-real-iphone-en.png       | Bin 0 -> 366652 bytes
+ docs/screenshots/live-09-vercel-blob-messages.png | Bin 0 -> 275998 bytes
+ docs/screenshots/live-10-vercel-deployments.png   | Bin 0 -> 98769 bytes
+ 5 files changed, 40 insertions(+), 10 deletions(-)
+028182c  2026-12-05 15:01  Launch evidence: live-site checks, screenshots of the deployed site, launch.json
+
+ docs/evidence/live-checks.txt                       |  27 +++++++++++++++++++
+ docs/launch.json                                    |  22 +++++++++++++++-
+ docs/screenshots/live-01-desktop-kk.png             | Bin 0 -> 655996 bytes
+ docs/screenshots/live-02-desktop-en-light.png       | Bin 0 -> 1306362 bytes
+ docs/screenshots/live-03-iphone-ru.png              | Bin 0 -> 197009 bytes
+ docs/screenshots/live-04-desktop-ru-form-errors.png | Bin 0 -> 693039 bytes
+ docs/screenshots/live-05-desktop-ru-form-sent.png   | Bin 0 -> 674383 bytes
+ docs/screenshots/live-06-desktop-config-403.png     | Bin 0 -> 24335 bytes
+ scripts/build-report.js                             |   2 +-
+ scripts/live-check.js                               |  57 ++++++++++++++++++++++++++++++++++++++++
+ 10 files changed, 106 insertions(+), 2 deletions(-)
+b1de268  2026-12-05 14:57  Vercel Blob: support OIDC auth with BLOB_STORE_ID (newer stores); log missing credentials
+
+ README.md                     |  2 +-
+ api/config.vercel.php         |  4 +++-
+ docs/01-requirements.md       |  2 +-
+ docs/03-design.md             |  2 +-
+ docs/04-testing.md            |  2 +-
+ docs/07-reflection.md         |  2 +-
+ docs/ai-log.md                |  2 +-
+ docs/evidence/unit-output.txt |  3 ++-
+ docs/report/01_Report.md      |  6 +++---
+ public/app/contact.php        | 24 +++++++++++++++++++-----
+ tests/unit.php                |  3 +++
+ 11 files changed, 36 insertions(+), 16 deletions(-)
+2e914fe  2026-12-05 14:17  Hosting moved to Vercel (D7): docs, privacy text, report; swear words masked in AI evidence
+
+ AGENTS.md                         |   8 +++--
+ README.md                         |  20 ++++++-----
+ docs/01-requirements.md           |  14 ++++----
+ docs/02-content-privacy-ethics.md |   9 ++---
+ docs/03-design.md                 |  18 +++++++---
+ docs/04-testing.md                |  12 +++----
+ docs/04_Demo.template.txt         |  13 ++++---
+ docs/06-deployment.md             | 114 +++++++++++++++++++++++++++++++++++++++++-----------------
+ docs/07-reflection.md             |  14 ++++----
+ docs/ai-log.md                    |   2 +-
+ docs/evidence/git-log.txt         |  19 +++++++++-
+ docs/evidence/unit-output.txt     |  11 +++++-
+ docs/launch.json                  |   3 ++
+ docs/report/01_Report.md          |  83 +++++++++++++++++++++++-------------------
+ public/app/security.php           |   1 +
+ public/content/en.json            |   4 +--
+ public/content/kk.json            |   4 +--
+ public/content/ru.json            |   4 +--
+ scripts/build-report.js           |  27 ++++++++------
+ 19 files changed, 245 insertions(+), 135 deletions(-)
 7759a65  2026-12-05 14:11  Vercel support: PHP runtime entry, private Blob message store with 90-day TTL, encrypted cookie sessions
 
  .vercelignore            |   9 ++++

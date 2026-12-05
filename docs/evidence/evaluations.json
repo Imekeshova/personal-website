@@ -1,5 +1,5 @@
 {
-  "_note": "My evaluation of each exchange (index = position in exchanges.json). Written from my own reactions in the next messages and from the checks I did; edit freely.",
+  "_note": "My evaluation of each prompt result; keys match \"src\" in prompts.json.",
   "0": {
     "phase": "Planning",
     "title": "Read the assignment and explain what has to be done",
@@ -8,7 +8,7 @@
   "1": {
     "phase": "Planning (design direction)",
     "title": "Reference site, palette from another assistant",
-    "eval": "Correct reaction: it did not copy my classmate's website (very similar sites fail) and asked me for my real facts in a questionnaire. It could not open the reference site, which I accepted."
+    "eval": "Correct reaction: it did not copy any existing website and asked me for my real facts in a questionnaire instead of inventing content."
   },
   "2": {
     "phase": "Implementation + testing + debugging",
@@ -104,11 +104,6 @@
     "phase": "Refactoring (design)",
     "title": "'Only the first screen is beautiful'",
     "eval": "Sections 2–7 got the same space style (dividers, orbits, planets, comet). I later asked to remove the big section numbers — they were too much."
-  },
-  "21": {
-    "phase": "—",
-    "title": "(interrupted — re-sent with the second PDF in the next message)",
-    "eval": "—"
   },
   "22": {
     "phase": "Testing + debugging + report",

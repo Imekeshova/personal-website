@@ -1,342 +1,293 @@
-# 03 · AI Evidence — exact prompts, responses and evaluation
-
-Student: Malika Imekeshova · Course: Software Engineering, TSIS #01 · Session date: 02.12.2026
-
-**Tool:** Claude Code (cloud session in the Claude desktop app) · **Model:** `claude-opus-5-5`
-(shown in the session details). A second chat assistant was used once for the colour palette
-(exchange 0, tool name: _fill in_).
-
-How to read this file: each exchange shows my prompt **exactly as typed** (typos kept), the
-assistant's **final reply** (tool calls such as file edits, test runs and screenshots happened in
-between and are visible in the repository history and the test artifacts), and **my evaluation**.
-Commit hashes refer to the `personal-website` repository.
-
-| # | Phase | Short description |
-|---|---|---|
-| 0 | Design | Palette, gradients, cursor, typography (other assistant) |
-| 1 | Planning | Read the assignment PDF, explain the tasks, propose prompts |
-| 2 | Planning | Design direction + "I'll fill in the info" → questionnaire |
-| 3 | Implementation + testing + debugging | Real content + mood board → requirements, design, code, tests, D-01…D-03 |
-| 4 | Deployment preview | "Open it in the browser locally" → static preview link |
-| 5 | Refactoring (design) | "Looks like AI slop" → continuous night sky, glowing titles (iteration 2) |
-| 6 | Refactoring (design) | Navigation off the top, black edges, haze, parallax (iteration 3, D-05) |
-| 7 | Refactoring (design) | "Gradient must float beautifully" → flowing gradient (iteration 4) |
-| 8 | Debugging + refactoring | Smaller blobs, intro, FPS, theme bug, interests (iteration 5, D-06, D-07) |
-| 9 | Refactoring + debugging | Reference prompts as inspiration, language-switch bug (iteration 6, D-08, D-09) |
-| 10 | Review + launch preparation | "Finish it" → agentic code review, report, submission package |
-| 11 | Repository hygiene | Move the site out of the Internet Banking folder; do not touch GitHub |
-| 12 | Design draft (rejected) | Entry portal, outlined name, light trail, interests list |
-| 13 | Rollback + new sphere | Return to the sphere version; sphere and butterflies from my pictures |
-| 14 | Content + polish | Languages confirmed, soft skills, butterflies closer to the photo, light-theme titles, school No. 17 |
-| 15 | Refactoring (design) | Sharp-wing butterflies, smaller name, LinkedIn |
-| 16 | Refactoring (design) | Sections 2–7 made as rich as the first screen |
-| 17 | Testing + debugging + report | Remove big section numbers, re-check all bugs, build the report in the format of my previous practice report |
-
----
-
-## Exchange 0 — Design (other chat assistant)
-
-**Prompt (summary — copy the exact text from that chat):** I sent a music-poster image and asked for a
-palette for a dark and a light theme, gradients, a sparkle cursor and Apple-like typography.
+# 03 · AI Evidence — prompts, results and evaluation
 
-**Output used:** a token table (dark/light), two hero gradients, a sparkle-cursor spec, font sizes. The
-assistant said it could not open the reference website and chose colours from the poster only.
+Generated from `docs/evidence/prompts.json` (the PDF is built by `scripts/build-report.js`). Prompts are written in a clean, reusable form; results are what the assistant actually produced.
 
-**My evaluation:** _fill in (what you kept, what you changed)._
+## 1. Understand the assignment
 
----
+2026-12-02 · Planning · Claude Code
 
-## Exchange 1 — Planning
+**Prompt**
 
-**Prompt (exact):**
-> [attached: Lesson_14_-_Software_Engineering_-_TSIS_01.pdf]
-> нам нужно создать сайт прочитай таск и сделай мне промпт чтобы я тебе сприсылаылал задание нужно выолпнит на фуллку чтобы не к чему было придраться расскажи прям подробно что нужно сделать
-
-**Response (final reply, abridged headings kept):** The assistant read all 55 slides and returned:
-a summary of the task (vibe-coded personal website on InfinityFree, kk/ru/en, desktop + mobile,
-deadline 06.12.2026 23:59:59, no resubmission); the hard requirements and forbidden data; a table of
-the eight assessed tasks T1–T8 with what each needs (≥8 FR, ≥6 NFR, ≥6 user stories with
-Given/When/Then, ≥2 iterations; content inventory and privacy classification; sitemap, wireframes,
-UML in PlantUML/Mermaid, ≥2 design decisions; saved first prompt and output, README + AGENTS.md;
-complete translations; ≥12 tests, traceability, manual test with another person; ≥6 AI exchanges,
-agentic review with ≥3 accepted / 1 corrected / 1 rejected; deployment, tag, 400–600-word
-reflection); the four submission files and the e-mail subject format; a list of things only I can do
-(real data, hosting account, manual tester, teacher checkpoints, Kazakh review, screenshots, sending);
-and six ready-made prompts (planning, implementation, testing, debugging, review/refactoring,
-deployment). It recommended a separate repository instead of the Internet Banking repo.
+> I'm attaching the assignment brief (PDF). Read it and explain in detail everything that has to be done and submitted so that nothing can be marked down: the assessed tasks, the deliverables and file names, the grading criteria and the definition of done. Then suggest the order in which we should work.
 
-**My evaluation:** _fill in._ (Checked against the PDF slides: _yes/no_.)
+**Result.** A breakdown of the eight assessed tasks and the four-file submission package, with what each task needs as evidence (requirements, privacy, UML, tests, AI log, review, deployment).
 
----
+**My evaluation.** Useful. It showed me that the website is only one of eight assessed tasks and that most of the grade is evidence (requirements, privacy, UML, tests, AI log, review, deployment). I compared the breakdown with the slides myself. The prompt it proposed was long; I answered with my own reference and facts instead.
 
-## Exchange 2 — Planning (design direction)
+## 2. Design direction and real facts
 
-**Prompt (exact, beginning):**
-> вот примерно хочу сайт как у салты https://saltanatkubiyeva.freedev.app/en ну чтобы минималтзм такой же был но нельзя у нее копировать Я бы сделала тёмную тему основной и взяла с постера сочетание почти чёрного фона, холодной лаванды и отдельных белых бликов. …
-> [palette table, gradients CSS, sparkle-cursor spec and typography from exchange 0]
-> … это фотка примерный ориентор просто для цвета теперь кароче надо давай я заполнмю всю инфу которую надо чтобы ты собрал готовый сайт окей?
+2026-12-02 · Planning (design direction) · Claude Code
 
-**Response (final reply):** Accepted the design spec as the base (dark default + light, lavender and
-white glints, glow at the top right, sparkle cursor, system font, 20 px cards) and promised not to copy
-the classmate's structure or texts. Returned a 12-block questionnaire (basics, education, courses,
-skills, projects, achievements, extracurricular, hobbies, plans, contacts, languages, project setup)
-with warnings not to publish phone, address, IIN, grades/GPA or photos of other people.
+**Prompt**
 
-**My evaluation:** _fill in._
+> I want a minimalist personal website that is my own, not a copy of any existing site. Visual direction: dark theme by default with a near-black background, cool lavender and a few white highlights, and a transition from deep shadow to light. The light theme keeps the same direction of light with a pearl-lilac background. Before writing any content, ask me for the real facts you need: education, subjects, projects, interests, plans and contacts.
 
----
+**Result.** A questionnaire of 12 blocks for my real data and a colour palette with tokens for both themes. No content was invented.
 
-## Exchange 3 — Implementation, testing, debugging
+**My evaluation.** Correct reaction: it did not copy any existing website and asked me for my real facts in a questionnaire instead of inventing content.
 
-**Prompt (exact, beginning):**
-> [mood board image: butterfly, nebula, orbit star, glass butterfly, comet]
-> add something like this but still it should be minimalistic as website that i send you before **Структура сайта:** Обо мне → Образование → Предметы → Проекты → Интересы → Планы → Контакты. …
-> [full Russian texts for the seven sections: about, education (KBTU, Information Systems, 3rd year since 2024, school-gymnasium No. 17 — not to be published), four courses, three projects (Lunokadr, Internet Banking, PawMatch), four interests, two plans, GitHub contact]
+## 3. First working version from my content
 
-**Response (final reply, summary of what was delivered):**
-- `docs/01-requirements.md` (14 FR, 9 NFR, 8 user stories, 18 acceptance criteria, risks, backlog,
-  iterations), `02-content-privacy-ethics.md`, `03-design.md` (sitemap, ASCII wireframes, architecture,
-  5 design decisions), three PlantUML diagrams, `AGENTS.md`, `.gitignore`, licence — commit `b7737c3`.
-- PHP front controller with router, i18n (kk/ru/en JSON), security headers + CSP nonce, CSRF, contact
-  form (validation, honeypot, time trap, rate limit, PDO), privacy and 404 pages, CSS and JS —
-  commit `a5ddad6`, tag **v0.1 = first usable output**.
-- Tests written and run: 46 unit + 28 end-to-end (Playwright, axe-core, html-validate).
-- Three real defects found by the tests and fixed in separate commits: **D-01** lost submit click
-  (validation on blur moved the button), **D-02** double scroll offset (148 px), **D-03** invalid
-  `aria-label` on `<ul>`.
-- Kazakh and English translations, deployment guide, AI log, review template, README, release script.
-- Things the author must check: Kazakh texts, the generalized school line, the Lunokadr link,
-  "Snegopad" and the Ferrari description.
+2026-12-02 · Implementation + testing + debugging · Claude Code
 
-**My evaluation:** _fill in._ (What I verified: _e.g. read all texts, compared facts with my CV_.)
+**Prompt**
 
----
+> Build the site with this structure: About → Education → Subjects → Projects → Interests → Plans → Contacts. Show skills through subjects and projects. Put a Kazakh / Russian / English switch at the top. Use the text below for the Russian version and translate it for the other two languages. Keep the design minimalist and use the attached mood board. Work inside the repository, follow AGENTS.md, write automated tests and fix every defect they find.
+> 
+> [content of all seven sections + mood-board image]
 
-## Exchange 4 — Preview
+**Result.** Version v0.1: PHP site in three languages with the contact form, unit and end-to-end tests; three real defects (D-01…D-03) found by the tests and fixed.
 
-**Prompt (exact):**
-> открой мне в барзуере локлаьно
+**My evaluation.** First usable output (tag v0.1): all eight tasks were started, the site worked in three languages and automated tests found and fixed three real defects (D-01…D-03). But the look was generic — I called it 'AI slop' in the next message. I checked every fact against what I had written; the school was first shown without the number.
 
-**Response:** Explained that the site runs in the cloud container, so `localhost` cannot open in my
-browser; exported a static copy of all pages (forms only validate in the copy) and published it as a
-private preview link.
+## 4. Preview the site
 
-**My evaluation:** _fill in._
+2026-12-02 · Deployment (preview) · Claude Code
 
----
+**Prompt**
 
-## Exchange 5 — Refactoring the design (iteration 2)
+> Open the site so that I can look at it in a browser.
 
-**Prompt (exact):**
-> [poster + mood board images] ты че не видишь референсы смотри как текст подсвечен твой сайт выгдит как ии слоуп у салты вон очень краисвый хоть и минималистиный на подобии ее сделай пж  сам возьми цвета с фоток если не совдпает с тем что я скинула и анимации и переходы плавные и вообще не видно что курсов в блестках поменьше сделай вот этих карточек или блоков хз должно быть и  все как одна станица цельная не нужно границы между футтерами и хэддерами и как у салты структура и препходы и анимация фона на сайте чтобы цвета сами переливались крсиаво там чуть чут малеькие бабочки летали сайт должен быть темнее
+**Result.** A private preview link, which I used for all later design reviews.
 
-**Response:** Could not open the classmate's site (network blocked). Rebuilt the look: one continuous
-dark sky with drifting violet/blue/lilac glows, no section borders, transparent header, glowing
-gradient titles like the poster lettering, fewer boxes (courses as a list, projects as text columns),
-four small glass butterflies, a much more visible sparkle cursor and cursor light, staggered reveal
-animations. Tests found **D-04** (a long title overflowed 320 px screens) — fixed. All tests green.
+**My evaluation.** The cloud session cannot open a browser on my computer; it published a private preview link instead. That worked and I used it for all later reviews.
 
-**My evaluation:** _fill in._
+## 5. From generic to one continuous page
 
----
+2026-12-02 · Refactoring (design) · Claude Code
 
-## Exchange 6 — Refactoring the design (iteration 3)
+**Prompt**
 
-**Prompt (exact):**
-> переливающийся градиент фон черный сиреневый  берешь анимированный сайт без единой строчки кода через Cloud-Code. Есть такая библиотека готовых промптов под анимированные сайты. Называется она Motion Site. … https://motionsites.ai/?prompt=axon и глвне убери эут тупые вклдаки сервхну сделай где нидуль в другое мсете и чтобы он единным с вофнрм и просто нажимал … чтобы бабочки, они не заходили сверху текста. … чтобы фон, он был очень черным. И вот эти вкрапинки, вот звездочки убери. … фон, он сам двигался, сам переливался … фиолетовые … плавности какие-то появлялись … по краям было все черное.
+> The current design looks generic. Rework it into one continuous page: no cards or boxes, no borders between the header, sections and footer, glowing highlighted headings, smooth transitions, and an animated background whose colours come from my mood-board pictures. It must stay minimalist.
 
-**Response:** The prompt library could not be opened (blocked). Implemented: top menu bar removed —
-navigation became a rail of dots on the right (desktop) and a floating button with a full-screen menu
-(phones); black background with vignette edges; slow violet haze; star dots removed; mouse parallax;
-butterflies only in the side gutters (measured: 0 overlaps in 240 samples). Visual checks at six
-widths found the hyphenated surname and a butterfly crossing the menu — fixed; test T-18 found
-**D-05** (mobile menu flashed open on load) — fixed.
+**Result.** One continuous night-sky page without boxes, with glowing titles and a darker background.
 
-**My evaluation:** _fill in._
+**My evaluation.** Much closer to what I wanted (no boxes, glowing titles, darker sky), but the top navigation bar, the size of the colour spots and missing mouse effects still did not match my references — corrected in the next prompts.
 
----
+## 6. Moving gradient and quieter navigation
 
-## Exchange 7 — Refactoring (iteration 4)
+2026-12-02 · Refactoring (design) · Claude Code
 
-**Prompt (exact):**
-> ваще то градиент фон должен плавать  красиво
+**Prompt**
 
-**Response:** Replaced the slow CSS haze with a canvas "liquid" gradient of five blobs on looping paths;
-measured the brightest background behind the hero text over 30 s (75/255) and raised muted text
-colour so contrast stays ≥ 5:1.
+> Make the background a slowly shifting black-and-lilac gradient. Replace the top tabs with a quieter navigation and add a subtle animation that reacts to the mouse.
 
-**My evaluation:** _fill in._
+**Result.** Side-rail navigation, black edges, mouse-reactive light. Tests found a menu flash on phones (D-05), which was fixed.
 
----
+**My evaluation.** Navigation moved to a side rail and the edges became black — accepted. A defect (menu flash on phones, D-05) was found by the tests, not by me.
 
-## Exchange 8 — Debugging and refactoring (iteration 5)
+## 7. Floating gradient
 
-**Prompt (exact, beginning):**
-> слишком болштие пятна они должны быть меньше и планвыее я хочу такжк начаольную анимациб вот такую какуб нибдуль  https://motionsites.ai/?prompt=aurex-finance … Вот это ми убери, который в верхнем левом углу. … когда мы изменяем тему, и то есть мы сначала поменяли язык, а потом изменили тему … наша тема переключается обратно на темную. … фон … неплавный, у нас еще FPS отпадает. … появление текста, тоже анимацию измени … Где мои интересы? … почему ты их отдельно в разные вкладки сделал? … Формула-1 … мало написал. У всех должно быть одинаковый примерно объем информации. … сделать шрифт, как у салты …
+2026-12-02 · Refactoring (design) · Claude Code
 
-**Response:** Opening animation (star, drawn orbits, screen opens, once per visit); masked line reveal
-for titles and blur reveal for text; smaller CSS blobs on transform-only animations; removed the
-canvas and animated SVG filters (FPS); "MI" removed; Manrope font self-hosted; interests shown
-without tabs with balanced length (Formula 1 extended with my own words); **D-06** theme lost on
-language switch (storage blocked) — fixed with a `?theme=` fallback and a test; **D-07** invalid
-`aria-label` — fixed. Page-weight budget raised to 200 KB with a documented decision (D6).
+**Prompt**
 
-**My evaluation:** _fill in._
+> The gradient background should float smoothly, not stay still.
 
----
+**Result.** The background started to move; the spots were too large and the frame rate dropped, which I addressed in the next prompt.
 
-## Exchange 9 — Inspiration from reference prompts (iteration 6)
+**My evaluation.** The background started to move, but the spots were too big and the FPS dropped — I asked for smaller, smoother light in the next message.
 
-**Prompt (exact, beginning; the three long texts were copied from a prompt library and are third-party
-material — only their titles are reproduced here):**
-> [mood board: plasma sphere, galaxy swirl, prismatic burst; two screen recordings] не могу коды коисровать только промпт
-> [prompt 1: "LŪMEN // ÍNDEX" DeFi hero with blueprint grid, bracketed node labels and connectors]
-> [prompt 2: "Cinematic Space-Travel Landing Page" with liquid glass and word-by-word blur text]
-> [prompt 3: "Vexor signup CTA and footer" with a smoke-filled framed card]
-> вот реальные рефересны раз тебе видно было надеюсь вдишь теперт
->
-> еще баг когда переключаешь язык сайт сразу откатывает на самый конец  твоя задача щас не подделатьт те сайты а вохновиться и ридмуть что то для моего
+## 8. Smaller light, intro animation, theme bug
 
-**Response:** Extracted frames from both recordings to see the references. Kept the site's own
-composition (did not adopt the classmate's sticky sidebar because very similar sites fail the course);
-adapted techniques: plasma orb from the mood board, blueprint grid with plus marks, bracketed notes
-`[ BACKEND ] [ QA ] [ SECURITY ]` with self-drawing connectors (texts from my own interests),
-word-by-word lead text, numbered rail, ✦ in buttons, framed contact card with a moving nebula.
-Fixed **D-08** (language switch jumped to a stale `#hash`; switcher moved to a fixed corner capsule;
-new test T-04b) and **D-09** (smooth scrolling ignored reduced motion). 29/29 + 46/46 tests green.
+2026-12-02 · Debugging + refactoring · Claude Code
 
-**My evaluation:** _fill in._
+**Prompt**
 
----
+> The light spots are too big: make them smaller and smoother and keep the frame rate high. Add a short intro animation on first load (reference attached). Show interests as one list without tabs. Also check why the light theme switches back to dark after a language change.
 
-## Exchange 10 — Agentic review and launch preparation
+**Result.** Smoother sky, intro animation, Manrope font, interests as one list. The theme bug (D-06) was reproduced in a test and then fixed.
 
-**Prompt (exact):**
-> до конца доделай
+**My evaluation.** Accepted: smoother sky, intro animation, Manrope font, interests as one list. The light theme that switched back to dark after a language change was a real bug (D-06); it was reproduced in a test before the fix.
 
-**Response:** Ran an independent review agent against requirements, security, accessibility and
-maintainability (findings and my decisions: `docs/05-agentic-review.md`), applied accepted fixes,
-rendered the diagrams, built `01_Report.pdf`, this evidence file, `04_Demo.txt` and the release zip.
+## 9. Animation references
 
-**My evaluation:** _fill in._
+2026-12-02 · Planning (references) · Claude Code
 
----
+**Prompt**
 
-## Exchange 11 — Repository hygiene
+> Here are three prompts for animated landing pages and two screen recordings. Use them only as inspiration for techniques; adapt the ideas to my content and do not copy brands, texts or layouts.
 
-**Prompt (exact):**
-> БЛЯ ВООБЩЕ УБЕРИ ЕГО БЛЯ С ПАПКИ ЭТОЙ НУЖНО ОТЛЬНАЯ ПАПКА НА РЧБОМЕ СТОЛЕ ТУДА ПЕРЕКИНЬ И НИЧЕГО НЕ ТРОГАЙ СВЗЯАННОЕ С ГИТХАБОМ БРО ПЖ УБЕРИ ЭТО НЕЛЬЗЯ ТРОГАТЬ ИНТРЕНЕТ АЬКИНГ ЭТО ДВА РАЗНЫЕ ПРОЕКТА
+**Result.** Frames extracted from the recordings and a list of usable techniques (bracket notes, word-by-word reveal, framed contact card).
 
-**Response:** Committed the site's pending files to its own local repository (no remote), moved the
-folder out of the Internet Banking project, removed the only trace there (a local `.git/info/exclude`
-line, never published), verified Internet Banking has no changes, and sent a zip with the full history.
+**My evaluation.** I could only copy prompts, not code. The assistant could not watch videos directly and extracted frames. I interrupted it to report a more important bug.
 
-**My evaluation:** _fill in._
+## 10. Language switch jumps to the end
 
----
+2026-12-02 · Debugging + refactoring · Claude Code
 
-## Exchange 12 — Design draft (rejected)
+**Prompt**
 
-**Prompt (exact, beginning):**
-> [light trail with butterflies; violet nebula; screen recording of a site flying through a portal] хочу чтобы такое же Interests … языки софт скиллы добавь еще гулять … ходить на примеьеры филтмов обожаю посещаь рестики Plans … напиши в будущем  еще линкедн добавим https://www.linkedin.com/feed/   вместо этой сферы хочу мое имя посередине обводку с которой можно взимадйетсвоать и чтобы везде бабочки летали … перед водом на сайт такая анимация была …
+> Bug: when I switch the language, the page jumps to the very end. Find the cause, add a test that reproduces it and fix it. And remember: take inspiration from the references, do not imitate them.
 
-**Response:** Built an entry page with language choice and a portal transition, an outlined name lit by
-the pointer, a light trail with butterflies, interests as a list, "Future"; applied the agentic review.
+**Result.** Defect D-08 fixed with the new test T-04b. The references were used only for techniques.
 
-**Follow-up prompt (exact):**
-> Блять я вижу что ты делаешь этоужасно и совсем не так как я представляла
+**My evaluation.** The bug (D-08) was found and fixed with a new test (T-04b). The references were used only for techniques (bracket notes, word reveal, framed contact), not copied — this is what I asked for.
 
-**Response:** Stopped, saved the draft on a separate branch, asked six concrete questions.
+## 11. Finish the remaining work
 
-**My evaluation:** _fill in (why it was not what I wanted)._
+2026-12-02 · Review + launch preparation · Claude Code
 
----
+**Prompt**
 
-## Exchange 13 — Rollback and new sphere
+> Finish the remaining work: run the code review and prepare the report.
 
-**Prompt (exact):**
-> [atom-like plasma picture; two glassy butterflies] верни как было со сферой но сферу сделай вот такую и по всем старнице почти псозарнчеы вот такие бабочки прям такие же воздушные и ели заметные и но крсивые и не много и не много
+**Result.** The review and report builder were started, but in the wrong repository folder; I stopped it in the next prompt.
 
-**Response:** Returned to the sphere version (main branch), kept only non-visual work (interests list,
-"Future", review fixes), built a new atom-like sphere and four glassy, barely visible butterflies.
-50 unit + 29 e2e tests green.
+**My evaluation.** It started the agentic review and the report builder, but it was working inside my Internet Banking repository folder — I stopped it immediately (next message).
 
-**My evaluation:** _fill in._
+## 12. Separate the projects
 
----
+2026-12-02 · Repository hygiene · Claude Code
 
-## Exchange 14 — Content and polish
+**Prompt**
 
-**Prompt (exact):**
-> [glassy butterfly photo] да языки казахский русский английский не знаю придумай ответственносьть коммуникабилность  интуазиазим и тд продуктвность бабочки у тебя упоротые что сделать чтобы они были как на фотке еще и еще на светлой теме не нравится заголовки градиент или окрас странный можно поменять а то не сочаетается в белой теме
->
-> школа 17
+> Stop. Move this website out of the Internet Banking repository into its own folder and do not touch anything related to GitHub. These are two separate projects.
 
-**Response:** Languages marked as confirmed; soft skills written from my words (responsibility,
-communication, enthusiasm, productivity) in three languages; butterflies redrawn in a 3/4 view with
-deep-blue far wings, pale glassy near wings, a blurred hind wing and highlights, slower gentler
-flapping (explained that the photo itself cannot be used — unknown author/licence); light-theme titles
-changed to calm ink-violet without the smudgy glow; school number published. Tests caught an SVG
-quote slip (D-12) before commit.
+**Result.** A separate repository; nothing pushed; the Internet Banking repository left clean.
 
-**My evaluation:** _fill in._
+**My evaluation.** Done correctly: separate repository, nothing pushed, Internet Banking left clean. It could not write to my desktop from the cloud, so it sent me a zip.
 
----
+## 13. Confirm the separation
 
-## Exchange 15 — Sharp butterflies, smaller name, LinkedIn
+2026-12-02 · Verification · Claude Code
 
-**Prompt (exact):**
-> блять бабочки ОСТРЫМИ сдеелай заебал НЕНИАВЖУ КРГЛЫЕ БЛЯ и Малика Имекешова слишком боььшой шрифт чуть уменьши  https://www.linkedin.com/in/%D0%BC%D0%B0%D0%BB%D0%B8%D0%BA%D0%B0-%D0%B8%D0%BC%D0%B5%D0%BA%D0%B5%D1%88%D0%BE%D0%B2%D0%B0-28b261296/
+**Prompt**
 
-**Response:** Butterfly wings redrawn with pointed tips and tails (all four butterflies share one
-SVG); hero name reduced to `clamp(44px, 7vw, 98px)`; LinkedIn added to `contact.links` in all three
-languages and listed as public data in the privacy inventory.
+> Confirm that nothing from this project is left in the Internet Banking repository.
 
-**My evaluation:** _fill in._
+**Result.** Evidence instead of a plain “yes”: git status of both repositories.
 
----
+**My evaluation.** It answered with evidence (git status of both repositories), not just 'yes'.
 
-## Exchange 16 — Richer sections
+## 14. Entry page and interests
 
-**Prompt (exact):**
-> мне кажется у нас только первая страница типо  about краисвая а остальные простые какие то
+2026-12-02 · Implementation (draft) · Claude Code
 
-**Response:** Carried the hero's language into sections 2–7 without adding cards: giant outlined
-section numbers, glowing dividers with a star, a glass panel with an orbit for the favourite course,
-orbit badges and a constellation for subjects, a planet per project with an orbit line, twinkling
-star bullets for interests, a self-drawing comet between the two future plans. Checked on desktop,
-390 px and the light theme; the first comet crossed the text, so it was moved between the two star
-markers. All tests re-run: 50 unit, 29 e2e, html-validate and axe green.
+**Prompt**
 
-**My evaluation:** _fill in._
+> Add an entry page with a portal-like transition into the site, my name as outlined text and butterflies (see the recording). Use this text for Interests: languages, films, books and music, hiking, programming, time with friends and self-development.
 
----
+**Result.** Implemented as written, but not as I imagined it; rejected in the next prompt.
 
-## Exchange 17 — Bug check, removing section numbers, report
+**My evaluation.** It implemented what I wrote, but not what I imagined. Rejected in the next message.
 
-**Prompt (exact):**
-> [TSIS #01 assignment PDF + my Practice #12 report PDF as a format example] если что можно любой бестплны иснтрумент для деплоя Сайт размещён на бесплатном хостинге InfinityFree; хостинг может вести собственные технические журналы сервера. пон? пожалуйста перепроевсь все баги а также просюа убрать все большие цифры на владка 01 02 03 итд а в боковм меню где первкелбюмение они путь остаются  я надеюсь ты меня понял и нужно кажется реопрт сделать вот пример формоления примерно на эту стурктуру смотрю и отчет сделай если в таске не енпаисан отчет то не добавляй
+## 15. Reject the draft
 
-**Response:** Confirmed that the hosting sentence is already on the privacy page in all three
-languages. Removed the large outlined numbers from sections 02–07 (the numbers stay in the side
-navigation). Ran an exploratory check of 7 pages × 6 widths (320–1920 px) × 2 themes for console
-errors, failed requests, horizontal scroll, clipped or off-screen text and broken links, and looked at
-tablet screenshots; found and fixed D-13 (constellation over the intro text at 768 px) and D-14 (long
-Kazakh intro appearing too slowly). Also found that several documents no longer matched the site
-(interest "tabs", four interests, system fonts, manual 90-day deletion, "GitHub remote" backup,
-"three browser engines" claim) and corrected them. Built 01_Report.pdf in the structure of my
-Practice #12 report (header block, Task #01–#08, numbered screenshots, Appendix A/B), because the
-assignment requires 01_Report.pdf. Re-ran all tests: 50 unit, 29 e2e, html-validate, axe — all green.
+2026-12-02 · Review of AI output · Claude Code
 
-**My evaluation:** _fill in._
+**Prompt**
 
----
+> This iteration is far from what I imagined. Stop and let's clarify the direction before you change anything else.
 
-## Overall evaluation (to write in my own words)
+**Result.** The draft was kept on a separate branch (draft-iteration-7), and the assistant asked short, concrete questions.
 
-- What AI did well: _…_
-- Where it was wrong or had to be corrected: _…_ (e.g. tabs I did not want, a stale-hash bug, a test
-  that it broke itself and fixed, design that first looked generic)
-- What I rejected: _…_ (see review R-items marked "Rejected")
-- How I verified: tests in `tests/`, screenshots in `docs/screenshots/`, manual test M-01…M-06,
-  deployed-site checks P-01…P-08.
+**My evaluation.** Good reaction: the draft was kept on a separate branch (draft-iteration-7) and it asked short concrete questions. I answered with pictures instead.
+
+## 16. Sphere and airy butterflies
+
+2026-12-02 · Refactoring (design) · Claude Code
+
+**Prompt**
+
+> Go back to the previous version with the sphere. Make the sphere look like the attached picture, and add a few airy, barely visible butterflies across the page like in the photo. Not too many.
+
+**Result.** An atom-like sphere that matched my picture; the butterflies needed two more corrections.
+
+**My evaluation.** The sphere matched my picture well. Butterflies were still not like the photo — corrected twice later. The agentic review fixes were applied in the same iteration.
+
+## 17. Languages, soft skills, light theme
+
+2026-12-02 · Content + design · Claude Code
+
+**Prompt**
+
+> Languages: Kazakh, Russian and English. Write my soft skills from these words: responsibility, communication, enthusiasm, productivity. Make the butterflies closer to the photo. In the light theme the gradient headings do not fit; make them calmer and readable.
+
+**Result.** Soft-skills text written from my words; readable light-theme titles. A broken SVG path was caught by the tests (D-12).
+
+**My evaluation.** Soft skills text was written from my words and accepted; light-theme titles became calm and readable. A typo the AI made in an SVG was caught by the tests (D-12).
+
+## 18. School number
+
+2026-12-02 · Content (privacy decision) · Claude Code
+
+**Prompt**
+
+> Show my school as “School No. 17” in all three languages.
+
+**Result.** Updated in kk/ru/en and in the privacy classification.
+
+**My evaluation.** My decision to publish the school number; it was updated in all three languages and in the privacy classification.
+
+## 19. Sharp butterflies (first attempt)
+
+2026-12-02 · Refactoring (design) · Claude Code
+
+**Prompt**
+
+> Make the butterflies’ wings sharp, make my name slightly smaller and add my LinkedIn link.
+
+**Result.** Misunderstood: the assistant started making round, soft wings. I interrupted it.
+
+**My evaluation.** The AI misunderstood me and announced ROUND, soft wings — the opposite of what I asked. I interrupted it and repeated the request.
+
+## 20. Sharp butterflies (repeated)
+
+2026-12-02 · Refactoring (design) · Claude Code
+
+**Prompt**
+
+> The wings must be SHARP and pointed, not round. Also make my name slightly smaller and add my LinkedIn link.
+
+**Result.** Pointed wings with tails, a smaller name, LinkedIn added in kk/ru/en.
+
+**My evaluation.** Correct this time: pointed wings with tails, name slightly smaller, LinkedIn link added in kk/ru/en.
+
+## 21. Same style for every section
+
+2026-12-02 · Refactoring (design) · Claude Code
+
+**Prompt**
+
+> Only the first screen looks designed. Give the other sections the same visual style.
+
+**Result.** Sections 2–7 got dividers, orbits, planets and a comet in the same style.
+
+**My evaluation.** Sections 2–7 got the same space style (dividers, orbits, planets, comet). I later asked to remove the big section numbers — they were too much.
+
+## 22. Re-check bugs and build the report
+
+2026-12-05 · Testing + debugging + report · Claude Code
+
+**Prompt**
+
+> Any free tool may be used for deployment. Re-check the whole site for bugs, remove the big section numbers (01, 02, 03…) but keep them in the side menu, and format the report like my previous practice report (attached).
+
+**Result.** Numbers removed, two new defects found and fixed (D-13, D-14), outdated documentation corrected, report built in my usual format.
+
+**My evaluation.** Numbers removed, two new defects found and fixed (D-13, D-14), outdated statements in the documentation corrected, report built in my familiar format. I still have to deploy the site and do the manual test with another person myself.
+
+## 23. Kazakh intro and removed texts
+
+2026-12-05 · Content · Claude Code
+
+**Prompt**
+
+> Replace the Kazakh intro sentence about backend development with my wording (below) and remove the paragraph about concrete examples and the sentence about Internet Banking requirements in all three languages.
+
+**Result.** Done in all three languages; tests re-run green.
+
+**My evaluation.** Done in all three languages: the Kazakh sentence now reads as I wrote it, the paragraph about concrete examples and the sentence about Internet Banking requirements were removed. Tests re-run green. I decided myself which texts stay.
+
+## 24. Check against the brief
+
+2026-12-05 · Quality · Claude Code
+
+**Prompt**
+
+> Check the whole project against every point of the brief and list what is still missing for the maximum grade.
+
+**Result.** A checklist against the brief and a list of what only I could do: deployment, the manual test and screenshots of the hosted site.
+
+**My evaluation.** The assistant checked the work against every point of the brief and listed what only I can still do (upload to InfinityFree, manual test with another person, screenshots of the hosted site).

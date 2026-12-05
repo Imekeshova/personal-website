@@ -4,8 +4,8 @@ Vibe-coding platform / tool: **Claude Code** (cloud session in the Claude deskto
 **claude-opus-5-5** (shown in session details). A second general-purpose AI chat assistant was used for
 the colour palette and the first draft of the Russian texts (name of that tool: _fill in_).
 
-Full prompts and complete responses for `03_AI_Evidence.pdf` must be exported from the chat
-history (copy each prompt + answer, or print the conversation to PDF). This file is the summary.
+All prompts with their results and my evaluation are in `docs/ai-evidence.md` / `03_AI_Evidence.pdf`.
+This file is the summary.
 
 Context engineering used: each prompt to Claude Code contained the assignment PDF (all 55 slides), the
 author's real data, the design spec (palette table, gradients, cursor, typography) and the mood board;

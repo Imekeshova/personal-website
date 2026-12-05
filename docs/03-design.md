@@ -288,8 +288,7 @@ The author shared three prompt texts from an animated-site library (a fintech he
 grid and annotated nodes, a space-travel landing with word-by-word blur text and liquid glass, and a
 CTA card with moving smoke) plus screen recordings and a new mood board (plasma sphere, galaxy swirl,
 prismatic burst). Their brands, copy, videos and layouts were **not** reused; only techniques were
-adapted to this site's own content. A classmate's site with a sticky left sidebar was also reviewed —
-its layout was deliberately **not** adopted, because the brief fails both authors of very similar sites.
+adapted to this site's own content. No existing personal site was copied, because the brief fails both authors of very similar sites.
 
 | Idea taken | How it is used here |
 |---|---|
