@@ -270,13 +270,13 @@
     "meta_title": "Privacy — Malika Imekeshova",
     "meta_description": "What data Malika Imekeshova's personal website stores, why and for how long.",
     "title": "Privacy",
-    "updated": "Updated: 2 December 2026",
+    "updated": "Updated: 5 December 2026",
     "paragraphs": [
       "On this website I publish only the information about myself that I chose: my name, city, studies, projects and interests. There is no phone number, address, grades or documents here.",
       "The site uses no analytics, no ads and no third-party cookies. It uses one technical session cookie: it protects the contact form and is deleted when you close the browser. Your theme choice (dark or light) is stored only in your browser.",
       "If you send a message through the form, your name, e-mail, message text, language and sending time are stored. The IP address is not stored in clear text — only its hash, for spam protection. Only the site author can see this data; it is used only to reply and is deleted within 90 days.",
       "To have your message deleted earlier, ask for it through the same form.",
-      "The site is hosted on the free InfinityFree hosting; the hosting provider may keep its own technical server logs.",
+      "The site is hosted on Vercel's free Hobby plan and form messages are kept in a private Vercel Blob store; Vercel may keep its own technical request logs.",
       "The texts and code of this site were prepared with the help of an AI assistant and reviewed by me."
     ],
     "back": "Back to home"

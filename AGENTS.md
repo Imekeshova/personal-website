@@ -3,18 +3,20 @@
 ## Scope
 Personal website of Malika Imekeshova (KBTU, Information Systems) for Software Engineering TSIS #01.
 Three languages (kk, ru, en), dark/light themes, contact form, privacy page, 404 page.
-Hosting: InfinityFree (Apache + PHP 8 + MySQL, no Node.js, no `mail()`, no SSH).
+Hosting: Vercel Hobby with the community PHP runtime `vercel-php` (serverless: no shared disk, no `mail()`),
+contact messages in a private Vercel Blob store. The same code also runs on Apache + MySQL (InfinityFree).
 Out of scope: authentication, CMS, analytics, ads, third-party scripts/fonts/CDNs, blog.
 
 ## Repository map
-- `public/` — exactly what is uploaded to InfinityFree `htdocs/`
+- `vercel.json`, `api/index.php`, `api/config.vercel.php` — Vercel entry point and env-based config
+- `public/` — the site (on Apache hosting: the contents of `htdocs/`)
   - `index.php` — front controller (all page requests)
   - `.htaccess` — HTTPS redirect, deny `app/` and `content/`, rewrite to `index.php`
   - `app/` — PHP code: `router.php`, `i18n.php`, `security.php`, `contact.php`, `view.php`,
     `templates/`, `config.example.php` (copy to git-ignored `config.php`)
   - `content/{kk,ru,en}.json` — ALL user-visible text; identical key structure in every file
   - `assets/css/style.css`, `assets/js/main.js`, `assets/img/`
-- `sql/schema.mysql.sql` — database table for contact messages
+- `sql/schema.mysql.sql` — database table for contact messages (MySQL mode only)
 - `docs/` — requirements, ethics, design, UML (`docs/diagrams/*.puml`), testing, AI log, review, deployment
 - `tests/` — PHP unit tests, Playwright end-to-end tests, router for the PHP dev server
 - `scripts/` — dev server, release packaging

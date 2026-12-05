@@ -4,9 +4,10 @@ Three-language (Қазақша / Русский / English) personal website buil
 TSIS #01 "Vibe-Coded Personal Website"** (KBTU). Dark "night sky" design with lavender light, white
 sparkles and hand-drawn SVG decoration; light theme available.
 
-- **Live site:** https://_____.freedev.app _(fill in after deployment)_
-- **Stack:** PHP 8 (no framework) · HTML5 · CSS · vanilla JS · MySQL (contact form only)
-- **Hosting:** InfinityFree free plan + free subdomain + HTTPS
+- **Live site:** https://malika-imekeshova.vercel.app
+- **Source:** https://github.com/Imekeshova/personal-website
+- **Stack:** PHP 8 (no framework) · HTML5 · CSS · vanilla JS · contact form stored in a private Vercel Blob store (or MySQL on classic hosting)
+- **Hosting:** Vercel Hobby (free) + `vercel.app` subdomain + HTTPS; also runs unchanged on InfinityFree (MySQL mode)
 - **AI tool:** Claude Code (model claude-opus-5-5) — see `docs/ai-log.md`
 
 ## Features
@@ -14,13 +15,15 @@ sparkles and hand-drawn SVG decoration; light theme available.
 - Hero: atom-like plasma sphere with bracketed notes; a few glassy butterflies drifting across the page
 - Language in the URL (`/kk/`, `/ru/`, `/en/`), switcher on every page keeps the current section,
   correct `lang`, titles, descriptions and `hreflang`
-- Contact form with client + server validation, CSRF, honeypot, rate limit, storage in MySQL
+- Contact form with client + server validation, CSRF, honeypot, rate limit, private storage with 90-day deletion
 - Dark/light theme, sparkle cursor, reveal animations — all disabled with "reduce motion"
 - Works without JavaScript; WCAG 2.1 AA checked with axe-core; ~62 KB per page; no third-party requests
 
 ## Repository structure
 ```
-public/                 ← upload the contents to InfinityFree htdocs/
+api/                    index.php (Vercel entry), config.vercel.php (reads env vars), php.ini
+vercel.json             PHP runtime, routes (/assets → CDN, rest → api/index.php)
+public/                 ← the site itself (also uploadable to an Apache htdocs/)
   index.php             front controller
   .htaccess             HTTPS redirect, deny internals, rewrite to index.php
   app/                  router, i18n, security, contact, view, templates/, config.example.php
@@ -37,15 +40,16 @@ AGENTS.md               instructions for AI coding agents (scope, commands, conv
 Requirements: PHP ≥ 8.1 with `pdo_sqlite`; for tests also Node ≥ 18 and Playwright's Chromium.
 ```
 scripts/dev.sh            # http://localhost:8080 with a local SQLite database
-php tests/unit.php        # 50 unit tests
+php tests/unit.php        # 57 unit tests
 npm install && npm test   # 29 end-to-end / accessibility / security tests
 npm run validate          # HTML validation of pages saved by the e2e run
 scripts/release.sh v1.0   # dist/htdocs-v1.0.zip for upload
 ```
 
 ## Deployment
-See `docs/06-deployment.md` (InfinityFree account, MySQL table, `config.php`, HTTPS, checks).
-`public/app/config.php` holds the database password **on the server only** — it is git-ignored.
+See `docs/06-deployment.md`: Vercel project from this GitHub repository, private Blob store, three
+environment variables (`IP_SALT`, `SESSION_SECRET`, `BASE_URL`), checks. Appendix A keeps the InfinityFree
+(MySQL) steps. Secrets live only in Vercel environment variables or in the git-ignored `public/app/config.php`.
 
 ## Documentation (for the report)
 | File | Task |

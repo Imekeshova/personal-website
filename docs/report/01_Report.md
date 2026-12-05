@@ -23,8 +23,9 @@ with a separate privacy page and a 404 page. [1, 2]
 
 **Scope, constraints and exclusions.** In scope: home page with seven sections (About → Education →
 Courses → Projects → Interests → Future → Contact), privacy page, 404 page, `/kk/ /ru/ /en/`,
-dark and light theme, contact form stored in MySQL, deployment to an InfinityFree subdomain over HTTPS.
-Constraints: free hosting only (Apache, PHP 8, MySQL; no Node.js, no `mail()`, no SSH, no cron),
+dark and light theme, contact form with private storage, deployment to a free subdomain over HTTPS
+(planned on InfinityFree, finally on Vercel — decision D7). Constraints: free hosting only (no `mail()`;
+InfinityFree: Apache, PHP 8, MySQL, no Node.js, no SSH, no cron; Vercel: serverless PHP, no shared disk),
 nothing is bought, deadline 06.12.2026, one person, no private identifiers, address, phone, grades or
 documents. Excluded on purpose: login and private areas (decision D3), blog, CMS, analytics, ads,
 third-party cookies, e-mail notifications.
@@ -122,7 +123,7 @@ third-party cookies, e-mail notifications.
 | 7 | Agentic review + new hero | Review R-1…R-14 | 12 accepted / 1 corrected / 1 rejected; portal draft **rejected by me** and kept on branch `draft-iteration-7` |
 | 8 | Sharp butterflies, LinkedIn, richer sections | My review | Sections 2–7 get the hero's visual language |
 | 9 | Full bug check, big section numbers removed | My review | D-13, D-14 fixed; documentation aligned with the final site |
-| 10 | Quality and launch | CP#04 quality, CP#05 launch | Manual test, deployment, deployed-site checks |
+| 10 | Launch | CP#04 quality, CP#05 launch | GitHub repository; hosting moved to Vercel (D7) with Blob storage and an encrypted session cookie (+7 unit tests); manual test and deployed-site checks |
 
 ### Task #02: Content, privacy and ethics
 
@@ -170,12 +171,13 @@ by an automated test). Every item has me as the source and owner. [2]
 | Copyright | Low | Only original SVG/CSS; the only third-party asset is the OFL font; mood-board images not published |
 | False claims | Medium → Low | `AGENTS.md` forbids invented facts; every statement from me; no unverified achievements |
 | Bias in generated text | Medium | Neutral factual tone; I reviewed Kazakh and Russian texts; AI use disclosed in footer and privacy page |
-| Account security | Medium | Unique passwords and 2FA for hosting and GitHub; DB credentials only in git-ignored `config.php`; no passwords in the submission |
+| Account security | Medium | Unique passwords and 2FA for Vercel and GitHub; secrets only in Vercel's encrypted environment variables (git-ignored `config.php` in MySQL mode); no passwords in the submission |
 | Visitors' data | Low | Minimal fields, purpose and 90-day retention stated, HTTPS, no third-party processors |
-| Hosting provider | Low | Privacy page (kk/ru/en): "The site is hosted on the free InfinityFree hosting; the hosting provider may keep its own technical server logs." |
+| Hosting provider | Low | Privacy page (kk/ru/en): "The site is hosted on Vercel's free Hobby plan and form messages are kept in a private Vercel Blob store; Vercel may keep its own technical request logs." |
 
 **Contact method.** No e-mail address or phone number is published. Visitors use my GitHub or LinkedIn
-profile or the contact form; messages are stored in MySQL and read by me in phpMyAdmin.
+profile or the contact form; messages are stored in a private Vercel Blob store (deleted after 90 days)
+and read by me in the Vercel dashboard.
 
 ### Task #03: Software design and UML
 
@@ -190,17 +192,19 @@ final layout keeps the same order of content blocks (visual changes: Task #04, S
 **Architecture.** A classic server-rendered PHP site with a front controller; no framework, no database
 for content. `index.php` → `app/router.php` (pure function `resolve_route`, unit-tested) → `app/view.php`
 renders `app/templates/*.php` with texts from `content/{lang}.json`; `POST /{lang}/contact` →
-`app/contact.php` (validate → rate-limit → PDO insert) → MySQL; `app/security.php` sets the CSP nonce,
-security headers, session and CSRF. Apache `.htaccess` forces HTTPS, blocks `/app` and `/content` and
-routes everything to `index.php`.
+`app/contact.php` (validate → rate-limit → save through a `MessageStore`: private Vercel Blob, or MySQL via
+PDO on Apache hosting); `app/security.php` sets the CSP nonce, security headers, session and CSRF. On
+Vercel, `vercel.json` sends `/assets/*` to the CDN and every other request to `api/index.php`, which
+blocks `/app`, `/content` and dotfiles (like `.htaccess` on Apache) and runs `index.php`.
 
 | Component | File | Responsibility |
 |---|---|---|
 | Front controller | `public/index.php` | Entry point, error handling, dispatch |
 | Router | `app/router.php` | URL + method → route (pure, unit-tested) |
 | i18n | `app/i18n.php` | Load JSON content, detect language, alternate URLs |
-| Security | `app/security.php` | Headers, CSP nonce, secure session cookie, CSRF |
-| Contact | `app/contact.php` | Normalise, validate, rate-limit, store, purge after 90 days |
+| Security | `app/security.php` | Headers, CSP nonce, session (encrypted cookie on Vercel), CSRF |
+| Contact | `app/contact.php` | Normalise, validate, rate-limit, store (Blob or PDO), purge after 90 days |
+| Vercel entry | `vercel.json`, `api/index.php`, `api/config.vercel.php` | PHP runtime, routes, 403 rules, real client IP, config from environment variables |
 | View / templates | `app/view.php`, `templates/*.php` | Escaping helper `e()`, layout, home, privacy, 404 |
 | Content | `content/*.json` | All texts per language, separate from presentation |
 | Styles / behaviour | `assets/css/style.css`, `assets/js/main.js` | Theme tokens, layout, animations; theme, menu, form validation, reveals |
@@ -210,10 +214,11 @@ right; phones: a floating menu button that opens the same seven links (focus tra
 and theme sit in a small fixed capsule in the top-right corner, so the language can be changed from
 any place. The language is part of the URL path; the server renders the whole page from the matching
 JSON and sets `<html lang>`, title, description and `hreflang` alternates; the switch links keep the
-section that is currently on screen. Storage: texts in JSON files under Git; contact messages in the
-MySQL table `contact_messages` via prepared statements; theme in `localStorage` (and `?theme=` in
-links); CSRF token and form timers in the PHP session (HttpOnly, Secure, SameSite=Lax); DB credentials
-only in the server-side `config.php`.
+section that is currently on screen. Storage: texts in JSON files under Git; contact messages as private
+JSON files in Vercel Blob with a 90-day TTL (MySQL table via prepared statements on Apache hosting); theme
+in `localStorage` (and `?theme=` in links); CSRF token and form timers in the PHP session — on Vercel an
+encrypted, authenticated cookie because serverless instances share no disk (HttpOnly, Secure,
+SameSite=Lax); secrets only in environment variables or the server-side `config.php`.
 
 ::svg diagrams/use-case.svg | Use-case view (sources: use-case.puml, use-case.mmd)
 
@@ -225,12 +230,13 @@ only in the server-side `config.php`.
 
 | ID | Decision | Benefit | Trade-off |
 |---|---|---|---|
-| D1 | Server-rendered PHP + JSON content instead of React/Vue or a static generator | Runs natively on InfinityFree, real HTML per language, works without JS, tiny pages | Less component-oriented templates; I must explain PHP at the defence |
+| D1 | Server-rendered PHP + JSON content instead of React/Vue or a static generator | Runs on any PHP hosting, real HTML per language, works without JS, tiny pages | Less component-oriented templates; I must explain PHP at the defence |
 | D2 | Language in the URL path instead of a cookie or JS toggle | Shareable, indexable pages with correct `lang`; works without JS | Three URLs to test; one rewrite rule |
 | D3 | No authentication | No cosmetic login; attack surface is only the protected form | No private gallery |
-| D4 | Form stored in MySQL instead of `mailto:` or a form service | My e-mail stays private; no third-party processor; testable | Messages are read in phpMyAdmin (no e-mail on free hosting) |
+| D4 | Form stored privately by the site instead of `mailto:` or a form service | My e-mail stays private; no form-service processor; testable | Messages are read in the hosting dashboard (no e-mail on free hosting) |
 | D5 | Hand-made SVG/CSS decoration instead of images, icon fonts or CSS frameworks | Original, no licences to track, themeable, crisp | More manual CSS |
 | D6 | Self-hosted Manrope variable font instead of system fonts | Same look everywhere incl. Kazakh letters; no third-party request | ~41 KB of font files; licence file must be shipped |
+| D7 | Hosting on Vercel Hobby instead of the planned InfinityFree (iteration 10) | Auto-deploy from GitHub, HTTPS out of the box, no browser-check page, deployment history and rollback | No native PHP and no shared disk: community runtime `vercel-php`, private Blob storage, encrypted cookie session — extra code with 7 unit tests; MySQL mode kept |
 
 **Reuse and licences.** Deployed third-party code: none. Deployed third-party asset: Manrope font
 (SIL OFL 1.1). Development only (not deployed): Playwright (Apache 2.0), axe-core (MPL 2.0),
@@ -249,17 +255,18 @@ Source: initial implementation prompt (6 609 characters, with one mood-board ima
 
 ::pair screenshots/v0.1-desktop-ru-dark.png | First usable output, tag v0.1 (commit a5ddad6): correct, but generic || screenshots/final-02-desktop-ru-hero.png | Final version: one continuous night sky, atom-like sphere with notes
 
-**Repository.** Local Git repository `personal-website` with {{COMMITS}} meaningful commits (one per feature,
-fix or document), tags `v0.1` (first usable output) and `v1.0` (submitted release), and the rejected
-draft on branch `draft-iteration-7`. It is submitted as 02_Source (complete source, README, AGENTS.md,
-diagram sources, licence, and the full commit history in `docs/evidence/git-log.txt`; the archive
-with the `.git` folder is kept by me and can be shown on request). [2]
+**Repository.** Git repository `personal-website` on GitHub (<https://github.com/Imekeshova/personal-website>)
+with {{COMMITS}} meaningful commits (one per feature, fix or document), tags `v0.1` (first usable output)
+and `v1.0` (submitted release), and the rejected draft on branch `draft-iteration-7`. It is also
+submitted as 02_Source (complete source, README, AGENTS.md, diagram sources, licence, and the full commit
+history in `docs/evidence/git-log.txt`). [2]
 
 | File / folder | Purpose |
 |---|---|
 | `README.md` | What the site is, structure, how to run, test, deploy, where each TSIS task is documented |
 | `AGENTS.md` | Instructions for AI agents: scope, commands, conventions, acceptance criteria, hard rules (no invented facts, no private data, no secrets) |
-| `public/` | Everything that is uploaded to `htdocs/` |
+| `public/` | The site: front controller, PHP code, JSON content, assets |
+| `api/`, `vercel.json` | Vercel entry point, configuration from environment variables, routes |
 | `docs/` | Requirements, privacy, design, diagrams (`*.puml`, `*.mmd`), testing, AI log, review, deployment, report sources |
 | `tests/`, `scripts/` | Unit, end-to-end, accessibility and security tests; dev server, release, screenshots, report build |
 
@@ -292,7 +299,7 @@ for markup; manual tests with another person; deployed-site checks after upload.
 
 | Suite | Command | Result ({{BUILD_DATE}}) |
 |---|---|---|
-| Unit (router, i18n, validation, CSRF, SQL injection, spam limits, retention, privacy scan) | `php tests/unit.php` | **50 / 50 passed** |
+| Unit (router, i18n, validation, CSRF, SQL injection, spam limits, retention, privacy scan, Blob storage, encrypted session cookie) | `php tests/unit.php` | **57 / 57 passed** |
 | End-to-end, accessibility, security | `npm test` | **29 / 29 passed** |
 | Markup | `npx html-validate tests/artifacts/html/*.html` | **0 errors** |
 | Accessibility (axe-core) | part of T-22: 3 languages × 2 themes at 1280 px + 390 px | **0 serious / critical** |
@@ -423,19 +430,22 @@ the fixes: 50 / 50 unit, 29 / 29 e2e, 0 validator errors, 0 serious axe violatio
 
 ### Task #08: Deployment, launch evidence and reflection
 
-**Deployment.** Nothing is bought: free InfinityFree account, free subdomain and free SSL; the upload
-uses only free tools (the InfinityFree File Manager or the FileZilla FTP client). Steps: create the
-hosting account and subdomain → create the MySQL database and run `sql/schema.mysql.sql` in phpMyAdmin →
-upload the release zip (`scripts/release.sh v1.0`, built from the tagged `public/` folder) into
-`htdocs/` including `.htaccess` → create `app/config.php` on the server only (database credentials and a
-random IP salt) → enable SSL and open the HTTPS address. [6]
+**Deployment.** Nothing is bought: free GitHub repository, free Vercel Hobby plan, free `vercel.app`
+subdomain with automatic HTTPS, free private Vercel Blob store. InfinityFree was planned, but the brief
+allows any free tool and Vercel deploys every `git push` automatically, has HTTPS out of the box and no
+browser-check page for visitors (decision D7). Steps: push the repository to GitHub → import it in
+Vercel (framework "Other"; `vercel.json` selects the PHP runtime and the routes) → add the environment
+variables `IP_SALT`, `SESSION_SECRET`, `BASE_URL` → create a private Blob store and connect it (adds
+`BLOB_READ_WRITE_TOKEN`) → redeploy → run the checks below. The InfinityFree (MySQL) steps are kept in
+the appendix of `docs/06-deployment.md`; the code supports both. [6]
 
 | Launch evidence | Value |
 |---|---|
 | Public URL | {{URL}} |
+| Source | https://github.com/Imekeshova/personal-website |
 | Final commit / release tag | {{COMMIT}} / {{TAG}} |
 | Launch date | {{LAUNCH_DATE}} |
-| Hosting | InfinityFree free plan, PHP 8, MySQL, free subdomain, HTTPS |
+| Hosting | Vercel Hobby (free), PHP runtime `vercel-php@0.9.0`, private Vercel Blob, HTTPS |
 
 | ID | Deployed-site check | Result |
 |---|---|---|
@@ -443,18 +453,17 @@ random IP salt) → enable SSL and open the HTTPS address. [6]
 | P-02 | `/` redirects to a language; `/kk/ /ru/ /en/` show Kazakh and Cyrillic letters correctly | {{P-02}} |
 | P-03 | All 7 menu links, language switch, privacy and 404 pages | {{P-03}} |
 | P-04 | CSS, JS, font, favicon load (no 404 in DevTools → Network) | {{P-04}} |
-| P-05 | Form: errors for invalid input; valid message appears in phpMyAdmin | {{P-05}} |
+| P-05 | Form: errors for invalid input; valid message appears in the private Blob store | {{P-05}} |
 | P-06 | Mobile layout on a real phone (menu, language switch, form) | {{P-06}} |
 | P-07 | `/app/config.php`, `/content/ru.json` → 403 Forbidden | {{P-07}} |
 | P-08 | Security headers present (CSP, X-Frame-Options) | {{P-08}} |
 
 ::deployed
 
-**Hosting limitations.** No `mail()` on the free plan, so messages are read in phpMyAdmin; InfinityFree
-may show its own browser check to new visitors and blocks some automated tools; daily hit limits and no
-SLA; no cron, so messages older than 90 days are removed by the site when a new message arrives; no
-SSH, so updates are uploaded through the File Manager or FTP; the provider may keep its own server logs
-(stated on the privacy page).
+**Hosting limitations.** No e-mail sending, so messages are read in the Vercel dashboard; serverless
+PHP has a short cold start after a pause; `vercel-php` is a community runtime, pinned to one version;
+the per-session limit lives in an encrypted cookie, so the per-IP limit (3 messages per 10 minutes) is
+the real spam protection; Vercel keeps its own request logs (stated on the privacy page).
 
 ::pair screenshots/final-05-desktop-en-projects.png | Projects (en) || screenshots/final-06-desktop-kk-interests.png | Interests (kk)
 

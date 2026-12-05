@@ -27,13 +27,15 @@ In scope:
 - Separate privacy page and a custom 404 page.
 - Kazakh, Russian and English versions with their own URLs (`/kk/`, `/ru/`, `/en/`).
 - Dark theme (default) and light theme with a toggle.
-- Contact form with server-side validation that stores messages in MySQL.
-- Deployment to InfinityFree free subdomain over HTTPS.
+- Contact form with server-side validation that stores messages privately (MySQL on classic hosting,
+  a private Vercel Blob store on Vercel).
+- Deployment to a free subdomain over HTTPS (planned: InfinityFree; final: Vercel Hobby, decision D7).
 
 ## 4. Constraints
 
-- Free InfinityFree hosting: Apache + PHP 8 + MySQL; no Node.js on the server, no PHP `mail()`,
-  no SSH, no cron. Nothing may be bought (hosting, domain, AI subscriptions).
+- Free hosting only. Planned host InfinityFree: Apache + PHP 8 + MySQL; no Node.js on the server, no PHP
+  `mail()`, no SSH, no cron. Final host Vercel Hobby: serverless PHP, no shared disk, no `mail()`. Nothing
+  may be bought (hosting, domain, AI subscriptions).
 - Deadline: 06.12.2026 23:59:59. One-person project.
 - No private identifiers, home address, phone number, grades or documents may be published.
 - All text must be truthful; AI-generated wording must be reviewed by me.
@@ -142,7 +144,7 @@ In scope:
 | B-10 | Automated tests + traceability table | NFR-01–NFR-09 | Must | 2 | Done |
 | B-11 | Manual user test with another person, fixes | all | Must | 2 | Pending (author) |
 | B-12 | Agentic code review, fixes | NFR-05, NFR-07 | Must | 2 | Done (12 accepted, 1 corrected, 1 rejected) |
-| B-13 | Deploy to InfinityFree, deployed-site checks, tag v1.0 | DoD | Must | 2 | Pending (author) |
+| B-13 | Deploy (GitHub → Vercel), deployed-site checks, tag v1.0 | DoD | Must | 2 | In progress |
 
 ## 11. Iterations and supervision checkpoints
 
@@ -157,7 +159,7 @@ In scope:
 | 7 (02.12) | Fourth author feedback + agentic review: new atom-like sphere, glassy butterflies, interests as a list, "Future"; an entry-page/portal draft was built and **rejected by the author** (kept on branch `draft-iteration-7`) | B-07, B-09, B-12 | Author review + review R-1…R-14 | Design §11; review decisions in `05-agentic-review.md` |
 | 8 (02.12) | Sharp butterflies, smaller name, LinkedIn; sections 2–7 made as rich as the first screen | B-07 | Author review of the preview | Design §12 |
 | 9 (05.12) | Remove big section numbers (author); full bug check at 6 widths × 2 themes × 7 pages; docs aligned with the final site | B-07, B-10 | Author review | D-13, D-14 fixed; stale wording (tabs, cron) corrected |
-| 10 (05–06.12) | Quality and launch: manual test, deployment | B-11, B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
+| 10 (05–06.12) | Launch: GitHub repository, hosting moved to Vercel (D7), manual test, deployed-site checks | B-11, B-13 | CP#04 quality, CP#05 launch | Serverless support added (Blob storage, encrypted cookie session, 7 new unit tests); hosting text on the privacy page updated |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact

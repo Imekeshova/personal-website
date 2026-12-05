@@ -94,7 +94,7 @@ Browser ──HTTPS──► Apache (.htaccess: force HTTPS, block /app /content
                         │            ├─ home / privacy / 404 ─► app/view.php render(template, data)
                         │            │                              ├─ app/i18n.php load_content(lang) ◄─ content/{kk,ru,en}.json
                         │            │                              └─ app/templates/*.php
-                        │            └─ POST contact ─► app/contact.php validate → save (PDO) ─► MySQL
+                        │            └─ POST contact ─► app/contact.php validate → save ─► MessageStore: Vercel Blob (private) | MySQL via PDO
                         └─ app/security.php: CSP nonce, security headers, session, CSRF
 Static: assets/css/style.css, assets/js/main.js, assets/img/favicon.svg
 ```
@@ -141,10 +141,10 @@ sticky header does not cover headings. A skip link jumps to `<main>`.
 | Data | Where | Why |
 |---|---|---|
 | Site texts | JSON files in the repository | Versioned in Git, reviewed like code, no DB needed |
-| Contact messages | MySQL table `contact_messages` (InfinityFree) via PDO prepared statements | The only dynamic data; hosting provides MySQL |
+| Contact messages | Vercel: private Blob store, one JSON file per message with a 90-day TTL. Apache hosting: MySQL table `contact_messages` via PDO prepared statements | The only dynamic data; one `MessageStore` interface, two implementations |
 | Theme preference | `localStorage` (`theme`) | Per-visitor convenience, no server state |
-| CSRF token, form timestamp, rate-limit time, flash messages | PHP session (cookie `mi_sid`, HttpOnly, Secure, SameSite=Lax) | Form protection |
-| DB credentials | `public/app/config.php` (git-ignored, web access denied) | Secrets outside Git |
+| CSRF token, form timestamp, rate-limit time, flash messages | PHP session: on Vercel one encrypted cookie `mi_s` (libsodium), on Apache a session file (`mi_sid`); HttpOnly, Secure, SameSite=Lax | Form protection |
+| Secrets (Blob token, IP salt, session key; DB password in MySQL mode) | Vercel environment variables / `public/app/config.php` (git-ignored, web access denied) | Secrets outside Git |
 
 ## 4. Design decisions and trade-offs
 
@@ -172,12 +172,20 @@ generator.**
 **D4. Contact form with database storage instead of `mailto:` or a third-party form service.**
 - Pros: the author's e-mail stays private; no third-party processor of visitors' data; testable
   validation.
-- Cons: the author must read messages in phpMyAdmin (free hosting cannot send e-mail). Accepted.
+- Cons: the author must read messages in the hosting dashboard (Vercel Blob browser; phpMyAdmin in
+  MySQL mode) — free hosting cannot send e-mail. Accepted.
 
 **D5. Hand-made SVG/CSS decoration instead of images, icon fonts or CSS frameworks** (fonts: see D6).
 - Pros: originality (no copied assets), no licences to track, < 150 KB page, themeable via CSS
   variables, crisp on any screen.
 - Cons: more manual CSS; less pixel-identical typography across OSes. Accepted for minimalism.
+
+**D7. Hosting: Vercel Hobby instead of the planned InfinityFree (iteration 10).**
+- Pros: deploys automatically from the GitHub repository, HTTPS out of the box, no browser-check page
+  for visitors, deployment history with logs and one-click rollback.
+- Cons: Vercel has no native PHP and no shared disk — the community runtime `vercel-php` is used, form
+  messages go to a private Blob store and the session lives in an encrypted cookie. The extra code is
+  covered by 7 unit tests; the MySQL path was kept, so the site still runs on InfinityFree unchanged.
 
 ## 5. Reuse and licences
 

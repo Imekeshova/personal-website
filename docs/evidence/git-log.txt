@@ -1,5 +1,22 @@
-Git history of personal-website (exported 2026-12-05 from the local repository; tags: v0.1 )
+Git history of personal-website (exported 2026-12-05; GitHub: https://github.com/Imekeshova/personal-website; tags: v0.1 )
 
+7759a65  2026-12-05 14:11  Vercel support: PHP runtime entry, private Blob message store with 90-day TTL, encrypted cookie sessions
+
+ .vercelignore            |   9 ++++
+ api/config.vercel.php    |  13 ++++++
+ api/index.php            |  28 ++++++++++++
+ api/php.ini              |   6 +++
+ public/app/bootstrap.php |   1 +
+ public/app/contact.php   | 165 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ public/app/security.php  |  96 +++++++++++++++++++++++++++++++++++++++
+ public/app/view.php      |   1 +
+ tests/unit.php           |  35 +++++++++++++++
+ vercel.json              |  15 +++++++
+ 10 files changed, 363 insertions(+), 6 deletions(-)
+1247d4b  2026-12-05 13:47  Update exported git history
+
+ docs/evidence/git-log.txt | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 bd5aabc  2026-12-05 13:47  Report: describe source package contents
 
  docs/report/01_Report.md | 3 ++-

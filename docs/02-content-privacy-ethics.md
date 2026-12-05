@@ -74,13 +74,14 @@ interests; no images of them are used).
 | Copyright | Mood-board images (poster, Pinterest) belong to other authors. | Low | They are not published; all graphics are original SVG/CSS drawn for this project; the only third-party asset is the Manrope font (OFL 1.1, licence file shipped) |
 | False claims | AI may "improve" the text with achievements or skills I do not have. | Medium → Low | AGENTS.md forbids inventing facts; every statement comes from my questionnaire; I reviewed all texts; no unverified achievements are listed |
 | Bias in generated text | AI wording can be over-promotional, gendered or culturally odd, especially in Kazakh. | Medium | Neutral, factual tone; I reviewed the Kazakh and Russian texts myself; AI assistance is disclosed in the footer and privacy page |
-| Account security | Hosting, GitHub and e-mail accounts could be compromised; DB password could leak. | Medium | Unique passwords + 2FA on GitHub and InfinityFree; DB credentials only in git-ignored `config.php`; no passwords in submission; prepared statements; CSRF |
+| Account security | Hosting, GitHub and e-mail accounts could be compromised; DB password could leak. | Medium | Unique passwords + 2FA on GitHub and Vercel; secrets only in Vercel's encrypted environment variables (or the git-ignored `config.php`); no passwords in submission; prepared statements; CSRF |
 | Visitors' data | The form collects name and e-mail of other people. | Low | Minimal fields; purpose and 90-day retention explained; IP hashed; no third-party processors; HTTPS |
-| Hosting provider | InfinityFree keeps its own server logs. | Low | Disclosed on the privacy page |
+| Hosting provider | Vercel keeps its own request logs and stores the Blob files. | Low | Disclosed on the privacy page; Blob store is private (not reachable by URL without the token) |
 
 ## 4. Contact method
 
 The site does not publish an e-mail address or phone number. Visitors can:
 1. open the author's GitHub or LinkedIn profile (professional links);
-2. send a message through the contact form; messages are stored in MySQL on the hosting and are
-   read by the author in phpMyAdmin. The visitor's e-mail is used only for a reply.
+2. send a message through the contact form; messages are stored in a private Vercel Blob store
+   (deleted after 90 days) and read by the author in the Vercel dashboard. The visitor's e-mail is
+   used only for a reply.

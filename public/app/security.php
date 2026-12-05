@@ -51,6 +51,7 @@ function start_secure_session(): void
         // Serverless hosting (Vercel) has no shared disk between instances: keep the small session
         // in an encrypted, authenticated cookie instead of a server file.
         ini_set('session.serialize_handler', 'php_serialize');
+        ini_set('session.use_cookies', '0'); // the encrypted cookie is the only cookie (no separate session ID)
         session_set_save_handler(new CookieSessionHandler($secret, is_https()), true);
     }
     session_start();

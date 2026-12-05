@@ -16,7 +16,7 @@ Firefox and Safari engines were not available in the automated environment → c
 
 ## 2. Automated results summary
 
-- Unit tests: **50 / 50 passed** (incl. review regressions R-1, R-3, R-4, R-8)
+- Unit tests: **57 / 57 passed** (incl. review regressions R-1, R-3, R-4, R-8 and, from iteration 10, the Vercel Blob store and the encrypted session cookie)
 - End-to-end tests: **29 / 29 passed** (re-run in iteration 9; axe also at 390 px) (raw output: `tests/artifacts/e2e-results.json`)
 - axe-core: **0 violations** of any impact on 10 page/theme combinations
 - html-validate: **0 errors** after fix D-03
@@ -108,9 +108,9 @@ Tester's comments: _…_
 
 Defects found by the tester and fixes: add rows to §7 (D-04 …).
 
-## 6. Deployed-site checks (InfinityFree, HTTPS)
+## 6. Deployed-site checks (Vercel, HTTPS)
 
-Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.app**
+Run after deployment (see `docs/06-deployment.md`). URL: **https://malika-imekeshova.vercel.app**
 
 | ID | Check | Result |
 |---|---|---|
@@ -118,7 +118,7 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | P-02 | `/` redirects to a language; `/kk/`, `/ru/`, `/en/` open with correct Kazakh/Cyrillic letters | |
 | P-03 | All 7 menu links, language switcher on home, privacy and 404 pages | |
 | P-04 | CSS, JS, favicon load (DevTools → Network: no 404) | |
-| P-05 | Contact form: invalid input errors; valid message appears in phpMyAdmin table | |
+| P-05 | Contact form: invalid input errors; valid message appears in the private Blob store (Vercel → Storage) | |
 | P-06 | Mobile layout on a real phone (menu, language switch, form) | |
 | P-07 | `/app/config.php`, `/content/ru.json` → 403 Forbidden | |
 | P-08 | Security headers present (DevTools → Network → Response headers: CSP, X-Frame-Options) | |
@@ -158,9 +158,9 @@ CSS smooth scrolling on long jumps; tests that measure or click far down the pag
 | CSRF | Per-session 256-bit token, `hash_equals`, rotated after success | T-16, unit |
 | Spam | Honeypot, 3 s time trap kept across re-renders (R-1), 1 message / 60 s per session, max 3 per IP hash per 10 min (R-3) | unit |
 | CSP / headers | CSP with per-request nonce (no inline styles/scripts otherwise), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` | T-24 |
-| Secret handling | DB credentials only in `public/app/config.php` — git-ignored, folder denied by `.htaccess`; `config.example.php` has placeholders | `.gitignore`, T-25, `git log -p` contains no credentials |
+| Secret handling | Vercel: Blob token, IP salt and session key only in encrypted environment variables; MySQL mode: credentials only in `public/app/config.php` — git-ignored, folder denied by `.htaccess` / `api/index.php`; `config.example.php` has placeholders | `.gitignore`, T-25, `git log -p` contains no credentials |
 | Internal files | `/app/`, `/content/`, dotfiles, `*.json/*.sql/*.md` → 403 | T-25 |
 | Authentication | Not used (design decision D3) — no credentials to steal on this site | — |
 | Privacy | IP stored only as HMAC-SHA256 with a required secret salt (R-8); messages older than 90 days purged on each insert (R-4) | unit |
 | Graceful failure | DB errors logged with `error_log`, visitor sees translated message; uncaught exceptions → generic 500 page; `display_errors=0` | T-15 |
-| Backup of source files | Local Git repository with the full history, tag `v1.0`, release zip `dist/htdocs-*.zip`, source archive submitted as 02_Source, copy on the author's computer (optionally pushed to GitHub) | `git log`, `git tag`, release script |
+| Backup of source files | Git history on GitHub (`Imekeshova/personal-website`) and locally, Vercel deployment history (rollback), source archive submitted as 02_Source, copy on the author's computer | `git log`, `git tag`, release script |

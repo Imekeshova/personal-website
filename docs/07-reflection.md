@@ -23,7 +23,7 @@ as inspiration, because copying another site, including a classmate's, would not
 What I verified myself: every fact on the site comes from me; I decided what is public (name, city,
 KBTU, School No. 17, GitHub, LinkedIn) and what is not (phone, address, grades, documents, e-mail); I
 read the Kazakh and Russian texts; and I checked the deployed site on my phone. Automated checks
-verified much more than I could by hand: 50 unit tests (routing, language detection, validation,
+verified much more than I could by hand: 57 unit tests (routing, language detection, validation,
 CSRF, SQL injection, spam limits, data retention) and 29 browser tests (three languages, keyboard
 use, reduced motion, 404, security headers, responsiveness from 320 to 1920 px), plus axe for
 accessibility and an HTML validator.
@@ -36,12 +36,12 @@ found problems I did not know about at all — for example, a message sent quick
 silently dropped while the site said "Thank you". I accepted twelve findings, corrected one and
 rejected one with my reasons, and every fix got a regression test.
 
-Remaining limitations: the free hosting cannot send e-mail, so I read messages in phpMyAdmin; old
-messages are deleted only when a new message arrives because there is no cron; automated tests ran
-in Chromium, while Firefox and Safari were checked by hand; and animations may be heavier on weak
-phones, although they use only cheap transform and opacity changes and stop when reduced motion is
-requested.
+Remaining limitations: the free hosting cannot send e-mail, so I read messages in the Vercel
+dashboard; moving to Vercel needed extra serverless code (private Blob storage, an encrypted session
+cookie), covered by its own tests; automated tests ran in Chromium, while Firefox and Safari are
+covered only by the manual test; and animations may be heavier on weak phones, although they use only
+transform and opacity and stop when reduced motion is requested.
 
 The next improvement would be a small protected admin page to read and delete messages instead of
-phpMyAdmin — with a real threat model, not a cosmetic login — and an automatic Lighthouse check of the
+the dashboard — with a real threat model, not a cosmetic login — and an automatic Lighthouse check of the
 deployed site. I would also ask a native Kazakh speaker to review the Kazakh version.

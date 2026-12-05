@@ -36,7 +36,7 @@ const pending = (what) => `<span class="pending">pending — ${what}</span>`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const vars = {
-  URL: L.url ? `<a href="${esc(L.url)}">${esc(L.url)}</a>` : pending('free InfinityFree subdomain, filled in after upload'),
+  URL: L.url ? `<a href="${esc(L.url)}">${esc(L.url)}</a>` : pending('https://malika-imekeshova.vercel.app — filled in after the first deployment'),
   COMMIT, TAG, COMMITS, BUILD_DATE,
   LAUNCH_DATE: L.launch_date || pending('date of upload'),
   STATUS_DEPLOY: L.url ? 'Done' : pending('upload'),
@@ -107,13 +107,19 @@ function imgData(rel) {
   return `data:image/${ext};base64,` + fs.readFileSync(p).toString('base64');
 }
 
+/** Replaces swear words in my informal prompts with […]; nothing else in the prompt is changed. */
+function maskSwears(text) {
+  return text.replace(/[\p{L}]*(бля|хуй|хуё|хуе|пизд|ебан|ёбан|ебат|заеб|сука|нахуй|нахер|залуп|мудак)[\p{L}]*/giu,
+    (w) => (/^(доав|добав)/i.test(w) ? w : '[…]'));
+}
+
 const metaBlock = (title) => `<table class="meta">
   <tr><td>Student name:</td><td>Imekeshova Malika</td></tr>
   <tr><td>Student ID:</td><td>24B031819</td></tr>
   <tr><td>Class:</td><td>Wednesday 08:00–11:00</td></tr>
   <tr><td>Assignment:</td><td>${title}</td></tr>
   <tr><td>AI tools:</td><td>Claude Code (vibe-coding platform, cloud session), model claude-opus-5-5</td></tr>
-  <tr><td>Hosting:</td><td>InfinityFree, free subdomain, HTTPS</td></tr>
+  <tr><td>Hosting:</td><td>Vercel Hobby (free), vercel.app subdomain, HTTPS</td></tr>
   <tr><td>Project link:</td><td>${vars.URL}</td></tr>
   <tr><td>Source:</td><td>${L.repo ? `<a href="${esc(L.repo)}">${esc(L.repo)}</a>` : '02_Source (Git repository personal-website)'} · release ${TAG} · commit ${COMMIT}</td></tr>
 </table>`;
@@ -139,7 +145,7 @@ function buildReport() {
     if (cmd === 'wire') return `<div class="wires"><div><pre class="wire">${esc(blocks[0])}</pre><div class="cap">Wireframe 1. Desktop (≥ 860 px), approved before coding</div></div><div><pre class="wire">${esc(blocks[1])}</pre><div class="cap">Wireframe 2. Mobile (&lt; 860 px)</div></div></div>`;
     if (cmd === 'deployed') {
       const list = L.deployed_screenshots || [];
-      if (!list.length) return `<p class="note"><span class="pending">pending — screenshots of the hosted site (HTTPS padlock, kk/ru/en, phone, form success, phpMyAdmin row with the e-mail blurred) are added here after the upload.</span> The screenshots in this report were taken from the same release on the local PHP server.</p>`;
+      if (!list.length) return `<p class="note"><span class="pending">pending — screenshots of the hosted site (HTTPS padlock, kk/ru/en, phone, form success, message in the private Blob store with the e-mail blurred) are added here after the upload.</span> The screenshots in this report were taken from the same release on the local PHP server.</p>`;
       let h = '';
       for (let i = 0; i < list.length; i += 2) {
         h += list[i + 1] ? `<div class="pair">${fig(list[i].file, list[i].caption)}${fig(list[i + 1].file, list[i + 1].caption)}</div>` : fig(list[i].file, list[i].caption);
@@ -163,12 +169,13 @@ function buildReport() {
 }
 
 function appendixA() {
-  const pick = [0, 2, 4, 13, 18, 22];
+  const pick = [0, 2, 9, 15, 20, 22];
   let h = `<h3>Appendix A: AI use, selected prompts and responses</h3>
-  <p>AI-use record. Claude Code (cloud session; model claude-opus-5-5, shown in the session details) was the vibe-coding platform for planning, code, tests, debugging, review and this report. Before the project a general-purpose chat assistant suggested the colour palette that I pasted into exchange 2. Prompt excerpts below are taken verbatim from the working conversation; 03_AI_Evidence contains every exact prompt and complete reply.</p>`;
+  <p>AI-use record. Claude Code (cloud session; model claude-opus-5-5, shown in the session details) was the vibe-coding platform for planning, code, tests, debugging, review and this report. Before the project a general-purpose chat assistant suggested the colour palette that I pasted into exchange 2. Prompt excerpts below are taken verbatim from the working conversation (swear words replaced with […]); 03_AI_Evidence contains every exact prompt and complete reply.</p>`;
   pick.forEach((i, k) => {
     const e = exchanges[i], v = evals[i];
-    const prompt = e.prompt.length > 420 ? e.prompt.slice(0, 420) + ' …' : e.prompt;
+    const clean = maskSwears(e.prompt);
+    const prompt = clean.length > 420 ? clean.slice(0, 420) + ' …' : clean;
     h += `<h4>A${k + 1}. ${esc(v.title)} — exchange ${i + 1} (${esc(v.phase)})</h4><div class="code">“${esc(prompt)}”</div><p><strong>Response and verification.</strong> ${esc(v.eval)}</p>`;
   });
   return h;
@@ -181,7 +188,7 @@ function appendixB() {
   <li>Test evidence: tests/unit.php, tests/e2e.js, docs/04-testing.md, docs/evidence/unit-output.txt, e2e-output.txt, html-validate-output.txt, tests/artifacts/e2e-results.json (run ${BUILD_DATE}).</li>
   <li>Claude Code session transcript, 02–05.12.2026, extracted by scripts/extract-ai-evidence.py into docs/evidence/exchanges.json; docs/ai-log.md; 03_AI_Evidence.pdf.</li>
   <li>Agentic code review of commit 689af3a and decisions: docs/05-agentic-review.md.</li>
-  <li>Deployment guide and launch record: docs/06-deployment.md, docs/launch.json, 04_Demo.txt; InfinityFree control panel (free plan).</li>
+  <li>Deployment guide and launch record: docs/06-deployment.md, docs/launch.json, 04_Demo.txt; Vercel dashboard (Hobby plan) and the GitHub repository.</li>
   <li>W3C, Web Content Accessibility Guidelines (WCAG) 2.1; OWASP Top 10 — used as the review checklists.</li>
   </ol>`;
 }
@@ -199,7 +206,7 @@ function buildEvidence() {
       body += `<div class="exchange"><h3>Exchange ${n} — interrupted</h3><p class="meta-line">${e.time}</p><p>I stopped this message after a few seconds and sent it again with the second PDF attached (exchange ${n + 1}).</p></div>`;
       return;
     }
-    let prompt = e.prompt;
+    let prompt = maskSwears(e.prompt);
     let cut = '';
     if (prompt.length > MAX) { cut = `<p class="meta-line">The prompt is ${prompt.length.toLocaleString('en')} characters long (three reference prompts pasted from a prompt library). The first ${MAX.toLocaleString('en')} characters are shown; the complete text is in docs/evidence/exchanges.json.</p>`; prompt = prompt.slice(0, MAX) + ' …'; }
     body += `<div class="exchange"><h3>Exchange ${n} — ${esc(v.title)}</h3>
@@ -210,7 +217,7 @@ function buildEvidence() {
       <h4>My evaluation</h4><p>${esc(v.eval)}</p></div>`;
   });
   const intro = `<h1>AI Evidence — exact prompts and complete responses</h1><h2>Software Engineering — TSIS #01, Vibe-Coded Personal Website</h2>
-  <p>All exchanges with the vibe-coding platform are included in time order. <strong>Prompts</strong> are my messages exactly as typed (typos kept; attached files are shown as [attached: name]). <strong>Responses</strong> are the complete texts the assistant showed me in that turn, extracted from the session transcript by <code>scripts/extract-ai-evidence.py</code>; its hidden reasoning and the raw output of its tool calls (file edits, test runs, screenshots) are not text replies and are summarised as "agent actions" — their results are the commits in the repository. Replies are in Russian because I wrote to the assistant in Russian. Exchanges cover planning, implementation, testing, debugging, refactoring and review.</p>
+  <p>All exchanges with the vibe-coding platform are included in time order. <strong>Prompts</strong> are my messages exactly as typed (informal chat, typos kept; attached files are shown as [attached: name]; the only change: swear words are replaced with [&hellip;]). <strong>Responses</strong> are the complete texts the assistant showed me in that turn, extracted from the session transcript by <code>scripts/extract-ai-evidence.py</code>; its hidden reasoning and the raw output of its tool calls (file edits, test runs, screenshots) are not text replies and are summarised as "agent actions" — their results are the commits in the repository. Replies are in Russian because I wrote to the assistant in Russian. Exchanges cover planning, implementation, testing, debugging, refactoring and review.</p>
   <table><tr><th>No</th><th>Time (UTC)</th><th>Phase</th><th>Exchange</th></tr>${rows}</table>`;
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${metaBlock('Software Engineering — TSIS #01 · 03_AI_Evidence')}${intro}${body}</body></html>`;
 }
@@ -255,7 +262,7 @@ async function pdf(browser, html, file, footer) {
 
   const tpl = fs.readFileSync(path.join(DOCS, '04_Demo.template.txt'), 'utf8');
   fs.writeFileSync(path.join(OUT, '04_Demo.txt'), tpl
-    .replace(/\{\{URL\}\}/g, L.url || 'https://_____.freedev.app  (fill in after upload)')
+    .replace(/\{\{URL\}\}/g, L.url || 'https://malika-imekeshova.vercel.app')
     .replace(/\{\{COMMIT\}\}/g, COMMIT).replace(/\{\{TAG\}\}/g, hasV1 ? 'v1.0' : 'v1.0 (to be created)')
     .replace(/\{\{REPO\}\}/g, L.repo || '02_Source.zip (Git repository with full history, attached to the e-mail)'));
   console.log('  wrote 04_Demo.txt →', OUT);

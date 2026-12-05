@@ -40,6 +40,15 @@ Validation (FR-09)
   ✔ normalization trims and strips control chars
   ✔ non-string input is ignored safely
 Contact handler (AC-11, AC-12, AC-13)
+
+Serverless storage (Vercel)
+  ✔ Blob: message saved as private JSON with 90-day TTL, auth and store headers
+  ✔ Blob: per-IP count sees only recent messages of that IP
+  ✔ Blob: purge deletes messages older than 90 days only
+  ✔ Blob: malformed token is rejected
+  ✔ Blob: API error becomes an exception (form shows "temporarily unavailable")
+  ✔ Cookie session: round trip works and the cookie is not readable
+  ✔ Cookie session: tampered or foreign cookie is ignored
   ✔ invalid CSRF → status csrf, nothing stored
   ✔ honeypot → fake success, nothing stored
   ✔ too fast (<3 s) → "please wait", nothing stored (R-1)
@@ -56,4 +65,4 @@ Review fixes (R-1, R-3, R-4, R-8)
   ✔ R-4 retention: message older than 90 days is purged
   ✔ R-8 weak salts detected
 
-50 passed, 0 failed
+57 passed, 0 failed
