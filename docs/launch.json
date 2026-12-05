@@ -7,7 +7,7 @@
     "P-02": "PASS — / → 302 to a language; kk/ru/en 200, Kazakh letters ә ғ қ ң ө ұ ү і present",
     "P-03": "PASS — all pages 200, unknown path 404, language switch and menu checked in the browser",
     "P-04": "PASS — CSS, JS, fonts, favicon 200; no failed responses or console errors (4 pages)",
-    "P-05": "PASS — invalid input shows translated errors; valid message stored in the private Blob store",
+    "P-05": "PASS — invalid input shows translated errors (desktop Chrome); valid messages stored in the private Blob store, including Elsa’s submission",
     "P-06": "PASS — real iPhone (Safari): layout, menu button, language switch",
     "P-07": "PASS — /app/config.php, /content/ru.json, /api/config.vercel.php, /.git/config → 403",
     "P-08": "PASS — CSP with nonce, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS"
@@ -50,13 +50,13 @@
       "caption": "/app/config.php → 403 Forbidden"
     }
   ],
-  "tester": "ChatGPT, desktop Chrome (AI-assisted walkthrough, 05.12.2026); Malika checked the live site in Chrome and sent one test message. Independent human test pending",
-  "manual_status": "Partial — AI-assisted checks done; independent human test pending",
+  "tester": "Elsa (another person): opened the site and sent a message through the contact form, 05.12.2026 — her words: “I opened the site and sent a message” (translated from Russian); Malika confirmed the message in the private Vercel Blob store. Other tasks: AI-assisted walkthrough (ChatGPT, desktop Chrome) and Malika’s own check in Chrome",
+  "manual_status": "Partial — Elsa sent a real message (confirmed in Blob); other tasks AI-assisted; full test with another person pending",
   "manual": {
     "M-01": "PARTIAL — on the Kazakh page “Білім” opened Education in one click (KBTU, Information Systems, 3rd year). Desktop only, not phone",
     "M-02": "PASS with observation — kk → en in Projects kept /en/#projects. Switching before smooth scroll finished landed on Plans",
     "M-03": "PARTIAL — Safari on a real iPhone documented (P-06); Firefox not verified",
-    "M-04": "PASS — invalid e-mail gave a clear error; after correction “Thank you! Your message has been sent.”",
+    "M-04": "PASS — Elsa submitted a message through the live form; Malika found it in the private Blob store. Invalid e-mail step checked earlier in desktop Chrome (clear error, then “Thank you! Your message has been sent.”)",
     "M-05": "PASS in Chrome — Tab/Enter reached LinkedIn and the form; visible outline on the link, highlighted border on the input",
     "M-06": "REVIEWED WITH AI — 5 calques found in Subjects and Future; all corrected on the live site (D-15). Human native-speaker review pending"
   }
