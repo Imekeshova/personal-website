@@ -252,7 +252,8 @@ Source: initial implementation prompt (6 609 characters, with one mood-board ima
 **Repository.** Local Git repository `personal-website` with {{COMMITS}} meaningful commits (one per feature,
 fix or document), tags `v0.1` (first usable output) and `v1.0` (submitted release), and the rejected
 draft on branch `draft-iteration-7`. It is submitted as 02_Source (complete source, README, AGENTS.md,
-diagram sources, licence). [2]
+diagram sources, licence, and the full commit history in `docs/evidence/git-log.txt`; the archive
+with the `.git` folder is kept by me and can be shown on request). [2]
 
 | File / folder | Purpose |
 |---|---|
