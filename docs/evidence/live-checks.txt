@@ -1,0 +1,27 @@
+Deployed-site checks, 2026-12-05 15:01 UTC, https://personal-website-two-pi-91.vercel.app
+
+GET /                                                302 https://personal-website-two-pi-91.vercel.app/ru/
+GET /kk/                                             200 
+GET /ru/                                             200 
+GET /en/                                             200 
+GET /ru/privacy/                                     200 
+GET /zz                                              404 
+GET /app/config.php                                  403 
+GET /content/ru.json                                 403 
+GET /api/config.vercel.php                           403 
+GET /.git/config                                     403 
+GET /assets/css/style.css                            200 
+GET /assets/js/main.js                               200 
+GET /assets/img/favicon.svg                          200 
+GET /assets/fonts/manrope-cyrillic-wght-normal.woff2 200 
+
+Response headers of /ru/:
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-EUS70d+wwxsAEnhuf2yb8Q=='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+referrer-policy: strict-origin-when-cross-origin
+set-cookie: mi_s=<encrypted>; path=/; secure; HttpOnly; SameSite=Lax
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+Kazakh letters on /kk/: іғқңүұәө (all present in UTF-8 HTML)

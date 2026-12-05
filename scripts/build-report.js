@@ -185,7 +185,7 @@ function appendixB() {
   return `<h3>Appendix B: References and evidence sources</h3><ol class="refs">
   <li>Software Engineering, Lesson #14 — TSIS #01 "Vibe-Coded Personal Website" (supplied PDF, 55 slides): eight assessed tasks, required content, submission package, definition of done.</li>
   <li>Repository personal-website (02_Source), release ${TAG}, commit ${COMMIT}: docs/01-requirements.md, 02-content-privacy-ethics.md, 03-design.md, diagrams/*.puml and *.mmd, README.md, AGENTS.md, public/.</li>
-  <li>Test evidence: tests/unit.php, tests/e2e.js, docs/04-testing.md, docs/evidence/unit-output.txt, e2e-output.txt, html-validate-output.txt, tests/artifacts/e2e-results.json (run ${BUILD_DATE}).</li>
+  <li>Test evidence: docs/evidence/live-checks.txt (deployed site), tests/unit.php, tests/e2e.js, docs/04-testing.md, docs/evidence/unit-output.txt, e2e-output.txt, html-validate-output.txt, tests/artifacts/e2e-results.json (run ${BUILD_DATE}).</li>
   <li>Claude Code session transcript, 02–05.12.2026, extracted by scripts/extract-ai-evidence.py into docs/evidence/exchanges.json; docs/ai-log.md; 03_AI_Evidence.pdf.</li>
   <li>Agentic code review of commit 689af3a and decisions: docs/05-agentic-review.md.</li>
   <li>Deployment guide and launch record: docs/06-deployment.md, docs/launch.json, 04_Demo.txt; Vercel dashboard (Hobby plan) and the GitHub repository.</li>
