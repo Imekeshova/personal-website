@@ -58,6 +58,6 @@
     "M-03": "PARTIAL — Safari on a real iPhone documented (P-06); Firefox not verified",
     "M-04": "PASS — invalid e-mail gave a clear error; after correction “Thank you! Your message has been sent.”",
     "M-05": "PASS in Chrome — Tab/Enter reached LinkedIn and the form; visible outline on the link, highlighted border on the input",
-    "M-06": "REVIEWED BY AI — Kazakh in Courses and Plans understandable; suggested rewording: “Бұл пәндер бағдарламалық жасақтамаға деген көзқарасымды қалыптастырды.”"
+    "M-06": "REVIEWED WITH AI — 5 calques found in Subjects and Future; all corrected on the live site (D-15). Human native-speaker review pending"
   }
 }

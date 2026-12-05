@@ -374,6 +374,7 @@ Tester: {{TESTER}}.
 | D-12 | T-02 + validator | Console error after redrawing butterflies | Lost quote in an SVG path → restored | T-02 PASS |
 | D-13 | Exploratory, 768 px | Constellation crossed the Subjects intro | Hidden only < 720 px → hidden < 900 px | T-17 + screenshots |
 | D-14 | Exploratory | Long Kazakh intro still appearing after 3.5 s | Fixed per-word delay → step capped (~1.3 s total) | T-02, T-20 PASS |
+| D-15 | M-06 Kazakh review (AI-assisted) | Calques in Subjects and Future ("ойлау тәсіліме", "әрекетін", "карточкаларын", "жаттықтырғым", "бөтен операциялар") | Literal translation from Russian → natural wording | T-05, unit PASS |
 
 **Security and dependability**
 
