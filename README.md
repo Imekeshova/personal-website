@@ -40,7 +40,7 @@ AGENTS.md               instructions for AI coding agents (scope, commands, conv
 Requirements: PHP ≥ 8.1 with `pdo_sqlite`; for tests also Node ≥ 18 and Playwright's Chromium.
 ```
 scripts/dev.sh            # http://localhost:8080 with a local SQLite database
-php tests/unit.php        # 57 unit tests
+php tests/unit.php        # 58 unit tests
 npm install && npm test   # 29 end-to-end / accessibility / security tests
 npm run validate          # HTML validation of pages saved by the e2e run
 scripts/release.sh v1.0   # dist/htdocs-v1.0.zip for upload

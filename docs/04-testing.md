@@ -16,7 +16,7 @@ Firefox and Safari engines were not available in the automated environment → c
 
 ## 2. Automated results summary
 
-- Unit tests: **57 / 57 passed** (incl. review regressions R-1, R-3, R-4, R-8 and, from iteration 10, the Vercel Blob store and the encrypted session cookie)
+- Unit tests: **58 / 58 passed** (incl. review regressions R-1, R-3, R-4, R-8 and, from iteration 10, the Vercel Blob store and the encrypted session cookie)
 - End-to-end tests: **29 / 29 passed** (re-run in iteration 9; axe also at 390 px) (raw output: `tests/artifacts/e2e-results.json`)
 - axe-core: **0 violations** of any impact on 10 page/theme combinations
 - html-validate: **0 errors** after fix D-03

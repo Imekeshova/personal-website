@@ -147,10 +147,15 @@ final class BlobMessageStore implements MessageStore
     /** @var callable */
     private $http;
 
-    public function __construct(private string $token, ?callable $http = null)
+    /** $token: read-write token (vercel_blob_rw_<store>_<secret>) or, with $storeId, a Vercel OIDC token. */
+    public function __construct(private string $token, ?callable $http = null, ?string $storeId = null)
     {
-        $parts = explode('_', $token);
-        $this->storeId = $parts[3] ?? '';
+        if ($storeId !== null && $storeId !== '') {
+            $this->storeId = str_starts_with($storeId, 'store_') ? substr($storeId, 6) : $storeId;
+        } else {
+            $parts = explode('_', $token);
+            $this->storeId = $parts[3] ?? '';
+        }
         if ($this->storeId === '') {
             throw new RuntimeException('Invalid blob token');
         }
@@ -260,9 +265,18 @@ function contact_store(): ?MessageStore
 {
     $cfg = app_config();
     if (($cfg['storage'] ?? 'pdo') === 'blob') {
-        $token = (string) ($cfg['blob_token'] ?? '');
+        $token   = (string) ($cfg['blob_token'] ?? '');
+        $oidc    = (string) ($cfg['blob_oidc_token'] ?? '');
+        $storeId = (string) ($cfg['blob_store_id'] ?? '');
         try {
-            return $token !== '' ? new BlobMessageStore($token) : null;
+            if ($oidc !== '' && $storeId !== '') {
+                return new BlobMessageStore($oidc, null, $storeId);   // newer stores: OIDC + BLOB_STORE_ID
+            }
+            if ($token === '') {
+                error_log('[contact] No Blob credentials (BLOB_STORE_ID + OIDC token, or BLOB_READ_WRITE_TOKEN)');
+                return null;
+            }
+            return new BlobMessageStore($token);
         } catch (RuntimeException $e) {
             error_log('[contact] ' . $e->getMessage());
             return null;

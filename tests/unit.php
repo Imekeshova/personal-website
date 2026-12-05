@@ -116,6 +116,9 @@ check('Blob: per-IP count sees only recent messages of that IP', $blob->recent(s
 $GLOBALS['blobNow'] = 5_000_000 + 100 * 86400;
 $blob->save(['name' => 'New', 'email' => 'n@example.com', 'message' => 'newer message'], 'en', str_repeat('cd', 32), $GLOBALS['blobNow']);
 check('Blob: purge deletes messages older than 90 days only', $blob->purge($GLOBALS['blobNow']) === 1 && count($files) === 1 && $files[0]['pathname'] !== '' && str_contains($files[0]['pathname'], 'cdcd'));
+$calls = [];
+(new BlobMessageStore('eyJ.oidc.jwt', $fake, 'store_ABC9'))->recent('x', 1);
+check('Blob: OIDC mode sends the OIDC token and the store ID from BLOB_STORE_ID', $calls[0][2]['authorization'] === 'Bearer eyJ.oidc.jwt' && $calls[0][2]['x-vercel-blob-store-id'] === 'ABC9');
 $bad = false; try { new BlobMessageStore('garbage'); } catch (RuntimeException $e) { $bad = true; }
 check('Blob: malformed token is rejected', $bad);
 $err = false; try { (new BlobMessageStore('vercel_blob_rw_S_x', fn() => [403, 'no']))->recent('x', 1); } catch (RuntimeException $e) { $err = true; }

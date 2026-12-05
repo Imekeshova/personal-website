@@ -23,7 +23,7 @@ as inspiration, because copying another site, including a classmate's, would not
 What I verified myself: every fact on the site comes from me; I decided what is public (name, city,
 KBTU, School No. 17, GitHub, LinkedIn) and what is not (phone, address, grades, documents, e-mail); I
 read the Kazakh and Russian texts; and I checked the deployed site on my phone. Automated checks
-verified much more than I could by hand: 57 unit tests (routing, language detection, validation,
+verified much more than I could by hand: 58 unit tests (routing, language detection, validation,
 CSRF, SQL injection, spam limits, data retention) and 29 browser tests (three languages, keyboard
 use, reduced motion, 404, security headers, responsiveness from 320 to 1920 px), plus axe for
 accessibility and an HTML validator.

@@ -185,7 +185,7 @@ generator.**
   for visitors, deployment history with logs and one-click rollback.
 - Cons: Vercel has no native PHP and no shared disk — the community runtime `vercel-php` is used, form
   messages go to a private Blob store and the session lives in an encrypted cookie. The extra code is
-  covered by 7 unit tests; the MySQL path was kept, so the site still runs on InfinityFree unchanged.
+  covered by 8 unit tests; the MySQL path was kept, so the site still runs on InfinityFree unchanged.
 
 ## 5. Reuse and licences
 

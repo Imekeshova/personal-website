@@ -45,6 +45,7 @@ Serverless storage (Vercel)
   ✔ Blob: message saved as private JSON with 90-day TTL, auth and store headers
   ✔ Blob: per-IP count sees only recent messages of that IP
   ✔ Blob: purge deletes messages older than 90 days only
+  ✔ Blob: OIDC mode sends the OIDC token and the store ID from BLOB_STORE_ID
   ✔ Blob: malformed token is rejected
   ✔ Blob: API error becomes an exception (form shows "temporarily unavailable")
   ✔ Cookie session: round trip works and the cookie is not readable
@@ -65,4 +66,4 @@ Review fixes (R-1, R-3, R-4, R-8)
   ✔ R-4 retention: message older than 90 days is purged
   ✔ R-8 weak salts detected
 
-57 passed, 0 failed
+58 passed, 0 failed

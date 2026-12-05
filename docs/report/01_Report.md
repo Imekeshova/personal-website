@@ -123,7 +123,7 @@ third-party cookies, e-mail notifications.
 | 7 | Agentic review + new hero | Review R-1…R-14 | 12 accepted / 1 corrected / 1 rejected; portal draft **rejected by me** and kept on branch `draft-iteration-7` |
 | 8 | Sharp butterflies, LinkedIn, richer sections | My review | Sections 2–7 get the hero's visual language |
 | 9 | Full bug check, big section numbers removed | My review | D-13, D-14 fixed; documentation aligned with the final site |
-| 10 | Launch | CP#04 quality, CP#05 launch | GitHub repository; hosting moved to Vercel (D7) with Blob storage and an encrypted session cookie (+7 unit tests); manual test and deployed-site checks |
+| 10 | Launch | CP#04 quality, CP#05 launch | GitHub repository; hosting moved to Vercel (D7) with Blob storage and an encrypted session cookie (+8 unit tests); manual test and deployed-site checks |
 
 ### Task #02: Content, privacy and ethics
 
@@ -236,7 +236,7 @@ SameSite=Lax); secrets only in environment variables or the server-side `config.
 | D4 | Form stored privately by the site instead of `mailto:` or a form service | My e-mail stays private; no form-service processor; testable | Messages are read in the hosting dashboard (no e-mail on free hosting) |
 | D5 | Hand-made SVG/CSS decoration instead of images, icon fonts or CSS frameworks | Original, no licences to track, themeable, crisp | More manual CSS |
 | D6 | Self-hosted Manrope variable font instead of system fonts | Same look everywhere incl. Kazakh letters; no third-party request | ~41 KB of font files; licence file must be shipped |
-| D7 | Hosting on Vercel Hobby instead of the planned InfinityFree (iteration 10) | Auto-deploy from GitHub, HTTPS out of the box, no browser-check page, deployment history and rollback | No native PHP and no shared disk: community runtime `vercel-php`, private Blob storage, encrypted cookie session — extra code with 7 unit tests; MySQL mode kept |
+| D7 | Hosting on Vercel Hobby instead of the planned InfinityFree (iteration 10) | Auto-deploy from GitHub, HTTPS out of the box, no browser-check page, deployment history and rollback | No native PHP and no shared disk: community runtime `vercel-php`, private Blob storage, encrypted cookie session — extra code with 8 unit tests; MySQL mode kept |
 
 **Reuse and licences.** Deployed third-party code: none. Deployed third-party asset: Manrope font
 (SIL OFL 1.1). Development only (not deployed): Playwright (Apache 2.0), axe-core (MPL 2.0),
@@ -299,7 +299,7 @@ for markup; manual tests with another person; deployed-site checks after upload.
 
 | Suite | Command | Result ({{BUILD_DATE}}) |
 |---|---|---|
-| Unit (router, i18n, validation, CSRF, SQL injection, spam limits, retention, privacy scan, Blob storage, encrypted session cookie) | `php tests/unit.php` | **57 / 57 passed** |
+| Unit (router, i18n, validation, CSRF, SQL injection, spam limits, retention, privacy scan, Blob storage, encrypted session cookie) | `php tests/unit.php` | **58 / 58 passed** |
 | End-to-end, accessibility, security | `npm test` | **29 / 29 passed** |
 | Markup | `npx html-validate tests/artifacts/html/*.html` | **0 errors** |
 | Accessibility (axe-core) | part of T-22: 3 languages × 2 themes at 1280 px + 390 px | **0 serious / critical** |

@@ -159,7 +159,7 @@ In scope:
 | 7 (02.12) | Fourth author feedback + agentic review: new atom-like sphere, glassy butterflies, interests as a list, "Future"; an entry-page/portal draft was built and **rejected by the author** (kept on branch `draft-iteration-7`) | B-07, B-09, B-12 | Author review + review R-1…R-14 | Design §11; review decisions in `05-agentic-review.md` |
 | 8 (02.12) | Sharp butterflies, smaller name, LinkedIn; sections 2–7 made as rich as the first screen | B-07 | Author review of the preview | Design §12 |
 | 9 (05.12) | Remove big section numbers (author); full bug check at 6 widths × 2 themes × 7 pages; docs aligned with the final site | B-07, B-10 | Author review | D-13, D-14 fixed; stale wording (tabs, cron) corrected |
-| 10 (05–06.12) | Launch: GitHub repository, hosting moved to Vercel (D7), manual test, deployed-site checks | B-11, B-13 | CP#04 quality, CP#05 launch | Serverless support added (Blob storage, encrypted cookie session, 7 new unit tests); hosting text on the privacy page updated |
+| 10 (05–06.12) | Launch: GitHub repository, hosting moved to Vercel (D7), manual test, deployed-site checks | B-11, B-13 | CP#04 quality, CP#05 launch | Serverless support added (Blob storage, encrypted cookie session, 8 new unit tests); hosting text on the privacy page updated |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact
