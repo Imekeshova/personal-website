@@ -17,7 +17,7 @@ Firefox and Safari engines were not available in the automated environment → c
 ## 2. Automated results summary
 
 - Unit tests: **50 / 50 passed** (incl. review regressions R-1, R-3, R-4, R-8)
-- End-to-end tests: **29 / 29 passed** (iteration 7; axe also at 390 px) (raw output: `tests/artifacts/e2e-results.json`)
+- End-to-end tests: **29 / 29 passed** (re-run in iteration 9; axe also at 390 px) (raw output: `tests/artifacts/e2e-results.json`)
 - axe-core: **0 violations** of any impact on 10 page/theme combinations
 - html-validate: **0 errors** after fix D-03
 - Page weight `/ru/`: **62 KB** in 3 requests (HTML + CSS + JS), 1 origin, no third-party requests
@@ -163,4 +163,4 @@ CSS smooth scrolling on long jumps; tests that measure or click far down the pag
 | Authentication | Not used (design decision D3) — no credentials to steal on this site | — |
 | Privacy | IP stored only as HMAC-SHA256 with a required secret salt (R-8); messages older than 90 days purged on each insert (R-4) | unit |
 | Graceful failure | DB errors logged with `error_log`, visitor sees translated message; uncaught exceptions → generic 500 page; `display_errors=0` | T-15 |
-| Backup of source files | Git repository on GitHub (remote) + tagged releases + release zip `dist/htdocs-*.zip`; local copy | `git tag`, release script |
+| Backup of source files | Local Git repository with the full history, tag `v1.0`, release zip `dist/htdocs-*.zip`, source archive submitted as 02_Source, copy on the author's computer (optionally pushed to GitHub) | `git log`, `git tag`, release script |

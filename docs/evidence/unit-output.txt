@@ -1,0 +1,59 @@
+Router
+  ✔ GET / → detect
+  ✔ /ru → 301 /ru/
+  ✔ /kk/ → home kk
+  ✔ /en/privacy/ → privacy
+  ✔ /en/privacy → 301 with slash
+  ✔ POST /ru/contact → contact
+  ✔ GET /ru/contact → redirect to section
+  ✔ /ru/abc → 404 ru
+  ✔ /de/ → 404 no lang
+  ✔ POST /ru/ → 405
+  ✔ path traversal → 404
+Language detection
+  ✔ ru-RU,ru;q=0.9 → ru
+  ✔ en-US → en
+  ✔ q-values respected
+  ✔ kz alias → kk
+  ✔ unsupported → kk
+  ✔ empty → kk
+Content (NFR-07, NFR-04, NFR-08)
+  ✔ kk and ru have identical key structure
+  ✔ en and ru have identical key structure
+  ✔ no empty strings (except optional role)
+  ✔ Kazakh file uses Kazakh-specific letters
+  ✔ no phone numbers in content
+  ✔ no e-mail addresses published (except example)
+  ✔ no IIN-like 12-digit numbers
+  ✔ no placeholder text (lorem/TODO/[field])
+  ✔ every external link uses https
+Escaping
+  ✔ e() escapes HTML
+Validation (FR-09)
+  ✔ valid input → no errors
+  ✔ short name
+  ✔ 81-char name
+  ✔ Kazakh name length counted in characters
+  ✔ bad email
+  ✔ short message
+  ✔ 2001-char message
+  ✔ normalization trims and strips control chars
+  ✔ non-string input is ignored safely
+Contact handler (AC-11, AC-12, AC-13)
+  ✔ invalid CSRF → status csrf, nothing stored
+  ✔ honeypot → fake success, nothing stored
+  ✔ too fast (<3 s) → "please wait", nothing stored (R-1)
+  ✔ invalid fields → 3 errors and old values kept
+  ✔ valid → stored, redirect to #contact
+  ✔ stored row has lang and hashed IP (not clear text)
+  ✔ CSRF token rotated after success
+  ✔ second message within 60 s → rate limited
+  ✔ SQL injection attempt stored as plain text
+  ✔ broken DSN yields null connection (handled)
+Review fixes (R-1, R-3, R-4, R-8)
+  ✔ R-1 resubmit 1 s after a server error is stored, not silently dropped
+  ✔ R-3 per-IP limit: only 3 of 5 messages from one IP in 10 min are stored
+  ✔ R-4 retention: message older than 90 days is purged
+  ✔ R-8 weak salts detected
+
+50 passed, 0 failed

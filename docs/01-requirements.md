@@ -87,7 +87,7 @@ In scope:
 | NFR-05 | Security | HTTPS only; Content-Security-Policy with nonce; output escaping; prepared SQL statements; CSRF protection; secrets outside Git; internal folders not web-accessible. | Header test, 403 test for `/app/` and `/content/`, code review |
 | NFR-06 | Performance | No frameworks; at most one self-hosted variable web font; total page weight < 200 KB; continuous animations use only `transform`/`opacity` (and SVG dash offsets on the hero sphere); one-time reveals may use a short blur (review R-7); Lighthouse Performance ≥ 90 on mobile. | Transfer size measured in e2e test |
 | NFR-07 | Maintainability | Content stored in one JSON file per language, separate from templates and CSS; all three files have identical key structure; README and AGENTS.md explain structure and commands. | Automated key-parity test |
-| NFR-08 | Compatibility / i18n | UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly; works in Chromium, Firefox and WebKit (Safari). | e2e test in three engines; deployed-site check |
+| NFR-08 | Compatibility / i18n | UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly; works in Chromium, Firefox and WebKit (Safari). | Chromium e2e + iPhone/Pixel emulation (T-28); Firefox and Safari checked manually (M-03); deployed-site check |
 | NFR-09 | Dependability | Failure of the database never breaks the page: the form shows a friendly "temporarily unavailable" message; errors are logged, not displayed. | Test with DB disabled |
 
 ## 9. User stories and acceptance criteria
@@ -151,12 +151,16 @@ In scope:
 | 1 (02.12) | Baseline: requirements, design, first working version on kk/ru/en | B-01 … B-07 | CP#01 requirements, CP#02 design, CP#03 prototype | _to be filled by the author after the teacher's feedback_ |
 | 2 (02.12) | Redesign after author feedback: continuous night sky, glowing titles, fewer boxes | B-07, B-09 | Author review of the preview | Darker sky, no borders, poster-like lettering, butterflies (see design §6) |
 | 3 (02.12) | Second author feedback: navigation off the top, black edges, haze, mouse parallax | B-07, B-09 | Author review of the preview | Side rail / floating menu, haze + vignette, parallax, butterflies only in gutters (design §7) |
+| 4 (02.12) | "The gradient must float beautifully" | B-07 | Author review of the preview | Flowing violet light in the background (design §8) |
 | 5 (02.12) | Third author feedback: intro animation, smaller smooth blobs, text reveal, Manrope font, interests without tabs, theme bug | B-07, B-09 | Author review of the preview | See design §9; defect D-06 fixed |
+| 6 (02.12) | Reference prompts as inspiration (not copies); language-switch jump bug | B-07, B-09 | Author review of the preview | Corner capsule for languages, framed contact, D-08 fixed (design §10) |
 | 7 (02.12) | Fourth author feedback + agentic review: new atom-like sphere, glassy butterflies, interests as a list, "Future"; an entry-page/portal draft was built and **rejected by the author** (kept on branch `draft-iteration-7`) | B-07, B-09, B-12 | Author review + review R-1…R-14 | Design §11; review decisions in `05-agentic-review.md` |
-| 8 (03–06.12) | Quality and launch: manual test, deployment | B-11, B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
+| 8 (02.12) | Sharp butterflies, smaller name, LinkedIn; sections 2–7 made as rich as the first screen | B-07 | Author review of the preview | Design §12 |
+| 9 (05.12) | Remove big section numbers (author); full bug check at 6 widths × 2 themes × 7 pages; docs aligned with the final site | B-07, B-10 | Author review | D-13, D-14 fixed; stale wording (tabs, cron) corrected |
+| 10 (05–06.12) | Quality and launch: manual test, deployment | B-11, B-13 | CP#04 quality, CP#05 launch | _to be filled by the author_ |
 
 Changes already made inside iteration 1 (own review of the AI draft):
 - Added a contact form (initial plan had only a GitHub link) because the brief asks for a contact
   method that does not expose unnecessary personal data and for form testing.
-- School is shown in a generalized form ("school-gymnasium, Kokshetau") as a compromise between the
-  brief (previous school is required) and the author's privacy preference — to be confirmed at CP#01.
+- School was first shown in a generalized form ("school-gymnasium, Kokshetau"); in iteration 7 the
+  author confirmed that the number may be published ("School-Gymnasium No. 17, Kokshetau").

@@ -1,0 +1,32 @@
+End-to-end tests (Chromium 158.0.8127.36)
+  ✔ T-01 Root redirects by Accept-Language (ru → /ru/, de → /kk/)
+  ✔ T-02 Home page shows name, role, intro and both buttons (ru)
+  ✔ T-03 Navigation: every menu link scrolls to an existing section
+  ✔ T-04 Language switch keeps the section: /en/#projects → Қазақша → /kk/#projects
+  ✔ T-04b Language switch keeps the section on screen, not a stale #hash (D-08)
+  ✔ T-05 All three languages: lang attr, title, description, hreflang, no foreign UI words
+  ✔ T-06 Privacy page switches language and stays on privacy
+  ✔ T-07 Education and courses content present in every language
+  ✔ T-08 Project links: open in new tab, rel=noopener noreferrer, https, tech listed
+  ✔ T-09 Internal links and assets return 200 (no broken links / missing assets)
+  ✔ T-10 Interests: all items visible at once as a list (no tabs) in every language
+  ✔ T-11 Without JavaScript all interest texts and the nav are visible
+  ✔ T-12 Form client validation: 3 translated errors, focus on first invalid, not sent
+  ✔ T-13 Server validation without JS: invalid POST returns errors and keeps values
+  ✔ T-14 Valid form submission is stored and success message is shown
+  ✔ T-15 Database unavailable → friendly message, text preserved, no technical details
+  ✔ T-16 POST without valid CSRF token is rejected and nothing stored
+  ✔ T-17 Responsive: no horizontal scroll at 320/360/768/1280/1920 px on all pages
+  ✔ T-18 Mobile menu button opens/closes the navigation (390 px)
+  ✔ T-19 Theme toggle switches to light, persists after reload and across language switch
+  ✔ T-20 Reduced motion: no sparkles, no running animations
+  ✔ T-21 Unknown URL → HTTP 404 with translated page and link home
+  ✔ T-22 Accessibility: axe-core WCAG 2.1 AA — 0 serious/critical violations (3 langs, 2 themes, desktop + 390 px)
+  ✔ T-23 Keyboard: skip link is first focusable and moves focus to main
+  ✔ T-24 Security headers (CSP with nonce, nosniff, frame, referrer) and HttpOnly SameSite cookie
+  ✔ T-25 Internal folders and source files are not web-accessible
+  ✔ T-26 XSS: script in form input is escaped in the re-rendered form
+  ✔ T-27 Performance: page weight < 200 KB (incl. self-hosted font), only same-origin requests
+  ✔ T-28 Device emulation: iPhone 13 and Pixel 7 render without errors or overflow
+
+29/29 passed

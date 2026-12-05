@@ -10,11 +10,11 @@ All three files have the same key structure (checked by an automated test).
 | Meta | Page title, description (home, privacy, 404) | ✔ | ✔ | ✔ | Author |
 | Header | Navigation (7 items), language names, theme button labels, menu, skip link | ✔ | ✔ | ✔ | Author |
 | About | Name, programme, 3 intro paragraphs, 2 buttons | ✔ | ✔ | ✔ | Author (questionnaire) |
-| Education | KBTU, Information Systems, 3rd year since 2024, school (generalized), favourite course text | ✔ | ✔ | ✔ | Author |
+| Education | KBTU, Information Systems, 3rd year since 2024, School-Gymnasium No. 17 (Kokshetau), favourite course text | ✔ | ✔ | ✔ | Author |
 | Courses | Software Engineering, OOP, Cybersecurity Fundamentals, Web Development | ✔ | ✔ | ✔ | Author |
 | Projects | Lunokadr, Internet Banking, PawMatch: description, role, technologies, links | ✔ | ✔ | ✔ | Author; links are author's own public pages |
-| Interests | Football, Formula 1, Music, Films & series | ✔ | ✔ | ✔ | Author |
-| Plans | QA and testing, Cybersecurity | ✔ | ✔ | ✔ | Author |
+| Interests | Languages, soft skills, walks, films, restaurants, football, Formula 1, music | ✔ | ✔ | ✔ | Author |
+| Future | QA and testing, Cybersecurity | ✔ | ✔ | ✔ | Author |
 | Contact | GitHub and LinkedIn links, form labels, hints, 7 status/validation messages | ✔ | ✔ | ✔ | Author |
 | Privacy page | 6 paragraphs | ✔ | ✔ | ✔ | Author |
 | 404 page | Title, text, link | ✔ | ✔ | ✔ | Author |
@@ -24,8 +24,9 @@ All three files have the same key structure (checked by an automated test).
 
 | Asset | File | Source | Owner / licence |
 |---|---|---|---|
-| Orbit with four-point star (hero) | inline SVG in `app/templates/home.php` | Drawn in code for this project | Author, MIT (code) |
-| Glass butterfly (Interests) | inline SVG in `app/templates/home.php` | Drawn in code for this project | Author, MIT |
+| Atom-like plasma sphere with bracket notes (hero) | inline SVG in `app/templates/home.php` | Drawn in code for this project after the author's own reference picture | Author, MIT (code) |
+| Four glassy butterflies with sharp wings | inline SVG in `app/templates/layout.php` | Drawn in code for this project (the reference photo was **not** used — unknown author/licence) | Author, MIT |
+| Section decorations (dividers, orbit, planets, constellation, comet) | inline SVG / CSS | Written for this project | Author, MIT |
 | Comet trail (Contact) | inline SVG in `app/templates/home.php` | Drawn in code for this project | Author, MIT |
 | Static sparkles, sparkle cursor | CSS `clip-path` shapes in `assets/css/style.css` | Written for this project | Author, MIT |
 | Favicon | `assets/img/favicon.svg` | Drawn in code | Author, MIT |
@@ -33,9 +34,9 @@ All three files have the same key structure (checked by an automated test).
 | Mood board (poster, Pinterest images) | **not published** | Used only as colour/mood inspiration | Third parties — nothing copied |
 | Photographs | **none** | — | — |
 | Certificates / documents | **none** | — | — |
-| Fonts | system fonts (`-apple-system`, Segoe UI, Roboto) | Installed on the visitor's device | Not distributed by the site |
+| Font | Manrope variable font, self-hosted in `assets/fonts/` (iteration 5) | @fontsource-variable/manrope 5.1.1 | The Manrope Project Authors, SIL Open Font License 1.1 — `OFL-Manrope.txt` shipped with the files |
 
-No third-party photos, icons, fonts or libraries are shipped. No information or photos about other
+No third-party photos, icons or code libraries are shipped; the only third-party asset is the OFL-licensed Manrope font. No information or photos about other
 people are published (football players, drivers and artists are mentioned only by public name as
 interests; no images of them are used).
 
@@ -69,8 +70,8 @@ interests; no images of them are used).
 
 | Risk | Description | Assessment | Controls |
 |---|---|---|---|
-| Oversharing | A personal site tempts to publish too much (address, phone, school number, photos with friends). | Medium → Low after controls | Classification table above; no phone/e-mail patterns in content (automated test); school generalized; no photos of others |
-| Copyright | Mood-board images (poster, Pinterest) belong to other authors. | Low | They are not published; all graphics are original SVG/CSS drawn for this project; no third-party fonts or libraries |
+| Oversharing | A personal site tempts to publish too much (address, phone, school number, photos with friends). | Medium → Low after controls | Classification table above; no phone/e-mail patterns in content (automated test); school number published only after the author's decision; no photos of others |
+| Copyright | Mood-board images (poster, Pinterest) belong to other authors. | Low | They are not published; all graphics are original SVG/CSS drawn for this project; the only third-party asset is the Manrope font (OFL 1.1, licence file shipped) |
 | False claims | AI may "improve" the text with achievements or skills I do not have. | Medium → Low | AGENTS.md forbids inventing facts; every statement comes from my questionnaire; I reviewed all texts; no unverified achievements are listed |
 | Bias in generated text | AI wording can be over-promotional, gendered or culturally odd, especially in Kazakh. | Medium | Neutral, factual tone; I reviewed the Kazakh and Russian texts myself; AI assistance is disclosed in the footer and privacy page |
 | Account security | Hosting, GitHub and e-mail accounts could be compromised; DB password could leak. | Medium | Unique passwords + 2FA on GitHub and InfinityFree; DB credentials only in git-ignored `config.php`; no passwords in submission; prepared statements; CSRF |

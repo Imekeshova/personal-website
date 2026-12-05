@@ -1,0 +1,128 @@
+{
+  "_note": "My evaluation of each exchange (index = position in exchanges.json). Written from my own reactions in the next messages and from the checks I did; edit freely.",
+  "0": {
+    "phase": "Planning",
+    "title": "Read the assignment and explain what has to be done",
+    "eval": "Useful. It showed me that the website is only one of eight assessed tasks and that most of the grade is evidence (requirements, privacy, UML, tests, AI log, review, deployment). I compared the breakdown with the slides myself. The prompt it proposed was long; I answered with my own reference and facts instead."
+  },
+  "1": {
+    "phase": "Planning (design direction)",
+    "title": "Reference site, palette from another assistant",
+    "eval": "Correct reaction: it did not copy my classmate's website (very similar sites fail) and asked me for my real facts in a questionnaire. It could not open the reference site, which I accepted."
+  },
+  "2": {
+    "phase": "Implementation + testing + debugging",
+    "title": "Mood board + my real content → first working version",
+    "eval": "First usable output (tag v0.1): all eight tasks were started, the site worked in three languages and automated tests found and fixed three real defects (D-01…D-03). But the look was generic — I called it 'AI slop' in the next message. I checked every fact against what I had written; the school was first shown without the number."
+  },
+  "3": {
+    "phase": "Deployment (preview)",
+    "title": "Open the site in the browser",
+    "eval": "The cloud session cannot open a browser on my computer; it published a private preview link instead. That worked and I used it for all later reviews."
+  },
+  "4": {
+    "phase": "Refactoring (design)",
+    "title": "'Looks like AI slop' → one continuous night sky",
+    "eval": "Much closer to what I wanted (no boxes, glowing titles, darker sky), but the top navigation bar, the size of the colour spots and missing mouse effects still did not match my references — corrected in the next prompts."
+  },
+  "5": {
+    "phase": "Refactoring (design)",
+    "title": "Black/lilac moving background, no top tabs, mouse animation",
+    "eval": "Navigation moved to a side rail and the edges became black — accepted. A defect (menu flash on phones, D-05) was found by the tests, not by me."
+  },
+  "6": {
+    "phase": "Refactoring (design)",
+    "title": "'The gradient must float beautifully'",
+    "eval": "The background started to move, but the spots were too big and the FPS dropped — I asked for smaller, smoother light in the next message."
+  },
+  "7": {
+    "phase": "Debugging + refactoring",
+    "title": "Smaller spots, intro animation, FPS, theme bug, interests without tabs",
+    "eval": "Accepted: smoother sky, intro animation, Manrope font, interests as one list. The light theme that switched back to dark after a language change was a real bug (D-06); it was reproduced in a test before the fix."
+  },
+  "8": {
+    "phase": "Planning (references)",
+    "title": "Three reference prompts + two videos",
+    "eval": "I could only copy prompts, not code. The assistant could not watch videos directly and extracted frames. I interrupted it to report a more important bug."
+  },
+  "9": {
+    "phase": "Debugging + refactoring",
+    "title": "Language switch jumps to the end; 'be inspired, do not copy'",
+    "eval": "The bug (D-08) was found and fixed with a new test (T-04b). The references were used only for techniques (bracket notes, word reveal, framed contact), not copied — this is what I asked for."
+  },
+  "10": {
+    "phase": "Review + launch preparation",
+    "title": "'Finish it'",
+    "eval": "It started the agentic review and the report builder, but it was working inside my Internet Banking repository folder — I stopped it immediately (next message)."
+  },
+  "11": {
+    "phase": "Repository hygiene",
+    "title": "Move the site out of Internet Banking, do not touch GitHub",
+    "eval": "Done correctly: separate repository, nothing pushed, Internet Banking left clean. It could not write to my desktop from the cloud, so it sent me a zip."
+  },
+  "12": {
+    "phase": "Verification",
+    "title": "'Did you remove it from Internet Banking?'",
+    "eval": "It answered with evidence (git status of both repositories), not just 'yes'."
+  },
+  "13": {
+    "phase": "Implementation (draft)",
+    "title": "Entry page, portal transition, outlined name, butterflies everywhere",
+    "eval": "It implemented what I wrote, but not what I imagined. Rejected in the next message."
+  },
+  "14": {
+    "phase": "Review of AI output",
+    "title": "'This is terrible'",
+    "eval": "Good reaction: the draft was kept on a separate branch (draft-iteration-7) and it asked short concrete questions. I answered with pictures instead."
+  },
+  "15": {
+    "phase": "Refactoring (design)",
+    "title": "Back to the sphere; atom-like sphere and airy butterflies from my pictures",
+    "eval": "The sphere matched my picture well. Butterflies were still not like the photo — corrected twice later. The agentic review fixes were applied in the same iteration."
+  },
+  "16": {
+    "phase": "Content + design",
+    "title": "Languages, soft skills, butterflies, light-theme titles",
+    "eval": "Soft skills text was written from my words and accepted; light-theme titles became calm and readable. A typo the AI made in an SVG was caught by the tests (D-12)."
+  },
+  "17": {
+    "phase": "Content (privacy decision)",
+    "title": "'School 17'",
+    "eval": "My decision to publish the school number; it was updated in all three languages and in the privacy classification."
+  },
+  "18": {
+    "phase": "Refactoring (design)",
+    "title": "'Make the butterflies SHARP' (first attempt)",
+    "eval": "The AI misunderstood me and announced ROUND, soft wings — the opposite of what I asked. I interrupted it and repeated the request."
+  },
+  "19": {
+    "phase": "Refactoring (design)",
+    "title": "Sharp butterflies, smaller name, LinkedIn",
+    "eval": "Correct this time: pointed wings with tails, name slightly smaller, LinkedIn link added in kk/ru/en."
+  },
+  "20": {
+    "phase": "Refactoring (design)",
+    "title": "'Only the first screen is beautiful'",
+    "eval": "Sections 2–7 got the same space style (dividers, orbits, planets, comet). I later asked to remove the big section numbers — they were too much."
+  },
+  "21": {
+    "phase": "—",
+    "title": "(interrupted — re-sent with the second PDF in the next message)",
+    "eval": "—"
+  },
+  "22": {
+    "phase": "Testing + debugging + report",
+    "title": "Re-check all bugs, remove big numbers, make the report like my Practice #12",
+    "eval": "Numbers removed, two new defects found and fixed (D-13, D-14), outdated statements in the documentation corrected, report built in my familiar format. I still have to deploy the site and do the manual test with another person myself."
+  },
+  "23": {
+    "phase": "Content",
+    "title": "Fix the Kazakh intro, remove two texts, questions about e-mail and grade",
+    "eval": "Done in all three languages: the Kazakh sentence now reads as I wrote it, the paragraph about concrete examples and the sentence about Internet Banking requirements were removed. Tests re-run green. I decided myself which texts stay."
+  },
+  "24": {
+    "phase": "Quality",
+    "title": "'Make it so that I get the maximum grade'",
+    "eval": "The assistant checked the work against every point of the brief and listed what only I can still do (upload to InfinityFree, manual test with another person, screenshots of the hosted site)."
+  }
+}

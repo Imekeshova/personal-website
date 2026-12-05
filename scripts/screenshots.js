@@ -43,5 +43,8 @@ const settle = 3800; // opening animation + reveals
   await shot('10-desktop-ru-404', '/ru/no-such-page');
   await shot('11-mobile-kk-hero', '/kk/', { ...devices['iPhone 13'] });
   await shot('12-mobile-ru-menu', '/ru/', { ...devices['iPhone 13'] }, async (p) => { await p.tap('.nav-toggle'); await p.waitForTimeout(900); });
+  await shot('13-desktop-kk-education', '/kk/', {}, reveal('education'));
+  await shot('14-desktop-en-future-light', '/en/', { theme: 'light' }, reveal('plans'));
+  await shot('15-mobile-ru-projects-light', '/ru/', { ...devices['iPhone 13'], theme: 'light' }, reveal('projects'));
   await b.close();
 })().catch((e) => { console.error(e); process.exit(1); });

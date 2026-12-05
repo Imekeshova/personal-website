@@ -51,7 +51,6 @@
     "role": "Information Systems · KBTU",
     "lead": "I'm from Kokshetau and I'm a third-year student at KBTU. What interests me most in development is the backend: where an application keeps its data, how it checks what a user does, and what happens when something doesn't go to plan.",
     "more": [
-      "I like working through these questions with concrete examples. Can the same transfer be sent twice? Will two people see the same episode if one of them pauses the video? For me, a working program is made of details like these.",
       "Outside of studying, I watch football and Formula 1, listen to music and like to put on a series in the evening."
     ],
     "notes": [
@@ -181,7 +180,7 @@
       {
         "id": "soft-skills",
         "label": "Soft skills",
-        "text": "Responsibility, communication, enthusiasm and productivity — in our Internet Banking team project I was responsible for requirements and acceptance criteria."
+        "text": "Responsibility, communication, enthusiasm and productivity."
       },
       {
         "id": "walks",

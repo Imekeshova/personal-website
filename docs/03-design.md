@@ -174,7 +174,7 @@ generator.**
   validation.
 - Cons: the author must read messages in phpMyAdmin (free hosting cannot send e-mail). Accepted.
 
-**D5. Hand-made SVG/CSS decoration and system fonts instead of images, icon fonts or CSS frameworks.**
+**D5. Hand-made SVG/CSS decoration instead of images, icon fonts or CSS frameworks** (fonts: see D6).
 - Pros: originality (no copied assets), no licences to track, < 150 KB page, themeable via CSS
   variables, crisp on any screen.
 - Cons: more manual CSS; less pixel-identical typography across OSes. Accepted for minimalism.
@@ -190,7 +190,7 @@ generator.**
 | html-validate (tests only, not deployed) | `tests/` | MIT |
 | Manrope variable font (latin, cyrillic, cyrillic-ext subsets; via @fontsource-variable/manrope 5.1.1) | `public/assets/fonts/` | SIL Open Font License 1.1 (`OFL-Manrope.txt` shipped next to the files) |
 
-No third-party code, fonts, icons or images are deployed. Project code: MIT (see `LICENSE`).
+Apart from the Manrope font (OFL 1.1), no third-party code, icons or images are deployed. Project code: MIT (see `LICENSE`).
 Site texts: © Malika Imekeshova, all rights reserved.
 
 ## 6. Visual design system (iteration 2 — after the author's feedback)

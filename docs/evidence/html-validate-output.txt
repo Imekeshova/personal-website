@@ -1,0 +1,2 @@
+html-validate tests/artifacts/html/*.html  (6 pages: home kk/ru/en, privacy en, 404 ru) — 0 errors, 0 warnings
+exit 0

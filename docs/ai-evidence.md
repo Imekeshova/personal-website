@@ -28,6 +28,9 @@ Commit hashes refer to the `personal-website` repository.
 | 12 | Design draft (rejected) | Entry portal, outlined name, light trail, interests list |
 | 13 | Rollback + new sphere | Return to the sphere version; sphere and butterflies from my pictures |
 | 14 | Content + polish | Languages confirmed, soft skills, butterflies closer to the photo, light-theme titles, school No. 17 |
+| 15 | Refactoring (design) | Sharp-wing butterflies, smaller name, LinkedIn |
+| 16 | Refactoring (design) | Sections 2–7 made as rich as the first screen |
+| 17 | Testing + debugging + report | Remove big section numbers, re-check all bugs, build the report in the format of my previous practice report |
 
 ---
 
@@ -304,6 +307,26 @@ orbit badges and a constellation for subjects, a planet per project with an orbi
 star bullets for interests, a self-drawing comet between the two future plans. Checked on desktop,
 390 px and the light theme; the first comet crossed the text, so it was moved between the two star
 markers. All tests re-run: 50 unit, 29 e2e, html-validate and axe green.
+
+**My evaluation:** _fill in._
+
+---
+
+## Exchange 17 — Bug check, removing section numbers, report
+
+**Prompt (exact):**
+> [TSIS #01 assignment PDF + my Practice #12 report PDF as a format example] если что можно любой бестплны иснтрумент для деплоя Сайт размещён на бесплатном хостинге InfinityFree; хостинг может вести собственные технические журналы сервера. пон? пожалуйста перепроевсь все баги а также просюа убрать все большие цифры на владка 01 02 03 итд а в боковм меню где первкелбюмение они путь остаются  я надеюсь ты меня понял и нужно кажется реопрт сделать вот пример формоления примерно на эту стурктуру смотрю и отчет сделай если в таске не енпаисан отчет то не добавляй
+
+**Response:** Confirmed that the hosting sentence is already on the privacy page in all three
+languages. Removed the large outlined numbers from sections 02–07 (the numbers stay in the side
+navigation). Ran an exploratory check of 7 pages × 6 widths (320–1920 px) × 2 themes for console
+errors, failed requests, horizontal scroll, clipped or off-screen text and broken links, and looked at
+tablet screenshots; found and fixed D-13 (constellation over the intro text at 768 px) and D-14 (long
+Kazakh intro appearing too slowly). Also found that several documents no longer matched the site
+(interest "tabs", four interests, system fonts, manual 90-day deletion, "GitHub remote" backup,
+"three browser engines" claim) and corrected them. Built 01_Report.pdf in the structure of my
+Practice #12 report (header block, Task #01–#08, numbered screenshots, Appendix A/B), because the
+assignment requires 01_Report.pdf. Re-ran all tests: 50 unit, 29 e2e, html-validate, axe — all green.
 
 **My evaluation:** _fill in._
 
