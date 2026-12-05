@@ -192,7 +192,7 @@
         var span = document.createElement('span');
         span.className = 'w';
         span.textContent = word;
-        span.style.setProperty('--wd', (0.25 + i * 0.03).toFixed(2) + 's');
+        span.style.setProperty('--wd', (0.25 + i * Math.min(0.03, 1.1 / words.length)).toFixed(2) + 's'); // long (Kazakh) leads finish in ~1.3 s too
         p.appendChild(span);
         if (i < words.length - 1) p.appendChild(document.createTextNode(' '));
       });

@@ -1,6 +1,7 @@
 # T8. Deployment and launch (InfinityFree)
 
-Nothing is bought: free InfinityFree hosting + free subdomain + free SSL.
+Nothing is bought: free InfinityFree hosting + free subdomain + free SSL. Only free tools are used for
+the upload: the InfinityFree File Manager in the browser, or the free FTP client FileZilla.
 
 ## 1. Create the hosting account
 1. Register at <https://dash.infinityfree.com> (use a strong unique password + enable 2FA if offered).
@@ -37,7 +38,7 @@ Nothing is bought: free InfinityFree hosting + free subdomain + free SSL.
 ## 5. Verify the deployed site
 Fill §6 "Deployed-site checks" P-01 … P-08 in `docs/04-testing.md` and take screenshots:
 1. Home in kk, ru, en (desktop) — dark theme; one in light theme.
-2. Phone screenshots: home + open menu + interests tabs + form error.
+2. Phone screenshots: home + open menu + interests + form error.
 3. Form success message + the new row in phpMyAdmin (blur the e-mail column in the screenshot).
 4. 404 page and privacy page.
 5. Browser padlock / certificate dialog showing HTTPS.
@@ -45,8 +46,10 @@ Fill §6 "Deployed-site checks" P-01 … P-08 in `docs/04-testing.md` and take s
 ## 6. Tag the release and record launch evidence
 ```
 git tag -a v1.0 -m "Release submitted for TSIS #01"
-git push origin main --tags
+scripts/release.sh v1.0          # dist/htdocs-v1.0.zip = exactly what was uploaded
 ```
+The tag and the release zip archive the submitted version. If the repository is also published on
+GitHub, push the tag too (`git push origin main --tags`).
 Record below:
 
 | Item | Value |
@@ -62,5 +65,6 @@ Record below:
 - InfinityFree may show a short browser check ("security challenge") to new visitors and blocks some
   automated tools (curl, uptime monitors). This is the host's anti-bot system, not the site.
 - Daily hit limits and occasional downtime on the free plan; no SLA.
-- No cron → the 90-day message deletion is a manual SQL command (see `sql/schema.mysql.sql`).
+- No cron → messages older than 90 days are deleted by the application itself after each new message
+  (review R-4); if no new messages arrive, old ones stay until the next one (or a manual SQL command).
 - No SSH / server-side Git → updates are uploaded through File Manager/FTP.

@@ -11,7 +11,7 @@ Repository:              {{REPO}}
 Final release tag:       {{TAG}}
 Final commit:            {{COMMIT}}
 
-Test credentials:        none - the site has no login (authentication is out of scope by design, see report D3).
+Test credentials:        none - the site has no login (authentication is out of scope by design, see report, design decision D3).
 
 How to try the contact form:
   Open the Contact section, submit once with a wrong e-mail (translated errors appear),
@@ -22,7 +22,7 @@ How to try the contact form:
 Known limitations:
   - Free InfinityFree hosting: no e-mail sending (PHP mail() disabled) - messages are only stored in MySQL.
   - InfinityFree may show its own browser check page to new visitors and blocks some automated tools.
-  - The 90-day deletion of contact messages is a manual SQL command (no cron on the free plan).
+  - No cron on the free plan: messages older than 90 days are deleted by the site after each new message.
   - Automated tests ran in Chromium only; Firefox and Safari were checked manually (report section T6, M-03).
   - The opening animation, moving background, butterflies and sparkle cursor are switched off when the
     operating system asks for reduced motion.

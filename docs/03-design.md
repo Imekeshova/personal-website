@@ -9,15 +9,18 @@
 │     ├── #education              02 Education
 │     ├── #subjects               03 Courses
 │     ├── #projects               04 Projects
-│     ├── #interests              05 Interests (4 tabs)
-│     ├── #plans                  06 Plans
-│     └── #contact                07 Contact (GitHub + form)
+│     ├── #interests              05 Interests (list of 8)
+│     ├── #plans                  06 Future ("В будущем")
+│     └── #contact                07 Contact (GitHub, LinkedIn + form)
 ├── /kk/privacy/  /ru/privacy/  /en/privacy/     Privacy statement
 ├── POST /{lang}/contact          Form handler → 303 redirect back to /{lang}/#contact
 └── anything else                 404 page (language from URL prefix if present)
 ```
 
 ## 2. Low-fidelity wireframes
+
+These are the wireframes approved before coding (checkpoint #02). The final layout keeps the same
+section order and content blocks; the visual changes of iterations 3–9 are listed in §§6–12.
 
 Desktop (≥ 860 px):
 
@@ -73,7 +76,7 @@ Mobile (< 860 px):
 │      ( ─✦─ ) (smaller)   │
 ├──────────────────────────┤
 │ cards in one column      │
-│ tabs scroll horizontally │
+│ interests as one list    │
 │ form fields full width   │
 └──────────────────────────┘
 ```
@@ -110,12 +113,14 @@ Static: assets/css/style.css, assets/js/main.js, assets/img/favicon.svg
 | Pages | `home.php`, `privacy.php`, `notfound.php` | Page bodies |
 | Content | `public/content/*.json` | All texts per language (separate from presentation) |
 | Styles | `public/assets/css/style.css` | Design tokens for dark/light themes, layout, components |
-| Behaviour | `public/assets/js/main.js` | Theme toggle, menu, tabs, form validation, sparkle cursor, reveal |
+| Behaviour | `public/assets/js/main.js` | Theme toggle, mobile menu with focus trap, active section, form validation, sparkle cursor, reveal |
 
 ### Navigation
 
-Sticky header with 7 anchor links (`/{lang}/#section`, so they also work from the privacy and 404
-pages). Below 860 px the links collapse behind a menu button (`aria-expanded`). Without JavaScript
+Final version: a quiet rail of numbered section dots on the right (desktop) with 7 anchor links
+(`/{lang}/#section`, so they also work from the privacy and 404 pages); on phones the same links open
+from a floating menu button (`aria-expanded`, focus trap). Languages and theme sit in a small fixed
+capsule in the top-right corner (first version: a sticky header, replaced in iteration 6). Without JavaScript
 the nav is always visible (progressive enhancement). Each section has `scroll-margin-top` so the
 sticky header does not cover headings. A skip link jumps to `<main>`.
 
@@ -204,7 +209,7 @@ Changes:
   interests as plain text; the contact form is the only glass panel.
 - **Cursor**: trail of up to 14 white stars and round glints with violet halo + a soft light that
   follows the mouse; one burst per click / tap.
-- **Transitions**: sections fade and rise in (1.1 s ease-out, staggered), tab panels fade in,
+- **Transitions**: sections fade and rise in (1.1 s ease-out, staggered), the intro appears word by word,
   buttons glow on hover. Everything above is switched off with `prefers-reduced-motion`.
 
 | Token | Dark (default) | Light ("lilac dawn") |
@@ -322,7 +327,7 @@ into sections 2–7 without adding cards or clutter.
 |---|---|---|
 | All butterflies | Rounded wing lobes | Pointed, swept wings (forewing ends in a sharp tip, hindwing in a tail); same glassy gradients, veins and slow flap |
 | Hero | Name `clamp(52px, 8vw, 112px)` | `clamp(44px, 7vw, 98px)` |
-| Every section 02–07 | Title only | Giant outlined number behind the title (`.sec-num`, decorative, `aria-hidden`); a thin glowing divider with a pulsing four-point star between sections |
+| Every section 02–07 | Title only | A thin glowing divider with a pulsing four-point star between sections. (Giant outlined numbers behind the titles were tried and removed in iteration 9 at the author's request; the numbers stay only in the side navigation.) |
 | Education | Timeline + quote line | Timeline nodes pulse; favourite course in a glass panel with a slowly rotating orbit |
 | Subjects | Plain numbers | Numbers in small glowing "orbit" badges (tilt on hover); a constellation drawn in the empty corner when the section appears |
 | Projects | Text columns | Each project has its own small planet with a ring (three hues); a dashed orbit line joins them |

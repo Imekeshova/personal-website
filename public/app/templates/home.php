@@ -145,7 +145,6 @@ $newTab = $c['ui']['new_tab'];
     <!-- Education -->
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
-        <span class="sec-num" aria-hidden="true">02</span>
         <h2 class="section-title glow reveal-title" id="education-title"><span class="line"><span class="line-inner"><?= e($c['education']['title']) ?></span></span></h2>
         <div class="edu-grid">
           <ol class="timeline reveal">
@@ -169,7 +168,6 @@ $newTab = $c['ui']['new_tab'];
     <!-- Courses -->
     <section class="section" id="subjects" aria-labelledby="subjects-title">
       <div class="container">
-        <span class="sec-num" aria-hidden="true">03</span>
         <svg class="constellation" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
           <polyline class="reveal-draw" pathLength="1" points="14,96 78,58 142,74 206,28 268,46 306,104" fill="none"/>
           <circle cx="14" cy="96" r="2.2"/><circle cx="78" cy="58" r="3"/><circle cx="142" cy="74" r="2.2"/>
@@ -194,7 +192,6 @@ $newTab = $c['ui']['new_tab'];
     <!-- Projects -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <span class="sec-num" aria-hidden="true">04</span>
         <h2 class="section-title glow reveal-title" id="projects-title"><span class="line"><span class="line-inner"><?= e($c['projects']['title']) ?></span></span></h2>
         <div class="projects">
 <?php foreach ($c['projects']['items'] as $pi => $project): ?>
@@ -227,7 +224,6 @@ $newTab = $c['ui']['new_tab'];
     <!-- Interests -->
     <section class="section" id="interests" aria-labelledby="interests-title">
       <div class="container">
-        <span class="sec-num" aria-hidden="true">05</span>
         <h2 class="section-title glow reveal-title" id="interests-title"><span class="line"><span class="line-inner"><?= e($c['interests']['title']) ?></span></span></h2>
         <ul class="interest-list">
 <?php foreach ($c['interests']['items'] as $item): ?>
@@ -244,7 +240,6 @@ $newTab = $c['ui']['new_tab'];
     <!-- Plans -->
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="container">
-        <span class="sec-num" aria-hidden="true">06</span>
         <h2 class="section-title glow reveal-title" id="plans-title"><span class="line"><span class="line-inner"><?= e($c['plans']['title']) ?></span></span></h2>
         <div class="plan-wrap">
         <svg class="plan-comet" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -295,7 +290,6 @@ $newTab = $c['ui']['new_tab'];
       <div class="contact-nebula" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="contact-grid">
         <div>
-          <span class="sec-num" aria-hidden="true">07</span>
         <h2 class="section-title glow reveal-title" id="contact-title"><span class="line"><span class="line-inner"><?= e($c['contact']['title']) ?></span></span></h2>
           <p class="contact-lead reveal"><?= e($c['contact']['lead']) ?></p>
           <ul class="contact-links reveal">

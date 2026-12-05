@@ -644,18 +644,7 @@ g + g .flow { animation-duration: 7s; animation-direction: reverse; }
 
 /* ---------- Richer sections (iteration 8): same visual language as the first screen ---------- */
 
-/* giant outlined section number behind each title */
 .section > .container { position: relative; }
-.sec-num {
-  position: absolute; left: -.06em; top: -.62em; z-index: -1;
-  font-size: clamp(110px, 16vw, 230px); font-weight: 800; line-height: 1; letter-spacing: -0.06em;
-  color: var(--bg);
-  -webkit-text-stroke: 1.5px var(--num-stroke, rgba(185, 168, 255, .22));
-  paint-order: stroke fill;
-  pointer-events: none; user-select: none;
-}
-.contact-card .sec-num { top: -.45em; }
-[data-theme="light"] .sec-num { --num-stroke: rgba(75, 49, 168, .16); }
 
 /* glowing divider with a star between sections */
 .section + .section::before {
@@ -699,6 +688,7 @@ g + g .flow { animation-duration: 7s; animation-direction: reverse; }
 .constellation circle:nth-of-type(2n) { animation-delay: 1.3s; }
 .constellation .c-bright { filter: drop-shadow(0 0 6px var(--glow-a)); }
 [data-theme="light"] .constellation circle { fill: var(--lilac); }
+@media (max-width: 900px) { .constellation { display: none; } } /* would cross the intro text on tablets */
 
 /* projects: a small planet per project and an orbit line joining them */
 .projects { position: relative; }
@@ -877,7 +867,6 @@ g + g .flow { animation-duration: 7s; animation-direction: reverse; }
   body { font-size: 16px; }
   .course-list, .plan-grid, .interest-list { grid-template-columns: 1fr; gap: 28px; }
   .plan-comet, .constellation { display: none; }
-  .sec-num { font-size: 96px; top: -.5em; }
   .projects { gap: 60px; }
   .glass { padding: 22px; }
   .hero-visual { width: min(260px, 76%); }

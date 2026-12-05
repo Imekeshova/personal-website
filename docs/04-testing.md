@@ -5,7 +5,7 @@
 | Level | Tool | What | Command |
 |---|---|---|---|
 | Unit | Plain PHP script | Router, language detection, content parity and privacy scan, escaping, validation, contact handler with SQLite | `php tests/unit.php` |
-| End-to-end | Playwright (Chromium) | Real browser against the PHP dev server: navigation, 3 languages, form, tabs, themes, responsive, 404 | `npm test` |
+| End-to-end | Playwright (Chromium) | Real browser against the PHP dev server: navigation, 3 languages, form, themes, responsive, 404 | `npm test` |
 | Accessibility | axe-core 4.10 inside Playwright | WCAG 2.0/2.1 A+AA + best practices, 5 pages × 2 themes | part of `npm test` (T-22) |
 | Markup | html-validate 8 | HTML of home (kk/ru/en), privacy, 404 | `npm run validate` |
 | Security | Playwright + fetch | Headers, CSRF, XSS, access to internal files, SQL injection (unit) | part of both suites |
@@ -34,7 +34,7 @@ Firefox and Safari engines were not available in the automated environment → c
 | AC-06 | FR-05 | T-07 ≥ 4 courses in each language | PASS |
 | AC-07 | FR-06 | T-08 new tab + `rel="noopener noreferrer"` + https + technologies | PASS |
 | AC-08 | FR-07 | T-10 all eight interests visible as a list | PASS |
-| AC-09 | FR-07 | T-11 JS disabled: 4 panels + nav visible | PASS |
+| AC-09 | FR-07 | T-11 JS disabled: all interests + nav visible | PASS |
 | AC-10 | FR-09, FR-10 | T-12 client errors (kk), focus first invalid; T-13 server errors without JS | PASS (after D-01) |
 | AC-11 | FR-09, FR-10 | T-14 valid message stored, success shown; unit: stored row, CSRF rotation | PASS |
 | AC-12 | FR-10, NFR-09 | T-15 DB down → friendly message, text kept, no stack trace | PASS |
@@ -101,7 +101,7 @@ does not help. Record time, problems and quotes.
 | M-02 | "Switch the site to English while you are in Projects" | Stays in Projects | | |
 | M-03 | Open the site in Firefox and Safari (or iPhone) and look through all sections | Same layout, no broken parts | | |
 | M-04 | "Send Malika a message" — first with a wrong e-mail, then correctly | Clear error, then success | | |
-| M-05 | "Use only the keyboard (Tab/Enter/arrows) to open the Music tab" | Possible, focus visible | | |
+| M-05 | "Use only the keyboard (Tab/Enter) to reach the contact form and the LinkedIn link" | Possible, focus always visible | | |
 | M-06 | "Read the Kazakh text in Courses and Plans — does anything sound unnatural?" | Natural Kazakh | | |
 
 Tester's comments: _…_
@@ -119,7 +119,7 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | P-03 | All 7 menu links, language switcher on home, privacy and 404 pages | |
 | P-04 | CSS, JS, favicon load (DevTools → Network: no 404) | |
 | P-05 | Contact form: invalid input errors; valid message appears in phpMyAdmin table | |
-| P-06 | Mobile layout on a real phone (menu, tabs, form) | |
+| P-06 | Mobile layout on a real phone (menu, language switch, form) | |
 | P-07 | `/app/config.php`, `/content/ru.json` → 403 Forbidden | |
 | P-08 | Security headers present (DevTools → Network → Response headers: CSP, X-Frame-Options) | |
 
@@ -139,7 +139,9 @@ Run after uploading (see `docs/06-deployment.md`). URL: **https://_____.freedev.
 | D-10 | Agentic review R-1 | A quick resubmit after a server error was silently dropped while "Thank you!" was shown. | Time trap restarted on every re-render. | See review R-1. | see git log | unit test PASS |
 | D-11 | Agentic review R-2 | Language links had no accessible name on phones. | Full name hidden with `display:none`. | See review R-2. | see git log | T-22 @390 px PASS |
 | D-12 | T-02 + html-validate (iteration 7) | Browser console error and invalid HTML after redrawing the butterflies. | A closing quote was lost in an SVG `d` attribute during the edit. | Quote restored. | see git log | T-02, validator PASS |
-| D-13 | Manual test | _to fill_ | | | | |
+| D-13 | Exploratory check at 768 px (iteration 9) | The new constellation crossed the intro text of Subjects on tablets. | Hidden only below 720 px. | Hidden below 900 px. | see git log | screenshot 768/1024 px, T-17 PASS |
+| D-14 | Exploratory check (iteration 9) | The long Kazakh hero text was still appearing word by word after 3.5 s. | Fixed 0.03 s step per word. | Step capped so any text finishes in about 1.3 s. | see git log | T-02, T-20 PASS |
+| D-15 | Manual test | _to fill_ | | | | |
 
 Test-environment issues (not product defects): Playwright's stability check repeatedly restarted
 CSS smooth scrolling on long jumps; tests that measure or click far down the page run with

@@ -69,7 +69,7 @@ In scope:
 | FR-06 | The Projects section shows each project with description, my role (where relevant), technologies and links that are safe to publish; external links open in a new tab with `rel="noopener noreferrer"`. | Must |
 | FR-07 | The Interests section shows all interests at once as a simple list (title + one line): languages, soft skills, walks, films, restaurants, football, Formula 1, music. No tabs or clicking. | Must |
 | FR-08 | The "Future" section ("В будущем" / "Болашақта") describes future study / career directions (QA and testing, cybersecurity). | Must |
-| FR-09 | The Contact section shows a professional link (GitHub) and a contact form (name, e-mail, message) that validates input on the client and on the server and stores valid messages in the database. | Must |
+| FR-09 | The Contact section shows professional links (GitHub, LinkedIn) and a contact form (name, e-mail, message) that validates input on the client and on the server and stores valid messages in the database. | Must |
 | FR-10 | The form shows translated validation and status messages (success, invalid field, expired session, rate limit, service unavailable). | Must |
 | FR-11 | A privacy page explains what data the site stores, why, for how long, and states that texts were prepared with an AI assistant and reviewed by the author. | Must |
 | FR-12 | A visitor can switch between dark (default) and light themes; the choice is remembered in the browser. | Should |
@@ -108,8 +108,8 @@ In scope:
 - AC-07: **Given** the Projects section, **when** I click a project link, **then** it opens in a new tab and the link has `rel="noopener noreferrer"`; every project shows technologies. (FR-06)
 
 **US-05 — Browsing interests.** As a visitor, I want to see all of the author's interests at a glance without clicking.
-- AC-08: **Given** the Interests section in any language, **when** it is displayed, **then** Football, Formula 1, Music and Films & series are all visible at once (no tabs) and their texts differ in length by less than 1.6×. (FR-07)
-- AC-09: **Given** JavaScript is disabled, **when** I open the Interests section, **then** all four interest texts are readable. (FR-07)
+- AC-08: **Given** the Interests section in any language, **when** it is displayed, **then** all eight interests (languages, soft skills, walks, films, restaurants, football, Formula 1, music) are visible at once as a list, without tabs or clicking. (FR-07)
+- AC-09: **Given** JavaScript is disabled, **when** I open the Interests section, **then** all eight interest texts and the navigation are readable. (FR-07)
 
 **US-06 — Contacting the author.** As a visitor, I want to send a message without seeing the author's e-mail address.
 - AC-10: **Given** the contact form, **when** I submit it with an empty name, an invalid e-mail and a 3-character message, **then** the form is not sent and three translated error messages are shown next to the fields, with focus on the first invalid field. (FR-09, FR-10)
@@ -137,7 +137,7 @@ In scope:
 | B-05 | Contact form: validation, CSRF, DB storage | FR-09, FR-10 | Must | 1 | Done |
 | B-06 | Privacy page, 404 page | FR-11, FR-13 | Must | 1 | Done |
 | B-07 | Visual design: palette, glow, SVG art, dark/light | FR-12 | Should | 1 | Done |
-| B-08 | Accessibility pass (skip link, focus, ARIA tabs) | NFR-03 | Must | 2 | Done |
+| B-08 | Accessibility pass (skip link, focus, ARIA) | NFR-03 | Must | 2 | Done |
 | B-09 | Sparkle cursor, reveal animations, reduced motion | FR-14 | Could | 2 | Done |
 | B-10 | Automated tests + traceability table | NFR-01–NFR-09 | Must | 2 | Done |
 | B-11 | Manual user test with another person, fixes | all | Must | 2 | Pending (author) |
