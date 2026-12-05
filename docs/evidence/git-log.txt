@@ -1,0 +1,286 @@
+Git history of personal-website (exported 2026-12-05 from the local repository; tags: v0.1 )
+
+065abc9  2026-12-05 13:46  Content edits, report builder (Practice #12 format), AI evidence extraction, final screenshots
+
+ docs/01-requirements.md                                         |  12 +-
+ docs/02-content-privacy-ethics.md                               |  19 +-
+ docs/03-design.md                                               |   4 +-
+ docs/04-testing.md                                              |   4 +-
+ docs/07-reflection.md                                           |  59 ++--
+ docs/ai-evidence.md                                             |  23 ++
+ docs/ai-log.md                                                  |   3 +-
+ docs/diagrams/component.svg                                     |   1 +
+ docs/diagrams/sequence-contact.svg                              |   1 +
+ docs/diagrams/sitemap.svg                                       |   1 +
+ docs/diagrams/use-case.svg                                      |   1 +
+ docs/evidence/e2e-output.txt                                    |  32 ++
+ docs/evidence/evaluations.json                                  | 128 ++++++++
+ docs/evidence/exchanges.json                                    | 469 ++++++++++++++++++++++++++++
+ docs/evidence/html-validate-output.txt                          |   2 +
+ docs/evidence/unit-output.txt                                   |  59 ++++
+ docs/report/01_Report.md                                        | 468 +++++++++++++++++++++++++++
+ docs/screenshots/final-01-desktop-kk-hero.png                   | Bin 0 -> 671481 bytes
+ docs/screenshots/final-02-desktop-ru-hero.png                   | Bin 0 -> 663520 bytes
+ docs/screenshots/final-03-desktop-en-hero-light.png             | Bin 0 -> 1318490 bytes
+ docs/screenshots/final-04-desktop-ru-courses.png                | Bin 0 -> 618510 bytes
+ docs/screenshots/final-05-desktop-en-projects.png               | Bin 0 -> 693180 bytes
+ docs/screenshots/final-06-desktop-kk-interests.png              | Bin 0 -> 553370 bytes
+ docs/screenshots/final-07-desktop-ru-contact.png                | Bin 0 -> 683935 bytes
+ docs/screenshots/final-08-desktop-ru-form-errors.png            | Bin 0 -> 690398 bytes
+ docs/screenshots/final-09-desktop-ru-privacy.png                | Bin 0 -> 602512 bytes
+ docs/screenshots/final-10-desktop-ru-404.png                    | Bin 0 -> 478857 bytes
+ docs/screenshots/final-11-mobile-kk-hero.png                    | Bin 0 -> 1066819 bytes
+ docs/screenshots/final-12-mobile-ru-menu.png                    | Bin 0 -> 412988 bytes
+ docs/screenshots/final-13-desktop-kk-education.png              | Bin 0 -> 532278 bytes
+ docs/screenshots/final-14-desktop-en-future-light.png           | Bin 0 -> 1267096 bytes
+ docs/screenshots/final-15-mobile-ru-projects-light.png          | Bin 0 -> 2292626 bytes
+ .../{desktop-en-light.png => v0.1-desktop-en-light.png}         | Bin
+ .../{desktop-kk-interests.png => v0.1-desktop-kk-interests.png} | Bin
+ .../{desktop-ru-dark.png => v0.1-desktop-ru-dark.png}           | Bin
+ .../screenshots/{mobile-kk-dark.png => v0.1-mobile-kk-dark.png} | Bin
+ public/content/en.json                                          |   3 +-
+ public/content/kk.json                                          |   5 +-
+ public/content/ru.json                                          |   3 +-
+ scripts/build-report.js                                         | 322 ++++++++++++-------
+ scripts/extract-ai-evidence.py                                  |  50 +++
+ scripts/screenshots.js                                          |   3 +
+ 42 files changed, 1508 insertions(+), 164 deletions(-)
+1f92bc2  2026-12-05 13:29  Iteration 9: remove big section numbers, bug check fixes (D-13, D-14), align docs with the final site
+
+ docs/01-requirements.md       |  8 ++++----
+ docs/03-design.md             | 23 ++++++++++++++---------
+ docs/04-testing.md            | 12 +++++++-----
+ docs/04_Demo.template.txt     |  4 ++--
+ docs/06-deployment.md         | 12 ++++++++----
+ public/app/templates/home.php |  6 ------
+ public/assets/css/style.css   | 13 +------------
+ public/assets/js/main.js      |  2 +-
+ 8 files changed, 37 insertions(+), 43 deletions(-)
+40d046d  2026-12-02 12:49  Iteration 8: sharp butterflies, smaller name, LinkedIn, richer sections 2-7
+
+ docs/02-content-privacy-ethics.md |   7 ++--
+ docs/03-design.md                 |  24 +++++++++++++-
+ docs/ai-evidence.md               |  29 +++++++++++++++++
+ docs/ai-log.md                    |   3 +-
+ public/app/templates/home.php     |  32 +++++++++++++++++--
+ public/app/templates/layout.php   |  15 +++++----
+ public/assets/css/style.css       | 100 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ public/content/en.json            |   4 +++
+ public/content/kk.json            |   4 +++
+ public/content/ru.json            |   4 +++
+ 10 files changed, 206 insertions(+), 16 deletions(-)
+6557611  2026-12-02 12:34  Document content decisions, D-12 and exchange 14
+
+ docs/02-content-privacy-ethics.md |  2 +-
+ docs/04-testing.md                |  3 ++-
+ docs/ai-evidence.md               | 19 +++++++++++++++++++
+ 3 files changed, 22 insertions(+), 2 deletions(-)
+f1e20ed  2026-12-02 12:34  Redraw butterflies after the author's photo, calmer light-theme titles, soft skills, school No. 17
+
+ public/app/templates/layout.php | 47 ++++++++++++++++++++++++++++-------------------
+ public/assets/css/style.css     | 22 +++++++++++-----------
+ public/content/en.json          |  4 ++--
+ public/content/kk.json          |  4 ++--
+ public/content/ru.json          |  4 ++--
+ 5 files changed, 45 insertions(+), 36 deletions(-)
+36702fa  2026-12-02 12:06  Update README for iteration 7
+
+ README.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+e1f8623  2026-12-02 12:06  Document iteration 7, agentic review decisions and rejected draft
+
+ docs/01-requirements.md   | 13 +++++++------
+ docs/03-design.md         | 20 ++++++++++++++++++++
+ docs/04-testing.md        | 20 +++++++++++---------
+ docs/05-agentic-review.md |  2 +-
+ docs/06-deployment.md     |  2 +-
+ docs/ai-evidence.md       | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ docs/ai-log.md            |  4 ++--
+ 7 files changed, 88 insertions(+), 19 deletions(-)
+a4ae6b9  2026-12-02 12:06  Restore sphere hero with atom-like plasma and glassy butterflies; apply review fixes
+
+ docs/05-agentic-review.md       |  56 +++++++++++++------
+ public/.htaccess                |   2 +
+ public/app/config.example.php   |   3 +-
+ public/app/contact.php          |  61 +++++++++++++++++----
+ public/app/security.php         |   3 +-
+ public/app/templates/home.php   | 128 +++++++++++++++++++++++++++++--------------
+ public/app/templates/layout.php |  44 +++++++++------
+ public/app/view.php             |   2 +-
+ public/assets/css/style.css     | 176 +++++++++++++++++++++++++++++-------------------------------
+ public/assets/js/main.js        |  28 ++++++++--
+ public/content/en.json          | 102 +++++++++++++++++++++++++++--------
+ public/content/kk.json          | 102 +++++++++++++++++++++++++++--------
+ public/content/ru.json          | 102 +++++++++++++++++++++++++++--------
+ tests/e2e.js                    |  39 ++++++++------
+ tests/fixtures/config.test.php  |   2 +-
+ tests/unit.php                  |  36 ++++++++++++-
+ 16 files changed, 628 insertions(+), 258 deletions(-)
+983d7c3  2026-12-02 10:38  Add report builder, Mermaid diagrams, AI evidence, demo template and reflection draft
+
+ docs/04_Demo.template.txt          |   29 +
+ docs/07-reflection.md              |   42 ++
+ docs/ai-evidence.md                |  225 +++++++
+ docs/diagrams/component.mmd        |   35 ++
+ docs/diagrams/sequence-contact.mmd |   39 ++
+ docs/diagrams/sitemap.mmd          |    6 +
+ docs/diagrams/use-case.mmd         |   23 +
+ package-lock.json                  | 1774 ++++++++++++++++++++++++++++++++++++++++++++++++++------
+ package.json                       |    4 +-
+ scripts/build-report.js            |  164 ++++++
+ scripts/screenshots.js             |   47 ++
+ 11 files changed, 2224 insertions(+), 164 deletions(-)
+689af3a  2026-12-02 08:47  Document iteration 6 and defects D-08, D-09
+
+ docs/03-design.md  | 22 ++++++++++++++++++++++
+ docs/04-testing.md |  7 +++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+5a9abc0  2026-12-02 08:47  Add plasma orb with blueprint annotations, word reveal and framed contact card
+
+ public/app/templates/home.php   | 101 ++++++++++++++++++++++++------------
+ public/app/templates/layout.php |   7 ++-
+ public/assets/css/style.css     | 170 +++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ public/assets/js/main.js        |  38 ++++++++++++--
+ public/content/en.json          |  14 +++++
+ public/content/kk.json          |  14 +++++
+ public/content/ru.json          |  14 +++++
+ tests/e2e.js                    |  17 ++++++
+ tests/unit.php                  |   2 +-
+ 9 files changed, 318 insertions(+), 59 deletions(-)
+070de9c  2026-12-02 08:34  Document iteration 5, decision D6 and defects D-06, D-07
+
+ docs/01-requirements.md | 11 ++++++-----
+ docs/03-design.md       | 22 ++++++++++++++++++++++
+ docs/04-testing.md      | 10 ++++++----
+ 3 files changed, 34 insertions(+), 9 deletions(-)
+e8ecd6b  2026-12-02 08:34  Add opening animation, masked text reveal, Manrope font and lighter CSS sky
+
+ package-lock.json                                          |   8 +
+ package.json                                               |   1 +
+ public/app/templates/home.php                              |  73 ++--
+ public/app/templates/layout.php                            |  81 +++--
+ public/app/templates/notfound.php                          |   2 +-
+ public/app/templates/privacy.php                           |   2 +-
+ public/assets/css/style.css                                | 621 ++++++++++++++++-----------------
+ public/assets/fonts/OFL-Manrope.txt                        |  93 +++++
+ public/assets/fonts/manrope-cyrillic-ext-wght-normal.woff2 | Bin 0 -> 2500 bytes
+ public/assets/fonts/manrope-cyrillic-wght-normal.woff2     | Bin 0 -> 14204 bytes
+ public/assets/fonts/manrope-latin-wght-normal.woff2        | Bin 0 -> 24376 bytes
+ public/assets/js/main.js                                   | 219 +++---------
+ public/content/en.json                                     |   4 +-
+ public/content/kk.json                                     |   4 +-
+ public/content/ru.json                                     |   4 +-
+ tests/e2e.js                                               |  52 +--
+ 16 files changed, 577 insertions(+), 587 deletions(-)
+33cd4fc  2026-12-02 08:11  Replace slow CSS haze with a flowing canvas gradient; keep text contrast above 5:1
+
+ docs/03-design.md               | 11 +++++++++
+ public/app/templates/layout.php |  1 +
+ public/assets/css/style.css     | 17 +++++++++++++-
+ public/assets/js/main.js        | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 106 insertions(+), 1 deletion(-)
+b7ce914  2026-12-02 07:38  Document iteration 3 and defect D-05
+
+ docs/01-requirements.md |  6 ++++--
+ docs/03-design.md       | 14 ++++++++++++++
+ docs/04-testing.md      |  5 +++--
+ 3 files changed, 21 insertions(+), 4 deletions(-)
+5f7a72c  2026-12-02 07:38  Move navigation to a side rail, add black-edged violet haze and mouse parallax
+
+ public/app/templates/layout.php |  43 ++++----
+ public/assets/css/style.css     | 361 ++++++++++++++++++++++++++++++++++++------------------------
+ public/assets/js/main.js        |  37 +++++--
+ tests/e2e.js                    |   3 +-
+ 4 files changed, 271 insertions(+), 173 deletions(-)
+ef24c36  2026-12-02 07:21  Document iteration 2 design changes and defect D-04
+
+ docs/03-design.md  | 54 +++++++++++++++++++++++++++++++-----------------------
+ docs/04-testing.md |  5 +++--
+ 2 files changed, 34 insertions(+), 25 deletions(-)
+03bb876  2026-12-02 07:21  Redesign as one continuous night sky: glowing titles, drifting colours, butterflies, fewer boxes
+
+ public/app/templates/home.php     | 169 +++++------
+ public/app/templates/layout.php   |  34 +++
+ public/app/templates/notfound.php |   3 +-
+ public/app/templates/privacy.php  |   3 +-
+ public/assets/css/style.css       | 893 ++++++++++++++++++++++++++--------------------------------
+ public/assets/js/main.js          |  46 ++-
+ tests/e2e.js                      |   8 +-
+ 7 files changed, 549 insertions(+), 607 deletions(-)
+7fb140e  2026-12-02 05:30  Add local screenshots of iteration 1
+
+ docs/screenshots/desktop-en-light.png     | Bin 0 -> 2641500 bytes
+ docs/screenshots/desktop-kk-interests.png | Bin 0 -> 284883 bytes
+ docs/screenshots/desktop-ru-dark.png      | Bin 0 -> 3055006 bytes
+ docs/screenshots/mobile-kk-dark.png       | Bin 0 -> 789313 bytes
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+0adbaf0  2026-12-02 05:30  Add testing report, deployment guide, AI log, review template, README and release script
+
+ README.md                 |  64 ++++++++++++++++++++++++++++
+ docs/04-testing.md        | 154 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/05-agentic-review.md |  22 ++++++++++
+ docs/06-deployment.md     |  66 ++++++++++++++++++++++++++++
+ docs/ai-log.md            |  31 ++++++++++++++
+ scripts/release.sh        |  13 ++++++
+ 6 files changed, 350 insertions(+)
+aee5f4b  2026-12-02 05:28  Add unit, end-to-end, accessibility and security tests
+
+ package-lock.json | 764 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ package.json      |  13 ++
+ tests/e2e.js      | 485 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/unit.php    | 143 ++++++++++++++
+ 4 files changed, 1405 insertions(+)
+c6154df  2026-12-02 05:28  Wrap language switcher in nav: aria-label is invalid on ul (D-03)
+
+ public/app/templates/layout.php | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+da36b09  2026-12-02 05:28  Fix double scroll offset that left sections 148px below the header (D-02)
+
+ public/assets/css/style.css | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+40b6c51  2026-12-02 05:28  Fix lost submit click caused by blur validation shifting the button (D-01)
+
+ public/assets/js/main.js | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+a5ddad6  2026-12-02 05:20  Implement three-language site: router, content, templates, styles, contact form
+
+ public/.htaccess                  |  42 ++++
+ public/app/.htaccess              |   7 +
+ public/app/bootstrap.php          |  38 ++++
+ public/app/config.example.php     |  20 ++
+ public/app/contact.php            | 143 ++++++++++++
+ public/app/i18n.php               |  77 +++++++
+ public/app/router.php             |  52 +++++
+ public/app/security.php           |  70 ++++++
+ public/app/templates/home.php     | 298 ++++++++++++++++++++++++
+ public/app/templates/layout.php   | 104 +++++++++
+ public/app/templates/notfound.php |  15 ++
+ public/app/templates/privacy.php  |  12 +
+ public/app/view.php               |  64 ++++++
+ public/assets/css/style.css       | 709 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ public/assets/img/favicon.svg     |   1 +
+ public/assets/js/main.js          | 263 ++++++++++++++++++++++
+ public/content/.htaccess          |   7 +
+ public/content/en.json            | 220 ++++++++++++++++++
+ public/content/kk.json            | 220 ++++++++++++++++++
+ public/content/ru.json            | 220 ++++++++++++++++++
+ public/index.php                  |  47 ++++
+ scripts/dev.sh                    |  12 +
+ sql/schema.mysql.sql              |  14 ++
+ sql/schema.sqlite.sql             |  10 +
+ tests/dev-router.php              |  22 ++
+ tests/fixtures/config.nodb.php    |   3 +
+ tests/fixtures/config.test.php    |   7 +
+ 27 files changed, 2697 insertions(+)
+b7737c3  2026-12-02 05:13  Add requirements baseline, privacy assessment, design and UML diagrams
+
+ .gitignore                          |  14 ++++
+ AGENTS.md                           |  48 +++++++++++++
+ LICENSE                             |  25 +++++++
+ docs/01-requirements.md             | 158 +++++++++++++++++++++++++++++++++++++++++
+ docs/02-content-privacy-ethics.md   |  84 ++++++++++++++++++++++
+ docs/03-design.md                   | 215 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/diagrams/component.puml        |  50 +++++++++++++
+ docs/diagrams/sequence-contact.puml |  41 +++++++++++
+ docs/diagrams/use-case.puml         |  38 ++++++++++
+ 9 files changed, 673 insertions(+)
