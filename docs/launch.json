@@ -1,23 +1,53 @@
 {
-  "url": "https://personal-website-two-pi-91.vercel.app",
+  "url": "https://malika-imekeshova.vercel.app",
   "repo": "https://github.com/Imekeshova/personal-website",
   "launch_date": "05.12.2026",
   "deployed": {
-    "P-01": "PASS — HTTPS with valid certificate, HSTS header; padlock: author's screenshot",
+    "P-01": "PASS — HTTPS, valid certificate (\"Connection is secure\"), HSTS header",
     "P-02": "PASS — / → 302 to a language; kk/ru/en 200, Kazakh letters ә ғ қ ң ө ұ ү і present",
     "P-03": "PASS — all pages 200, unknown path 404, language switch and menu checked in the browser",
     "P-04": "PASS — CSS, JS, fonts, favicon 200; no failed responses or console errors (4 pages)",
     "P-05": "PASS — invalid input shows translated errors; valid message stored in the private Blob store",
-    "P-06": "pending — real phone (author); iPhone 13 emulation PASS",
+    "P-06": "PASS — real iPhone (Safari): layout, menu button, language switch",
     "P-07": "PASS — /app/config.php, /content/ru.json, /api/config.vercel.php, /.git/config → 403",
     "P-08": "PASS — CSP with nonce, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS"
   },
   "deployed_screenshots": [
-    {"file": "screenshots/live-01-desktop-kk.png", "caption": "Live site, Kazakh (desktop)"},
-    {"file": "screenshots/live-02-desktop-en-light.png", "caption": "Live site, English, light theme"},
-    {"file": "screenshots/live-04-desktop-ru-form-errors.png", "caption": "Live form: translated validation errors"},
-    {"file": "screenshots/live-05-desktop-ru-form-sent.png", "caption": "Live form: message sent and stored"},
-    {"file": "screenshots/live-03-iphone-ru.png", "caption": "Live site on iPhone 13 (emulated)"},
-    {"file": "screenshots/live-06-desktop-config-403.png", "caption": "/app/config.php → 403 Forbidden"}
+    {
+      "file": "screenshots/live-07-padlock-https.png",
+      "caption": "malika-imekeshova.vercel.app — connection is secure (HTTPS)"
+    },
+    {
+      "file": "screenshots/live-08-real-iphone-en.png",
+      "caption": "Live site on my iPhone (English)"
+    },
+    {
+      "file": "screenshots/live-01-desktop-kk.png",
+      "caption": "Live site, Kazakh (desktop)"
+    },
+    {
+      "file": "screenshots/live-02-desktop-en-light.png",
+      "caption": "Live site, English, light theme"
+    },
+    {
+      "file": "screenshots/live-04-desktop-ru-form-errors.png",
+      "caption": "Live form: translated validation errors"
+    },
+    {
+      "file": "screenshots/live-05-desktop-ru-form-sent.png",
+      "caption": "Live form: message sent"
+    },
+    {
+      "file": "screenshots/live-09-vercel-blob-messages.png",
+      "caption": "Messages stored in the private Blob store (Vercel)"
+    },
+    {
+      "file": "screenshots/live-10-vercel-deployments.png",
+      "caption": "Vercel deployments from GitHub main — Ready"
+    },
+    {
+      "file": "screenshots/live-06-desktop-config-403.png",
+      "caption": "/app/config.php → 403 Forbidden"
+    }
   ]
 }
