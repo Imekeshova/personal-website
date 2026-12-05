@@ -92,6 +92,41 @@ check('normalization trims and strips control chars', $n === ['name' => 'Aru B',
 check('non-string input is ignored safely', normalize_contact_input(['name' => ['x']])['name'] === '');
 
 echo "Contact handler (AC-11, AC-12, AC-13)\n";
+echo "\nServerless storage (Vercel)\n";
+// Blob store with a fake HTTP transport that keeps "files" in memory.
+$files = []; $calls = [];
+$fake = function (string $method, string $url, array $headers, ?string $body) use (&$files, &$calls): array {
+    $calls[] = [$method, $url, $headers];
+    $u = parse_url($url); parse_str($u['query'] ?? '', $q);
+    if ($method === 'PUT') { $files[] = ['pathname' => $q['pathname'], 'url' => 'https://s.private.blob/' . $q['pathname'], 'uploadedAt' => gmdate('c', $GLOBALS['blobNow']), 'body' => $body]; return [200, '{}']; }
+    if ($method === 'GET') { return [200, json_encode(['blobs' => array_values(array_filter($files, fn($f) => str_starts_with($f['pathname'], $q['prefix']))), 'hasMore' => false])]; }
+    if ($method === 'POST') { $del = json_decode($body, true)['urls']; $files = array_values(array_filter($files, fn($f) => !in_array($f['url'], $del, true))); return [200, '{}']; }
+    return [500, ''];
+};
+$blob = new BlobMessageStore('vercel_blob_rw_STORE123_secret', $fake);
+$GLOBALS['blobNow'] = 5_000_000;
+$blob->save(['name' => 'Айгерим', 'email' => 'a@example.com', 'message' => 'Сәлем, test message'], 'kk', str_repeat('ab', 32), 5_000_000);
+$put = $calls[0];
+check('Blob: message saved as private JSON with 90-day TTL, auth and store headers',
+    $put[0] === 'PUT' && $put[2]['x-vercel-blob-access'] === 'private' && $put[2]['x-ttl-days'] === '90'
+    && $put[2]['authorization'] === 'Bearer vercel_blob_rw_STORE123_secret' && $put[2]['x-vercel-blob-store-id'] === 'STORE123'
+    && json_decode($files[0]['body'], true)['name'] === 'Айгерим' && str_starts_with($files[0]['pathname'], 'messages/abababababababab/'));
+check('Blob: per-IP count sees only recent messages of that IP', $blob->recent(str_repeat('ab', 32), 5_000_100) === 1 && $blob->recent(str_repeat('cd', 32), 5_000_100) === 0
+    && $blob->recent(str_repeat('ab', 32), 5_000_000 + 11 * 60) === 0);
+$GLOBALS['blobNow'] = 5_000_000 + 100 * 86400;
+$blob->save(['name' => 'New', 'email' => 'n@example.com', 'message' => 'newer message'], 'en', str_repeat('cd', 32), $GLOBALS['blobNow']);
+check('Blob: purge deletes messages older than 90 days only', $blob->purge($GLOBALS['blobNow']) === 1 && count($files) === 1 && $files[0]['pathname'] !== '' && str_contains($files[0]['pathname'], 'cdcd'));
+$bad = false; try { new BlobMessageStore('garbage'); } catch (RuntimeException $e) { $bad = true; }
+check('Blob: malformed token is rejected', $bad);
+$err = false; try { (new BlobMessageStore('vercel_blob_rw_S_x', fn() => [403, 'no']))->recent('x', 1); } catch (RuntimeException $e) { $err = true; }
+check('Blob: API error becomes an exception (form shows "temporarily unavailable")', $err);
+
+$key = hash('sha256', 'k', true);
+$enc = CookieSessionHandler::encrypt('a:1:{s:4:"csrf";s:3:"abc";}', $key);
+check('Cookie session: round trip works and the cookie is not readable', CookieSessionHandler::decrypt($enc, $key) === 'a:1:{s:4:"csrf";s:3:"abc";}' && !str_contains($enc, 'csrf'));
+$tampered = substr($enc, 0, -2) . (substr($enc, -2) === 'AA' ? 'BB' : 'AA');
+check('Cookie session: tampered or foreign cookie is ignored', CookieSessionHandler::decrypt($tampered, $key) === '' && CookieSessionHandler::decrypt($enc, hash('sha256', 'other', true)) === '' && CookieSessionHandler::decrypt('%%%', $key) === '');
+
 @unlink($dbFile);
 $pdo = new PDO('sqlite:' . $dbFile);
 $pdo->exec(file_get_contents(__DIR__ . '/../sql/schema.sqlite.sql'));

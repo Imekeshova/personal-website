@@ -119,6 +119,159 @@ function purge_old_messages(PDO $pdo, int $now): int
     return $stmt->rowCount();
 }
 
+/** Where contact messages are kept: MySQL/SQLite via PDO (InfinityFree) or a private Vercel Blob store (Vercel). */
+interface MessageStore
+{
+    public function recent(string $ipHash, int $now): int;
+    public function save(array $data, string $lang, string $ipHash, int $now): void;
+    public function purge(int $now): int;
+}
+
+final class PdoMessageStore implements MessageStore
+{
+    public function __construct(private PDO $pdo) {}
+    public function recent(string $ipHash, int $now): int { return recent_messages_from($this->pdo, $ipHash, $now); }
+    public function save(array $data, string $lang, string $ipHash, int $now): void { save_contact_message($this->pdo, $data, $lang, $ipHash, $now); }
+    public function purge(int $now): int { return purge_old_messages($this->pdo, $now); }
+}
+
+/**
+ * Private Vercel Blob store: one JSON file per message under messages/<ip-hash prefix>/.
+ * Files are created with a 90-day TTL and purge() also deletes anything older (R-4).
+ * $http is injectable for unit tests: fn(string $method, string $url, array $headers, ?string $body): array{int, string}.
+ */
+final class BlobMessageStore implements MessageStore
+{
+    private const API = 'https://vercel.com/api/blob';
+    private string $storeId;
+    /** @var callable */
+    private $http;
+
+    public function __construct(private string $token, ?callable $http = null)
+    {
+        $parts = explode('_', $token);
+        $this->storeId = $parts[3] ?? '';
+        if ($this->storeId === '') {
+            throw new RuntimeException('Invalid blob token');
+        }
+        $this->http = $http ?? [self::class, 'curl'];
+    }
+
+    private static function prefix(string $ipHash): string
+    {
+        return 'messages/' . substr($ipHash, 0, 16) . '/';
+    }
+
+    private function call(string $method, string $query, array $headers = [], ?string $body = null): array
+    {
+        $headers = array_merge([
+            'authorization' => 'Bearer ' . $this->token,
+            'x-api-version' => '13',
+            'x-vercel-blob-store-id' => $this->storeId,
+        ], $headers);
+        [$status, $raw] = ($this->http)($method, self::API . $query, $headers, $body);
+        if ($status < 200 || $status >= 300) {
+            throw new RuntimeException("Blob API $method returned HTTP $status");
+        }
+        $json = json_decode($raw, true);
+        return is_array($json) ? $json : [];
+    }
+
+    private function listBlobs(string $prefix): array
+    {
+        $blobs = [];
+        $cursor = null;
+        do {
+            $q = ['prefix' => $prefix, 'limit' => '1000'] + ($cursor ? ['cursor' => $cursor] : []);
+            $res = $this->call('GET', '?' . http_build_query($q));
+            $blobs = array_merge($blobs, $res['blobs'] ?? []);
+            $cursor = ($res['hasMore'] ?? false) ? ($res['cursor'] ?? null) : null;
+        } while ($cursor);
+        return $blobs;
+    }
+
+    public function recent(string $ipHash, int $now): int
+    {
+        $since = $now - CONTACT_IP_WINDOW_MINUTES * 60;
+        $n = 0;
+        foreach ($this->listBlobs(self::prefix($ipHash)) as $b) {
+            if (strtotime((string) ($b['uploadedAt'] ?? '')) > $since) {
+                $n++;
+            }
+        }
+        return $n;
+    }
+
+    public function save(array $data, string $lang, string $ipHash, int $now): void
+    {
+        $pathname = self::prefix($ipHash) . gmdate('Y-m-d\THis\Z', $now) . '.json';
+        $body = json_encode([
+            'name' => $data['name'], 'email' => $data['email'], 'message' => $data['message'],
+            'lang' => $lang, 'ip_hash' => $ipHash, 'created_at' => gmdate('Y-m-d H:i:s', $now),
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+        $this->call('PUT', '/?' . http_build_query(['pathname' => $pathname]), [
+            'x-vercel-blob-access' => 'private',
+            'x-add-random-suffix' => '1',
+            'x-content-type' => 'application/json; charset=utf-8',
+            'x-ttl-days' => (string) CONTACT_RETENTION_DAYS,
+        ], $body);
+    }
+
+    public function purge(int $now): int
+    {
+        $cutoff = $now - CONTACT_RETENTION_DAYS * 86400;
+        $old = [];
+        foreach ($this->listBlobs('messages/') as $b) {
+            if (strtotime((string) ($b['uploadedAt'] ?? '')) < $cutoff && isset($b['url'])) {
+                $old[] = $b['url'];
+            }
+        }
+        if ($old) {
+            $this->call('POST', '/delete', ['content-type' => 'application/json'], json_encode(['urls' => $old]));
+        }
+        return count($old);
+    }
+
+    /** Default transport (cURL). */
+    public static function curl(string $method, string $url, array $headers, ?string $body): array
+    {
+        $ch = curl_init($url);
+        $h = [];
+        foreach ($headers as $k => $v) {
+            $h[] = "$k: $v";
+        }
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST  => $method,
+            CURLOPT_HTTPHEADER     => $h,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 8,
+        ] + ($body !== null ? [CURLOPT_POSTFIELDS => $body] : []));
+        $raw = curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        if ($raw === false) {
+            throw new RuntimeException('Blob API request failed: ' . curl_error($ch));
+        }
+        return [$status, (string) $raw];
+    }
+}
+
+/** Chooses the configured message store; null when nothing usable is configured. */
+function contact_store(): ?MessageStore
+{
+    $cfg = app_config();
+    if (($cfg['storage'] ?? 'pdo') === 'blob') {
+        $token = (string) ($cfg['blob_token'] ?? '');
+        try {
+            return $token !== '' ? new BlobMessageStore($token) : null;
+        } catch (RuntimeException $e) {
+            error_log('[contact] ' . $e->getMessage());
+            return null;
+        }
+    }
+    $pdo = contact_db();
+    return $pdo ? new PdoMessageStore($pdo) : null;
+}
+
 /**
  * Handles POST /{lang}/contact. Stores the outcome as a one-time "flash" in the session and
  * returns the URL to redirect to (Post/Redirect/Get pattern, so a refresh never re-sends).
@@ -148,24 +301,24 @@ function handle_contact_post(string $lang, array $post, ?int $now = null): strin
         $flash['status'] = 'invalid';
         $flash['errors'] = $errors;
     } else {
-        $pdo = contact_db();
+        $store = contact_store();
         $ipHash = ip_hash();
-        if ($pdo === null || $ipHash === null) {
+        if ($store === null || $ipHash === null) {
             $flash['status'] = 'unavailable';
         } else {
             try {
-                if (recent_messages_from($pdo, $ipHash, $now) >= CONTACT_IP_MAX) {
+                if ($store->recent($ipHash, $now) >= CONTACT_IP_MAX) {
                     $flash['status'] = 'rate';
                     $_SESSION['contact_flash'] = $flash;
                     return "/$lang/#contact";
                 }
-                save_contact_message($pdo, $data, $lang, $ipHash, $now);
-                purge_old_messages($pdo, $now);
+                $store->save($data, $lang, $ipHash, $now);
+                $store->purge($now);
                 $_SESSION['last_sent_at'] = $now;
                 unset($_SESSION['form_rendered_at']); // next form gets a fresh time trap
                 rotate_csrf_token();
                 $flash = ['status' => 'sent', 'errors' => [], 'old' => []];
-            } catch (PDOException $e) {
+            } catch (PDOException|RuntimeException $e) {
                 error_log('[contact] Insert failed: ' . $e->getMessage());
                 $flash['status'] = 'unavailable';
             }

@@ -33,6 +33,7 @@ function app_config(): array
 
 function redirect(string $location, int $status = 302): void
 {
+    save_session();
     header('Location: ' . $location, true, $status);
     header('Cache-Control: no-store');
 }

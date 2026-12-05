@@ -58,6 +58,7 @@ function render_page(string $page, string $lang, int $status = 200): void
     header('Cache-Control: ' . ($page === 'home' ? 'no-store' : 'no-cache'));
     header('Vary: Accept-Language');
     send_security_headers();
+    save_session();
     if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
         echo $html;
     }

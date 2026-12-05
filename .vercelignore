@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+tests
+docs
+scripts
+sql
+*.sqlite
+public/app/config.php
