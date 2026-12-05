@@ -340,8 +340,10 @@ per-session and per-IP rate limits, 90-day purge and weak-salt detection.
 
 ::pair screenshots/final-08-desktop-ru-form-errors.png | T-12/T-13: translated validation errors (ru) || screenshots/final-10-desktop-ru-404.png | T-21: translated 404 page
 
-**Manual user testing with another person.** The tester gets only the URL and the tasks, thinks aloud,
-and I observe without helping.
+**Manual user testing.** Planned with another person who gets only the URL and the tasks, thinks aloud,
+and is observed without help. Done so far: an AI-assisted walkthrough on the live site (ChatGPT, desktop
+Chrome) plus my own check in Chrome with one real test message. The results below are labelled as such;
+the independent human test is still pending.
 
 | ID | Task for the tester | Expected | Observed / result |
 |---|---|---|---|

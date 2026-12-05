@@ -3,7 +3,7 @@
   "repo": "https://github.com/Imekeshova/personal-website",
   "launch_date": "05.12.2026",
   "deployed": {
-    "P-01": "PASS — HTTPS, valid certificate (\"Connection is secure\"), HSTS header",
+    "P-01": "PASS — HTTP → HTTPS (308), valid certificate (“Connection is secure”), HSTS header",
     "P-02": "PASS — / → 302 to a language; kk/ru/en 200, Kazakh letters ә ғ қ ң ө ұ ү і present",
     "P-03": "PASS — all pages 200, unknown path 404, language switch and menu checked in the browser",
     "P-04": "PASS — CSS, JS, fonts, favicon 200; no failed responses or console errors (4 pages)",
@@ -49,5 +49,15 @@
       "file": "screenshots/live-06-desktop-config-403.png",
       "caption": "/app/config.php → 403 Forbidden"
     }
-  ]
+  ],
+  "tester": "ChatGPT, desktop Chrome (AI-assisted walkthrough, 05.12.2026); Malika checked the live site in Chrome and sent one test message. Independent human test pending",
+  "manual_status": "Partial — AI-assisted checks done; independent human test pending",
+  "manual": {
+    "M-01": "PARTIAL — on the Kazakh page “Білім” opened Education in one click (KBTU, Information Systems, 3rd year). Desktop only, not phone",
+    "M-02": "PASS with observation — kk → en in Projects kept /en/#projects. Switching before smooth scroll finished landed on Plans",
+    "M-03": "PARTIAL — Safari on a real iPhone documented (P-06); Firefox not verified",
+    "M-04": "PASS — invalid e-mail gave a clear error; after correction “Thank you! Your message has been sent.”",
+    "M-05": "PASS in Chrome — Tab/Enter reached LinkedIn and the form; visible outline on the link, highlighted border on the input",
+    "M-06": "REVIEWED BY AI — Kazakh in Courses and Plans understandable; suggested rewording: “Бұл пәндер бағдарламалық жасақтамаға деген көзқарасымды қалыптастырды.”"
+  }
 }

@@ -40,7 +40,7 @@ const vars = {
   COMMIT, TAG, COMMITS, BUILD_DATE,
   LAUNCH_DATE: L.launch_date || pending('date of upload'),
   STATUS_DEPLOY: L.url ? 'Done' : pending('upload'),
-  STATUS_MANUAL: L.manual && Object.keys(L.manual).length ? 'Done' : pending('test with another person'),
+  STATUS_MANUAL: L.manual_status || (L.manual && Object.keys(L.manual).length ? 'Done' : pending('test with another person')),
   TESTER: L.tester || pending('name / role, date, device'),
 };
 for (const id of ['M-01', 'M-02', 'M-03', 'M-04', 'M-05', 'M-06']) vars[id] = (L.manual || {})[id] || pending('manual test');
